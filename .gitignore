@@ -1,0 +1,41 @@
+# 嘉立创EDA / 电路工程临时与中间文件
+*.bak
+*.tmp
+*.temp
+*.swp
+*~
+*.log
+
+# EDA 自动备份与锁文件
+*.autosave
+*.lock
+~$*
+
+# 制造文件中间产物（最终交付件放 exports/，中间临时导出忽略）
+build/
+dist/
+out/
+*_preview/
+*.preview
+
+# 操作系统文件
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 编辑器 / IDE
+.vscode/
+.idea/
+*.code-workspace
+
+# Python（测试脚本可能用到）
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# 依赖与缓存
+node_modules/
+.cache/
+
+# 注意：projects/*.eprj3 工程、exports/ 制造文件、中控成果均需纳入版本管理，不忽略。
