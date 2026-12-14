@@ -1,0 +1,1062 @@
+{
+  "version": "2.0.0",
+  "projectId": "39ee5af62ede6c1d526f5e820a5f95be8afb9ade3663aa518cb390b309609882",
+  "components": {
+    "gge5": {
+      "props": {
+        "Footprint": "9f0f12d766becebc",
+        "Designator": "C1",
+        "LCSC Part Name": "100nF",
+        "Supplier Part": "C9900015256",
+        "Manufacturer": "",
+        "Manufacturer Part": "100nF",
+        "Supplier Footprint": "CAP-TH_L5.0-W2.5-P5.00-D1.0",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "08e3d7481fc7486bb1b263873f51e1e1",
+        "3D Model Title": "CAP-TH_BD5.0-W2.5-P5.08",
+        "3D Model Transform": "224.652,98.425,0,0,0,0,-0.005,0,-137.795",
+        "Name": "100nF",
+        "Description": "",
+        "Unique ID": "gge5",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I6",
+        "DeviceName": "100nF",
+        "FootprintName": "CAP-TH_L5.0-W2.5-P5.00-D1.0",
+        "Device": "641aaaa381fd36a9",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge6": {
+      "props": {
+        "Footprint": "9f0f12d766becebc",
+        "Designator": "C2",
+        "LCSC Part Name": "100nF",
+        "Supplier Part": "C9900015256",
+        "Manufacturer": "",
+        "Manufacturer Part": "100nF",
+        "Supplier Footprint": "CAP-TH_L5.0-W2.5-P5.00-D1.0",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "08e3d7481fc7486bb1b263873f51e1e1",
+        "3D Model Title": "CAP-TH_BD5.0-W2.5-P5.08",
+        "3D Model Transform": "224.652,98.425,0,0,0,0,-0.005,0,-137.795",
+        "Name": "100nF",
+        "Description": "",
+        "Unique ID": "gge6",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I7",
+        "DeviceName": "100nF",
+        "FootprintName": "CAP-TH_L5.0-W2.5-P5.00-D1.0",
+        "Device": "641aaaa381fd36a9",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge7": {
+      "props": {
+        "Footprint": "ffc9622dee52267f",
+        "Designator": "C3",
+        "LCSC Part Name": "1uF ±20% 50V",
+        "Supplier Part": "C49304893",
+        "Manufacturer": "Econd(米朗电子)",
+        "Manufacturer Part": "1uF50V5x11GF",
+        "Supplier Footprint": "插件,D5xL11mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/1uF50V5x11GF/51766721.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "Value": "1uF",
+        "Tolerance": "±20%",
+        "Voltage Rating": "50V",
+        "Ripple Current": "25mA@100KHz",
+        "Equivalent Series Resistance(ESR)": "3.95Ω",
+        "Pin Spacing": "2mm",
+        "Diameter": "5mm",
+        "Height - Seated (Max)": "11mm",
+        "Lifetime": "2000hrs@105℃",
+        "Operating Temperature": "-40℃~+105℃",
+        "Polarity type": "有极性",
+        "Name": "1uF",
+        "Description": "容值:1uF;精度:±20%;精度:±20%;额定电压:50V;纹波电流:25mA@100KHz;等效串联电阻(ESR):3.95Ω;",
+        "Unique ID": "gge7",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I8",
+        "DeviceName": "1uF50V5x11GF",
+        "FootprintName": "CAP-TH_BD5.0-P2.00-D0.5-FD_1UF50V5X11GF",
+        "Device": "8b9d164fbd9f8ab6",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge8": {
+      "props": {
+        "Footprint": "ff3fb8a6404976fc",
+        "Designator": "C4",
+        "LCSC Part Name": "CAP-SMD 4*5 10uF ±10% 16V",
+        "Supplier Part": "C9900020910",
+        "Manufacturer": "",
+        "Manufacturer Part": "CAP-SMD 4*5 10uF ±10% 16V",
+        "Supplier Footprint": "CAP-SMD 4*5 10uF ±10% 16V",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "43379036ddca4979995a67be678af890",
+        "3D Model Title": "CAP-SMD_BD4.0-L4.3-W4.3-LS5.3-FD",
+        "3D Model Transform": "208.661,169.291,0,0,0,0,0,0,0",
+        "Name": "CAP-SMD 4*5 10uF ±10% 16V",
+        "Description": "",
+        "Unique ID": "gge8",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I9",
+        "DeviceName": "CAP-SMD 4*5 10uF ±10% 16V",
+        "FootprintName": "CAP-SMD_BD4.0-L4.3-W4.3-LS5.3-FD",
+        "Device": "533811b69b6c6124",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge9": {
+      "props": {
+        "Footprint": "5829210c0c1a5cd6",
+        "Designator": "D1",
+        "LCSC Part Name": "1N4148",
+        "Supplier Part": "C9900009645",
+        "Manufacturer": "",
+        "Manufacturer Part": "1N4148",
+        "Supplier Footprint": "SOD-123_L2.7-W1.7--LS3.8-RD",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "b455d3bf1dad47d3a75f9a76b08071c6",
+        "3D Model Title": "SOD-123_L2.7-W1.7-LS3.8-RD",
+        "3D Model Transform": "145.669,64.961,0,0,0,0,0,0,0",
+        "Name": "1N4148",
+        "Description": "",
+        "Unique ID": "gge9",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I10",
+        "DeviceName": "1N4148",
+        "FootprintName": "SOD-123_L2.7-W1.7-LS3.8-RD",
+        "Device": "f0d02927f3dc9835",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge10": {
+      "props": {
+        "Footprint": "cec0f42375ce9071",
+        "Designator": "D2",
+        "LCSC Part Name": "LED",
+        "Supplier Part": "C9900015665",
+        "Manufacturer": "",
+        "Manufacturer Part": "LED",
+        "Supplier Footprint": "SIP-2P",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "08d245f9ade94e79a608b24242b3e890",
+        "3D Model Title": "LED-TH_BD4.0-P2.54-FD_RED",
+        "3D Model Transform": "137.561,157.46465,0,0,0,0,-8.858,0,-196.85",
+        "Name": "LED",
+        "Description": "",
+        "Unique ID": "gge10",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I11",
+        "DeviceName": "LED",
+        "FootprintName": "LED-TH_BD4.0-P2.54-FD_RED",
+        "Device": "a5aa5096bf144091",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge4": {
+      "props": {
+        "Footprint": "fb282e0d22e9f33c",
+        "Designator": "J1",
+        "LCSC Part Name": "Type-C-16P",
+        "Supplier Part": "C9900216560",
+        "Manufacturer": "",
+        "Manufacturer Part": "Type-C-16P",
+        "Supplier Footprint": "SMD",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "5afd3849e9c642128e878b8e27a760ba",
+        "3D Model Title": "USB-C-SMD_GT-USB-7010E",
+        "3D Model Transform": "351.9678,304.33,0,0,0,0,0,-43.307,-35.433",
+        "Name": "Type-C-16P",
+        "Description": "",
+        "Unique ID": "gge4",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I5",
+        "DeviceName": "Type-C-16P",
+        "FootprintName": "USB-C-SMD_GT-USB-7010E",
+        "Device": "7a9da357c2d7960a",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B1A12": {
+          "name": "",
+          "number": "B1A12",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B4A9": {
+          "name": "",
+          "number": "B4A9",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B5": {
+          "name": "",
+          "number": "B5",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A8": {
+          "name": "",
+          "number": "A8",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B6": {
+          "name": "",
+          "number": "B6",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A7": {
+          "name": "",
+          "number": "A7",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A6": {
+          "name": "",
+          "number": "A6",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B7": {
+          "name": "",
+          "number": "B7",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A5": {
+          "name": "",
+          "number": "A5",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "B8": {
+          "name": "",
+          "number": "B8",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A4B9": {
+          "name": "",
+          "number": "A4B9",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "A1B12": {
+          "name": "",
+          "number": "A1B12",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge1": {
+      "props": {
+        "Footprint": "891d6f9dd9923b3d",
+        "Designator": "U1",
+        "LCSC Part Name": "不带固件 不带固件 2.4GHz Wi-Fi (802.11b/g/n) + 蓝牙 5 (LE) 模组",
+        "Supplier Part": "C2913201",
+        "Manufacturer": "ESPRESSIF(乐鑫)",
+        "Manufacturer Part": "ESP32-S3-WROOM-1-N8R8",
+        "Supplier Footprint": "SMD,25.5x18mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/ESP32-S3-WROOM-1-N8R8/3198299.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "481f5bdfc076422c9bb3c23c3ada9c17",
+        "3D Model Title": "WIRELM-SMD_ESP32-S3-WROOM-1",
+        "3D Model Transform": "708.73866,1003.97437,0,0,0,0,0,143.7,0",
+        "Utilized IC / Part": "ESP32-S3R8",
+        "Wireless Standard": "Bluetooth5.0",
+        "Interface Type": "I2C；GPIO；UART；SPI；USB；I2S",
+        "Value": "2.4GHz",
+        "Antenna Type": "板载PCB天线",
+        "Output Power": "20.5dBm",
+        "Voltage - Supply": "3V~3.6V",
+        "Receive  Current": "97mA",
+        "Send  Current": "330mA",
+        "Sensitivity": "-104.5dBm",
+        "Operating Temperature": "-40℃~+65℃",
+        "Name": "2.4GHz",
+        "Description": "核心芯片:ESP32-S3R8;频率:2.4GHz;天线形式:板载PCB天线;发射功率:20.5dBm;接收灵敏度:-104.5dBm;",
+        "Unique ID": "gge1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I2",
+        "DeviceName": "ESP32-S3-WROOM-1-N8R8",
+        "FootprintName": "WIRELM-SMD_ESP32-S3-WROOM-1",
+        "Device": "276c7920be8b7491",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "11": {
+          "name": "",
+          "number": "11",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "12": {
+          "name": "",
+          "number": "12",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "13": {
+          "name": "",
+          "number": "13",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "14": {
+          "name": "",
+          "number": "14",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "15": {
+          "name": "",
+          "number": "15",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "16": {
+          "name": "",
+          "number": "16",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "17": {
+          "name": "",
+          "number": "17",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "18": {
+          "name": "",
+          "number": "18",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "19": {
+          "name": "",
+          "number": "19",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "20": {
+          "name": "",
+          "number": "20",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "21": {
+          "name": "",
+          "number": "21",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "22": {
+          "name": "",
+          "number": "22",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "23": {
+          "name": "",
+          "number": "23",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "24": {
+          "name": "",
+          "number": "24",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "25": {
+          "name": "",
+          "number": "25",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "26": {
+          "name": "",
+          "number": "26",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "27": {
+          "name": "",
+          "number": "27",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "28": {
+          "name": "",
+          "number": "28",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "29": {
+          "name": "",
+          "number": "29",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "30": {
+          "name": "",
+          "number": "30",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "31": {
+          "name": "",
+          "number": "31",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "32": {
+          "name": "",
+          "number": "32",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "33": {
+          "name": "",
+          "number": "33",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "34": {
+          "name": "",
+          "number": "34",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "35": {
+          "name": "",
+          "number": "35",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "36": {
+          "name": "",
+          "number": "36",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "37": {
+          "name": "",
+          "number": "37",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "38": {
+          "name": "",
+          "number": "38",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "39": {
+          "name": "",
+          "number": "39",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "40": {
+          "name": "",
+          "number": "40",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "41": {
+          "name": "",
+          "number": "41",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge2": {
+      "props": {
+        "Footprint": "d2cda308602e4431",
+        "Designator": "U2",
+        "LCSC Part Name": "USB转串口芯片",
+        "Supplier Part": "C84681",
+        "Manufacturer": "WCH(沁恒)",
+        "Manufacturer Part": "CH340C",
+        "Supplier Footprint": "SOP-16",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/CH340C/85852.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "3361a6792abf4a8f8fbca4f1924a67ee",
+        "3D Model Title": "SOP-16_L9.9-W3.9-H1.5-LS6.0-P1.27",
+        "3D Model Transform": "240.39054,393.7,0,90,0,0,0,0,0",
+        "Applications Function": "收发器",
+        "USB Protocol": "USB 2.0",
+        "Number of Channels": "-",
+        "Voltage - Supply": "3.3V；5V",
+        "Data Rate": "2Mbps",
+        "Operating Temperature": "-20℃~+70℃",
+        "Current - Supply": "7mA",
+        "Quiescent Supply Current": "50uA",
+        "Features": "可编程波特率；内置时钟发生器；上电复位",
+        "Name": "CH340C",
+        "Description": "应用功能:收发器;USB协议版本:USB 2.0;通道数:-;数据速率:2Mbps;",
+        "Unique ID": "gge2",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I3",
+        "DeviceName": "CH340C",
+        "FootprintName": "SOP-16_L10.0-W3.9-P1.27-LS6.0-BL",
+        "Device": "2dcd9a4db848eb56",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "11": {
+          "name": "",
+          "number": "11",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "12": {
+          "name": "",
+          "number": "12",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "13": {
+          "name": "",
+          "number": "13",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "14": {
+          "name": "",
+          "number": "14",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "15": {
+          "name": "",
+          "number": "15",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "16": {
+          "name": "",
+          "number": "16",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge3": {
+      "props": {
+        "Footprint": "7dd16bbdb04d0005",
+        "Designator": "U3",
+        "LCSC Part Name": "3.3V 1A 12V",
+        "Supplier Part": "C2891839",
+        "Manufacturer": "YONGYUTAI(永裕泰)",
+        "Manufacturer Part": "AMS1117-3.3",
+        "Supplier Footprint": "SOT-223",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/AMS1117-3.3/3119758.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "925194bf9823436183a3e0b978a8d076",
+        "3D Model Title": "SOT-223-4P_L6.5-W3.5-H1.6-LS7.0-P2.30",
+        "3D Model Transform": "279.89794,255.905,0,180,0,0,-3.9385,-0.0005,0",
+        "Output Configuration": "正极",
+        "Voltage - Supply": "18V",
+        "Output Voltage": "3.3V",
+        "Output Current": "1A",
+        "Power Supply Rejection Ratio (PSRR)": "60dB@(120Hz)",
+        "Voltage Dropout": "1.3V@(1A)",
+        "standby current": "10mA",
+        "Noise": "0.005%Vout",
+        "Features": "过流保护；热关断",
+        "Operating Temperature": "-40℃~+125℃@(Tj)",
+        "Output Type": "固定",
+        "Number of Outputs": "1",
+        "Name": "AMS1117-3.3",
+        "Description": "输出极性:正极;工作电压:18V;输出电压:3.3V;输出电压:3.3V;输出电流:1A;电源纹波抑制比(PSRR):60dB@(120Hz);输出类型:固定;",
+        "Unique ID": "gge3",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I4",
+        "DeviceName": "AMS1117-3.3",
+        "FootprintName": "SOT-223-3_L6.5-W3.4-P2.30-LS7.0-BR",
+        "Device": "9c05bfc6b64b6c41",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    }
+  },
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.127,
+            "max": 2.54
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.20299934,
+            "max": 2.54
+          }
+        }
+      }
+    },
+    "netRule": {}
+  },
+  "netClass": {},
+  "equalLengthNetGroup": {},
+  "differentialPair": {},
+  "differentialPairGroups": {}
+}
