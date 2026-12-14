@@ -1,0 +1,137 @@
+---
+name: wish-hardware-workflow
+display_name: 许愿式硬件开发工作流
+display_name_en: Wish-driven Hardware Development Workflow
+description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
+version: 1.0.0
+author: AI画PCB 项目
+agent_created: true
+---
+
+# 许愿式硬件开发工作流（Wish-driven Hardware Development Workflow）
+
+> 这是「AI画PCB」项目的**可加载工作流本体**（赛事 AI Agent 赛道作品）。装上本 Skill 后，用一句话即可驱动八阶段硬件开发流程。
+> 作品本体=工作流，载体=AI 眼镜主控板（ESP32-S3）；本 Skill 不绑定具体板，555/ESP32/其它 MCU 工程同 workflow。
+> **口径权威**：本文件只写"怎么做"，具体参数/出处/卡点的正文已**内嵌**在 `references/` 中（21 份：17 docs + 4 prompts 逐字复制，脱离本仓库亦可独立使用），每份开头标注权威源路径与源 commit（在仓库内可按 git 历史核验原文）；所有数值均来自仓库实证，不在本 Skill 另造数值。
+> **赛事实证**：本包附四条审核整改证据链（可加载入口 / 跨板实证 / 网表差异 / 独立复现），见文末「赛事实证与证据链」。
+
+## 触发说法（独立执行入口）
+
+装上本 Skill 后，以下任一说法即可触发（这些就是审核意见要的"独立执行入口"）：
+
+- 「用许愿式工作流做一块 ESP32-S3 最小系统」
+- 「按项目工作流改版 XX 工程，加测试点并导出 Gerber」
+- 「一句话生成最小系统并验收」
+- 「跑一遍硬件开发工作流，板子路径是 XX」
+- 「按工作流给这个工程做增量改版 / 复验 / 出 BOM」
+
+触发后：先按「开场门禁」自检，再按八阶段顺序推进；每阶段产出留证据，不跳级、不伪造。
+
+## 开场门禁（每次触发必做，不满足就停）
+
+1. **环境**：CLI 默认 `D:\lceda-pro\lceda-pro.exe`（可用环境变量 `LCEDA_CLI` 覆盖，CLI 未进 PATH）；先跑 `doctor`，`connected:true`+`versionMatch:true` 必真才继续；`resultChannel:null` 时降级为警告不拦截（实测该字段会波动、不影响 open/invoke 导出，见 `scripts/run_workflow.sh`）。
+2. **会话纪律**：自己开的会话用 `--headless`，结束时 `session close --session <id> --destroy` 回收；**绝不碰 `origin:user` 的用户会话**（见 `references/06` §1.1）。
+3. **先查后动**：任何 API 用 `doc api --class-name <类> --method-name <方法>` 实查签名，不凭记忆猜参数；`invoke` 顶层 `ok:true` 只代表 JS 跑完，业务结论看 `value` + 磁盘产物。
+4. **红线**：不 git 写（commit/push 须用户单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
+
+## 八阶段工作流（输入 / AI 做什么 / 人做什么 / 输出 / 证据）
+
+> 顺序执行，每阶段产出留证据；阶段④的生成口径**已按最新实证修正**（见下方 ⚠️），不得照抄 docs/14 第27行旧表述。
+
+### ① 一句话构想
+- 输入：目标板一句话（如"ESP32-S3 最小系统，带 PSRAM、2 层板"）。
+- AI：收敛为可执行构想句，分清"作品本体=工作流 / 载体=板"。
+- 人：拍板方向与范围（先最小系统，不贪大）。
+- 输出：一句构想 + 赛道/载体/工具口径。
+- 证据：项目 README 参赛信息（`references/14` §2 阶段①）。
+
+### ② 拆指标
+- 输入：构想句 + 交付约束（最小系统、ERC=0）。
+- AI：拆成可判定指标表（主控带 PSRAM / 3.3V 峰值余量 / EN 复位 / strapping / USB 下载 / 去耦 / 天线净空 / ERC·DRC），每项给"指标→验证方式→出处"。
+- 人：审核指标取舍，确认不贪大。
+- 输出：需求与指标表。
+- 证据：`references/01`；`references/14` §2 阶段②。
+
+### ③ 查官方册选型（不编造是底线）
+- 输入：指标表 + 官方 Datasheet / 硬件设计指南。
+- AI：联网**只读**查官方册，逐项坐实参数，标"文档名 + 章节/表号"；查不到写"待确认 + 原因 + 查法"，不臆造料号/数值。
+- 人：最终拍板料号、LDO-vs-DC-DC 选型、采购前锁原厂册。
+- 输出：器件选型 + 物料核对 + 关键参数复核。
+- 证据：`references/02`、`references/10`、`references/12`；引脚级矩阵 `references/26`。
+
+### ④ 生成（⚠️ 口径已修正：CLI 逐图元，非 GUI 内置 AI）
+- **⚠️ 旧口径已证伪**：早期 `docs/14` 第27行写"电路生成靠 GUI 内置 AI"——本机嘉立创 EDA 4.1.128 菜单实测**无** NL→电路生成入口，此说法作废。**不得照抄**。
+- **当前定案**：CLI 无单一"自然语言→电路"API（K1，`doc api --search` 搜 AI/生成/许愿全 `total=0`，见 `references/06` K1）。走**路线 B：CLI 逐图元生成**——`dmt_Project.createProject` + `openProject` + `createBoard` 建工程，Source 系列 `sch_SourcePrimitiveComponent.add` 放件（每批 1~2 颗规避 K2 超时），`importChanges(force)` 同步 PCB（攻克 K3），再 DRC/导出。
+- AI：逐图元放件用 Source 系列 API（`sch_SourcePrimitiveComponent.add`，每批 1~2 颗避 K2），`importChanges(force)` 同步 PCB（攻 K3）；放件完成后用 `scripts/run_workflow.sh <.eprj3路径>` 跑"doctor→open --path 开工程→导出三件→回读网表"闭环，配合 `scripts/erc_drc_check.js`/`tests` 做 DRC 与格式校验；每步核 `ok` + `value` + 磁盘产物。
+- 人：确认生成方向；首次真板封装/电平/天线仍需人工核对。
+- 输出：eprj3 工程（原理图 + PCB）+ 导出三件 BOM/网表/Gerber。
+- 证据：CLI 实录 `references/31`、验收结论 `references/32`；API 签名现场 `doc api` 实查。
+
+### ⑤ 核对（ERC/DRC/封装/电平/天线）
+- 输入：生成的工程。
+- AI：按可判定清单核——ERC 0 fatal/0 error、DRC `state:'passed'` 且 `totalCount:0` 且 `failedItems:0`、网表 `components` 非空、BOM 非仅表头、`format validate` error:0；判读坚持 `ok:true`≠业务成功。
+- 人：人工核对封装/电平/天线净空，打样前逐项签字；"AI 第一版不可直接打样"。
+- 输出：验收结论（不硬编码 PASS，真未清零就如实判 FAIL）。
+- 证据：`references/09`、`references/04`、`references/13`；脚本 `scripts/erc_drc_check.js`。
+
+### ⑥ 增量改版
+- 输入：核对发现的卡点 / 通用预留需求（空闲 GPIO 排针、电源测试点、安装孔、天线净空）。
+- AI：按迭代模板小步改，每批 1~2 颗；K3 先单颗验证 `importChanges` 再批量；记录改了什么、验证了什么。
+- 人：确认改版方向，不一次堆叠大改。
+- 输出：改版后工程 + 改版实录。
+- 证据：改版实录 `references/33`、M2 换料复验 `references/43`；迭代模板 `references/p03`。
+
+### ⑦ 闭环复验
+- 输入：改版后工程。
+- AI：用同一套验收命令序列复测，确认卡点已消、无新引入；三测试案例真跑判 PASS/FAIL。
+- 人：核对复验结果，决定进入打样或再迭代。
+- 输出：复验记录。
+- 证据：`scripts/test_0*.sh` 真跑（一正一反不造假）；测试说明见仓库 `tests/README.md`。
+
+### ⑧ 制造文件导出
+- 输入：复验通过的工程 + 坐实物料。
+- AI：`scripts/export_fab.js` 导出 BOM/网表/Gerber，核磁盘非空；整理上电六步表与排查树。
+- 人：**本人**付款打样、焊板、上电实测、真人录视频、本人提交赛事——AI 一律不代劳。
+- 输出：exports/ 三件 + 上电用例。
+- 证据：`references/13`；`references/32`。
+
+## AI 与人的分工（红线，贯穿全程）
+
+| 环节 | AI 做 | 人做（AI 不代劳） |
+|---|---|---|
+| 构想/指标 | 收敛构想、拆指标 | 拍板方向/范围 |
+| 选型 | 只读查官方册、核算、标出处 | 定料号、采购前锁原厂册 |
+| 生成 | CLI 逐图元搭工程、查 API、坐实卡点 | 首次真板封装/电平/天线核对 |
+| 核对 | ERC/DRC/命令序列/上电判据 | 打样前逐项签字 |
+| 改版/复验 | 迭代、三测试案例真跑判定 | 应用改动、决定打样或再迭代 |
+| 打样/交付 | 整理制造文件/文档/脚本 | 付款打样、真人录视频、本人报名提交 |
+
+三条踩线（务必避开）：①用假结果代替实际运行；②AI 代做本人专属动作；③囤到截止一次性上传（赛事要求真实连续 commit，但本 Skill 不代为 git 写）。
+
+## 赛事实证与证据链（回应报名审核意见）
+
+> 报名初审意见：「交付偏提示词、工程与文档，独立执行入口和跨板能力不清……申报的测试结果未经独立复现。」以下四条逐条对应整改产物，供评委核验：
+
+| 审核要求 | 落点 | 指针 |
+|---|---|---|
+| 明确可加载的工作流 / 独立执行入口 | SKILL.md frontmatter（name/description/触发词）+ 安装说明 + docs/40 | `references/40.md` |
+| 眼镜板以外工程执行同一改版（跨板能力） | 555 呼吸灯工程复跑同一工作流 | `references/p01.md` + `references/41.md` |
+| 记录两板网表差异及失败处置 | 555 vs ESP32-S3 网表差异表 + 逐项失败处置 | `references/41.md` |
+| 测试结果经独立复现 | 全新会话重跑，附命令/返回/产物证据链 | `references/42.md` |
+| 增量改版实证（M2 换料 DRC 复验） | 换 NPTH 孔前后 DRC 如实判 | `references/43.md` |
+
+> 本包随 GitHub 仓库分发、保持连续 commit；评委 clone 后可复现全部证据链。证据链正文已内嵌于 `references/`（脱离仓库亦可逐条核验），仓库内可按文首锚点路径与源 commit 核对 git 历史原文。
+
+## 参考文件（内嵌正文副本 + 权威源锚点，供评委核验）
+
+> 本文件为**赛事提交版**：`references/*.md` 是**内嵌正文副本**——每份开头有权威源锚点（源路径 + 源 commit `c7c9f1a`），随后逐字复制仓库 `docs/`、`prompts/` 对应正文；脱离本仓库单独分发亦可读可用、不失效，仓库内可按锚点 git show 核验一致。来源清单见 `references/00_来源与版本清单.md`。
+
+- 提示词四份：`references/p00.md`（官方配置）、`p01.md`（555 练习·跨板证据）、`p02.md`（ESP32 最小系统）、`p03.md`（迭代改版模板）
+- 引脚电平封装矩阵：`references/26.md`；验收清单：`references/09.md`；CLI 能力边界与卡点 K1~K5：`references/06.md`
+- 方法论主文档：`references/14.md`（**注意其第27行旧表述已作废，以本 Skill 阶段④为准**）
+- 需求/选型/核对/物料/参数/上电：`references/01.md`、`02.md`、`04.md`、`10.md`、`12.md`、`13.md`
+- CLI 生成/验收/改版实录：`references/31.md`、`32.md`、`33.md`
+- 赛事实证链：`references/40.md`（可加载包说明）、`41.md`（跨板+网表差异）、`42.md`（独立复现）、`43.md`（M2 换料复验）
+- 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
+
+> 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
