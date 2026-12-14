@@ -1,0 +1,177 @@
+{
+  "version": "2.0.0",
+  "projectId": "e80811fd06521a968777759b02384400b3659f1e269294adbd0b04da99583567",
+  "components": {
+    "gge2": {
+      "props": {
+        "Footprint": "f46277d6320d5bb7",
+        "Designator": "TP1",
+        "LCSC Part Name": "通孔安装测试点，颜色标识",
+        "Supplier Part": "C238124",
+        "Manufacturer": "Keystone",
+        "Manufacturer Part": "5003",
+        "Supplier Footprint": "-",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/5003/237372.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "dcb96c438af54a9abf65385e9247a593",
+        "3D Model Title": "TEST-TH_D2.54-H4.6-P1.39",
+        "3D Model Transform": "100,99.944,0,0,0,0,-0.197,0,-118.11",
+        "Connector Type": "插针型(穿板)",
+        "Plastic Color": "橙色",
+        "Board Space (Diameter φ/ Length x Width)": "2.5mm",
+        "Name": "5003",
+        "Description": "特性：彩色标记,便于观察和快速识别。是PC测试点终端的经济选择。卡扣式安装,为波峰焊提供可靠固定。线环设计,确保安全防滑测试。节省空间,有超薄和低轮廓设计。高轮廓设计,适用于难以触及的应用。适用于0.062(1.57)和0.093(2.36)PC板的高密度封装。可有效替代绕线柱和绕线架。能牢固夹住J型钩、EZ型钩、抓取器、鳄鱼夹、测试头或探针。高温尼龙底座,非常适合回流焊。非常适合可靠的生产测试和现场服务故障排除",
+        "Unique ID": "gge2",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I3",
+        "DeviceName": "5003",
+        "FootprintName": "TEST-TH_BD2.54-P1.39",
+        "Device": "2022c53460ba7a42",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge1": {
+      "props": {
+        "Footprint": "17604a51ca9ded49",
+        "Designator": "U1",
+        "LCSC Part Name": "NE555",
+        "Supplier Part": "C504549",
+        "Manufacturer": "",
+        "Manufacturer Part": "NE555",
+        "Supplier Footprint": "SOP-8-4.0mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "a3315c1c78f949e6bb82c6eaca1c53c7|0819f05c4eef4c71ace90d822a990e87",
+        "3D Model Title": "SOP-8_L5.0-W4.0-H1.8-LS6.2-P1.27",
+        "3D Model Transform": "244.094,196.85,0,90,0,0,0,0,0",
+        "Name": "NE555",
+        "Description": "",
+        "Unique ID": "gge1",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I2",
+        "DeviceName": "NE555",
+        "FootprintName": "SOP-8_L5.0-W4.0-P1.27-LS6.0-BL",
+        "Device": "7a2dcc918e954915",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    }
+  },
+  "designRule": {
+    "trackPhysics": {
+      "copperThickness1oz": {
+        "name": "copperThickness1oz",
+        "isDefault": true,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.127,
+            "max": 2.54
+          }
+        }
+      },
+      "copperThickness2oz": {
+        "name": "copperThickness2oz",
+        "isDefault": false,
+        "unit": "mm",
+        "strokeValue": {
+          "1": {
+            "default": 0.254,
+            "min": 0.20299934,
+            "max": 2.54
+          }
+        }
+      }
+    },
+    "netRule": {}
+  },
+  "netClass": {},
+  "equalLengthNetGroup": {},
+  "differentialPair": {},
+  "differentialPairGroups": {}
+}

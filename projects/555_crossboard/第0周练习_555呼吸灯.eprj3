@@ -1,0 +1,127 @@
+{
+  "name": "第0周练习_555呼吸灯",
+  "owner_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "creator_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "created_at": "2026-12-13 17:53:47",
+  "updated_at": "2026-12-13 17:53:47",
+  "modifier_uuid": "0819f05c4eef4c71ace90d822a990e87",
+  "content": "第0周练习：555呼吸灯+Type-C充电（工具链测通）",
+  "archive": false,
+  "cbb_project": 0,
+  "thumb": "",
+  "ticket": 1,
+  "g_ticket": 1,
+  "boards": [],
+  "block_symbol_attrs_groups": {},
+  "default_sheet": "2b045ffac64104c0",
+  "branch_uuid": "",
+  "pcb_count": 0,
+  "format": "folder",
+  "profile": {
+    "boards": {
+      "77097ccbc0819ee7": {
+        "uuid": "77097ccbc0819ee7",
+        "title": "Board1",
+        "zIndex": 1
+      },
+      "c9d5b07244e573da": {
+        "uuid": "c9d5b07244e573da",
+        "title": "Board2",
+        "zIndex": 2
+      }
+    },
+    "schematics": {
+      "6be0e7d983b2f626": {
+        "uuid": "6be0e7d983b2f626",
+        "name": "Schematic1",
+        "board": "77097ccbc0819ee7",
+        "source": "",
+        "version": "1797155630892",
+        "updateTime": 1797155630892
+      },
+      "026113978ed82350": {
+        "uuid": "026113978ed82350",
+        "name": "Schematic2",
+        "board": "c9d5b07244e573da",
+        "source": "",
+        "version": "1797238188970",
+        "updateTime": 1797238188970
+      }
+    },
+    "sheets": {
+      "716195e91521063e": {
+        "uuid": "716195e91521063e",
+        "title": "P1",
+        "schematic_uuid": "6be0e7d983b2f626",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797155630892",
+        "updateTime": 1797155630892
+      },
+      "049cdedcc7fa9381": {
+        "uuid": "049cdedcc7fa9381",
+        "title": "P1",
+        "schematic_uuid": "026113978ed82350",
+        "zIndex": 1,
+        "source": "",
+        "version": "1797238188970",
+        "updateTime": 1797238188970
+      }
+    },
+    "pcbs": {
+      "aadb42fbd678ef34": {
+        "uuid": "aadb42fbd678ef34",
+        "title": "PCB1",
+        "board": "77097ccbc0819ee7",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797155629085",
+        "updateTime": 1797155629085
+      },
+      "10ddb5e4c44b72fe": {
+        "uuid": "10ddb5e4c44b72fe",
+        "title": "PCB2",
+        "board": "c9d5b07244e573da",
+        "parent_uuid": "",
+        "source": "",
+        "version": "1797238213800",
+        "updateTime": 1797238213800
+      }
+    },
+    "panels": {
+      "138d54b33aeaf4a2": {
+        "uuid": "138d54b33aeaf4a2",
+        "title": "Panel1",
+        "zIndex": null
+      }
+    },
+    "blockSymbols": {},
+    "owner": {
+      "uuid": "0819f05c4eef4c71ace90d822a990e87"
+    },
+    "simSchematics": {},
+    "simulations": {}
+  },
+  "config": {
+    "defaultSheet": "2b045ffac64104c0",
+    "settings": {
+      "UNIVERSAL": {
+        "dataType": "UNIVERSAL",
+        "data": {
+          "allowLibRename": true,
+          "defaultNetName": true,
+          "wireMultipleNet": true,
+          "netFlagCrossLayerConnection": true,
+          "netLabelCrossPageConnection": true,
+          "busGenerateNetClass": true,
+          "relevanceDisplayRow": "SINGLE",
+          "relevanceBelongSchPage": "NAME",
+          "relevanceLocation": "ZONE",
+          "multipartCrossLayer": true,
+          "nonElectronicAddIntoBom": false,
+          "nonElectronicUpdatePcb": false
+        }
+      }
+    }
+  }
+}
