@@ -55,26 +55,52 @@ ai-glasses-pcb-workflow/
 ```
 
 ## 目标验收表
-| 验收项 | 目标 | 状态 |
-|---|---|---|
-| 原理图 ERC | 0 致命错误、0 错误 | ☐ |
-| PCB DRC | 0 错误、0 未连通飞线 | ☐ |
-| 封装与BOM一致 | 型号/引脚数逐项核对 | ☐ |
-| 电平安全 | 3.3V/5V 无错接 | ☐ |
-| 天线净空 | keepout 区无铺铜/走线 | ☐ |
-| 测试案例 | ≥3 个可运行且通过 | ☐ |
-| 连续commit | 自项目启动起真实连续 | ☐ |
-| 演示视频 | 可正常查看，讲清过程 | ☐ |
-| 统一话题 | README+视频简介均含 #嘉立创EDA AI生态热身赛 | ☐ |
+> 状态口径：✅=已实证完成（附证据）；☐=待 12/28 真工程/GUI 许愿落地后验证，**不虚勾**。电路类 ERC/DRC 清零属现场实测项，当前仅有工具链与脚本实证，未对真工程判定。
+
+| 验收项 | 目标 | 状态 | 证据 / 待办 |
+|---|---|---|---|
+| 仓库公开 | 公开仓库 + 中文 README | ✅ | `weizhinu/ai-glasses-pcb-workflow`（已 push 公开） |
+| 连续 commit | 自项目启动起真实连续 | ✅ | 4 条真实 commit（de74d90/f377cc8/8dcd418/2c4ae43），非临近截止一次性上传 |
+| 统一话题 | README+视频简介均含 #嘉立创EDA AI生态热身赛 | ✅ | 本 README 第3/19行、`video/简介模板.md` 完整保留 |
+| 工具链测通 | doctor 连通 + 5/5 环节可用 | ✅ | `docs/07` 三家模型实测留证（14 图+6 产物）；`docs/06` §1.1 5/5 可用 |
+| 物料核对 | 选型/参数逐项坐实 | ✅(部分) | `docs/10` #1~#6 官方出处坐实，5 项仍待确认逐项给查法 |
+| 测试案例 | ≥3 个可运行且通过 | ✅(可运行) / ☐(真工程通过) | `tests/` 三脚本已坐实并真跑（见下节）；真工程 ERC/DRC 通过待 12/28 |
+| 原理图 ERC | 0 致命错误、0 错误 | ☐ | 待 12/28 GUI 许愿生成后跑 `test_02` 判定（脚本已就绪） |
+| PCB DRC | 0 错误、0 未连通飞线 | ☐ | 同上；已知卡点 K3 原理图→PCB 不同步须先解 |
+| 封装与BOM一致 | 型号/引脚数逐项核对 | ☐ | 待真工程 BOM 导出后逐项核对（docs/04 清单） |
+| 电平安全 | 3.3V/5V 无错接 | ☐ | 待真板核对；设计口径见 docs/02、docs/09 |
+| 天线净空 | keepout 区无铺铜/走线 | ☐ | 待导入模组 DXF 坐实精确 mm（docs/10 #6）；外壳四周≥15mm 已确认 |
+| 制造文件导出 | BOM/网表/Gerber 齐全非空 | ✅(工具链) / ☐(真工程) | `test_03` 真跑导出成功（网表 components:{} 空属 K3，真工程待验） |
+| 演示视频 | 可正常查看，讲清过程 | ☐ | 脚本+简介模板已就绪（`video/`），视频须本人第7周真人录制，AI 不代录 |
 
 ## 测试案例
-见 `tests/` 目录；每个含成立条件、运行命令、预期结果。具体 invoke API 落地时按 `lceda-pro doc api` 查询填写，不凭记忆编造。
+三个脚本均已从占位框架坐实为**可运行**版本（2026-12-14 TASK-014 完成），并已用练习工程在 Git Bash 真跑验证：test_01 doctor 真连通；test_03 三件制造文件真实导出判 PASS；test_02 对有 1 项 DRC 错误的练习工程如实判 FAIL（**未硬编码 PASS**）。所有命令出自 `lceda-pro doc api` 一手实证，不凭记忆编造；确切参数现场以 doc api 签名为准 [指南 §8.1]。
+
+> 前置：装嘉立创EDA专业版 V4.1.93+（DRC 详细接口所需）、lceda-pro 加入 PATH（本机 `D:\lceda-pro\`），用 **Git Bash** 运行；先打开一个编辑器窗口（doctor connected:true 前置）。
+
+| 测试 | 安装/前置 | 运行命令 | 预期结果 |
+|---|---|---|---|
+| test_01 工程可打开 | doctor 连通 + 工程非空（非 0 字节占位） | `bash tests/test_01_project_created.sh` | doctor ok/connected:true；真工程 open 返回 sessionId（headless，脚本自动回收）；0 字节占位则报"[待核实]"不误判 |
+| test_02 ERC/DRC 清零 | 测试1通过；工程已生成原理图+PCB；需 sessionId | `bash tests/test_02_erc_drc_clean.sh <sessionId>` | value.ok:true 才 PASS（ERC 0fatal/0error、DRC state=passed 且 0 违规且结果完整）；否则 FAIL 退出1，明细见 value.erc/drc/notes |
+| test_03 制造文件导出 | 测试2通过；需 sessionId + 导出目录 | `bash tests/test_03_fab_outputs_exist.sh <sessionId> [exportDir]` | invoke value.ok:true + exports/ 下 BOM.xlsx/Netlist.net/Gerber.zip 存在且非空；文件齐全 ≠ 可打样，仍按 docs/04 人工核对 |
+
+配套文件：`tests/erc_drc_check.js`（ERC/DRC 判定）、`tests/export_fab.js`（制造导出），由 shell 经 `invoke --code-file` 调用。sessionId 由 `lceda-pro open --path <工程.eprj3> --headless true` 获取；**勿用 origin:user 用户会话跑测试**，跑完 `session close --session <id> --destroy` 回收。真工程 ERC/DRC=0 与导出内容完整性待 12/28 现场验证。
 
 ## 已知限制
-- AI 一次出不来能直接打样的板，人工核对（docs/04）不能省。
-- ERC/DRC 清零、封装与实物一致需逐项人工确认。
+> 详见 `docs/06`（CLI 能力边界 K1~K5）与 `docs/10`（打样前物料核对 5 项待确认）。
+
+**工具链硬边界（docs/06 实证）**
+- K1：CLI 无"自然语言→电路"生成 API（搜 AI/生成/许愿全部 total=0）；官方许愿式提示词不能在 CLI 层一次生成整板，生成需靠 GUI 内置 AI 或 AI 逐图元搭。
+- K2：批量放置元件超时（9 颗串行 create 触发 180s REQUEST_TIMEOUT），须每批 1~2 颗。
+- K3：原理图→PCB 元件不同步（importChanges:true 但 PCB 元件 0，网表 components 空、DRC Netlist Error）——ERC/DRC=0 的最大障碍，未解前不保证网表正确。
+- K4：PCB 源格式校验报 4 项 SCHEMA_REQUIRED（4.1.128 客户端版本格式差异，非手写引入），是否需修待现场判断。
+- K5：工程落盘双路径（CLI 工作区 `Documents\LCEDA-Pro\projects\` + 用户指定目录并存）。
+
+**设计/交付边界**
+- AI 一次出不来能直接打样的板，人工核对（docs/04）不能省；ERC/DRC 清零、封装与实物一致需逐项人工确认。
+- docs/10 仍待确认 5 项：底板天线 keepout 精确 mm（须导入模组 DXF）、各 LDO 候选 θJA、AMS1117 原厂册核对、90Ω 差分出处层级、最终 LDO 选型拍板；查不到不瞎编。
 - 模型只是工具，核心是"怎么用 AI 驾驭设计"的工作流。
-- 演示视频不要求露脸或专业剪辑，但要讲清场景、真实操作、异常处理与限制。
+- 演示视频不要求露脸或专业剪辑，但要讲清场景、真实操作、异常处理与限制；**须本人第7周真人录制，AI 不代录/不代报名/不代打样**。
 
 ## 许可
 MIT（见 LICENSE）。
