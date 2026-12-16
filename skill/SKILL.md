@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 1.9.0
+version: 2.0.0
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -44,7 +44,8 @@ agent_created: true
 8. **防复发速查（每次开工前扫一遍，见 `references/52.md`）**：K1~K28+S1 已按六类错误模式归纳成可勾选检查项——猜 API 先 `doc api` 实查（K3/K11~K13）、看表面别下结论（K7/K23/K10）、引脚禁照搬网图（K20/K21/K24/K25/S1）、批量操作每批1~2颗+逐条复查（K2/K9/K17/K19）、小件逐一核 BOM（K22/K26）、会话卫生（K5/K8）、异步就绪 waitForReady 要重试6次且每次间 `await sleep(1500)`（K27/K28，否则空列表假 FAIL）。每遇新坑必须提炼成可勾选的防复发动作写回台账+本节，不只"知道了"。skill 稳定/用户定稿前须走一次**精炼闸门**（去重重组→重写简洁版→跑通 run_workflow.sh+test_01/02/03→通则替换旧版留归档），连线/反哺期不提前精炼。
 9. **信号网落地连线（见 `references/53.md`）**：按 docs/48+49 决策表逐脚绑网标时——①**U1 符号 pinNumber≠GPIO 名**（IO15=pin8、RXD0=pin36…），必须按 `pinName` 动态查 `pins[].x/y`，禁按 pin 号当 GPIO 号硬连（K30）；②**补料位号先读工程现状**再编（docs/49 说补 C3 但工程 C3 已被 10uF 占用→改用 C4，K31）；③`sch_SourcePrimitiveComponent.add` 的 `Device/Symbol/Footprint` 禁经 properties 覆盖（内部维护），放同料用库标准 `name`（K32）；④**PCB 同步用 `pcb_Document.importChanges(undefined,true)`**（`sch_Document` 单参返 false，K33）；⑤ERC/PCB 图元查询前先 `activateDocument` 目标页/板，切页后 PCB getAll 会返空（K34）；⑥密集长跨距信号网 `autoRouting` 常 0/N 失败、手工直线引入 Safe Spacing，须先缩器件跨距再布线，DRC 未清零就如实判不可打样（K35）；⑦**禁用 shell/python 生成含引号 JS**（双引号被吃成正则 `/…/` 致调用全失败），用 Write 工具直接写脚本（K36）。
 10. **信号网布线与 DRC 清零（见 `references/54.md`）**：①**先确认所有器件在板框内**再布线——补料器件易落在框外（TASK-065 的 C4/R1/R2 在 y≈-8200、跨距 6000mil），用 `pcb_PrimitiveComponent.modify(id,{x,y})` 网格搜索安全落点（避开所有 pad/线/过孔、距关联目标 pad ~70mil）移入框内，验证旧线/过孔未断（K41）；②**布线净空必须按层判断**——顶层走线只与同层 layer1 线冲突，layer2 的 GND 横线不构成顶层障碍，TH pad（layer12）顶/底均可见可从顶层直连；误把 layer2 当顶层障碍会把大量网误判不可布（本单由此翻案：19/24 网可顶层直连、2054mil 长距直线也安全，推翻 K35"长跨距不可布"的旧结论，K39）；③`pcb_PrimitiveLine.getAll(layer)` 传层参数返 0，不带参数才返全部（K38）；④`autoRouting` 累计 3 次 0/N 即按 §5 停止转手工 `pcb_PrimitiveLine.create(net,1,sx,sy,ex,ey,8)`；⑤`beginCommandGroup()` 须传非空 groupId 否则 commit 报 INVALID_PARAM（线仍落盘，K37）；⑥多 PCB 工程导出三件须先激活目标板 PCB2（`pcbs[0]` 常是空板 PCB1、网表 847B 空，K40）；⑦DRC 未清零就如实判不可打样、逐条列残留网络，不放宽断言。
-11. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
+11. **旧工程「元件入框」前先核实整板板框是否存在（见 `references/55.md`）**：①早期 CLI 生成工程（esp32 最小系统 / 555 练习板）**可能没有整板板框图元**，layer48 上的小矩形是封装 courtyard 不是板框——**开工先查框**：文件级查 `pcb/PCB2.epcb2` 的 `POUR` type 记录与 `path:["R",...]` 整板矩形（AI 眼镜板的框是 `layerId:11 ["R",-180,-4000,4560,3950]`），API 级查 `pcb_PrimitivePour.getAll()`；②反证判据：若器件焊盘跨度 > 所谓"板框"内尺寸（555 的 U1 y 跨 217.9mil > "框"内高 153.5mil）则该矩形绝非板框（K42）；③无框则如实判「入框前提不成立」，**不臆造板框、不把 courtyard 当板框、不改早期实证工程原始状态**（证据链一致性），补板框须窗口零另决策；④单文件 eprj3 新会话首次 `dmt_Pcb.getAllPcbsInfo()` 可能返空（K29 症状），先 `dmt_Project.getCurrentProjectInfo()` 预热再取（K43）。
+12. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
 
 ## 八阶段工作流（输入 / AI 做什么 / 人做什么 / 输出 / 证据）
 
@@ -138,6 +139,7 @@ agent_created: true
 | 犯错复盘防复发 + 最终精炼闸门 | K1~K26+S1 六类错误模式 + 逐坑可勾选检查项 + 遇新坑闭环 + 精炼跑通闸门 | `references/52_错误复盘防复发速查.md` |
 | 信号网落地连线实证 | 按 docs/48+49 决策表逐脚绑网标（网表已连脚 28→91）+ 补料落地（19→22 器件）+ ERC 5→3 浮脚、DRC 69 未布线如实判不可打样 + K30~K36 | `references/53_信号网落地连线实录.md` |
 | 信号网布线 + DRC 清零实证 | 框外料移入框内（22/22）+ 按层判断手工逐网布线（69→25、106 线、无 Safe Spacing）+ ERC 0fatal/117warn + 三件重导 + 残留如实判不可打样 + K37~K41 | `references/54_信号网布线DRC清零实录.md` |
+| 旧工程元件入框实证 | 文件级+API 级双重实证两旧工程**无整板板框**（POUR=0、`["R"]`矩形=0，layer48 小矩形=封装 courtyard）+ 入框前提不成立如实判 + 不改实证工程原始状态 + K42/K43 | `references/55_旧工程元件入板框实录.md` |
 
 > 本包随 GitHub 仓库分发、保持连续 commit；评委 clone 后可复现全部证据链。证据链正文已内嵌于 `references/`（脱离仓库亦可逐条核验），仓库内可按文首锚点路径与源 commit 核对 git 历史原文。
 
@@ -160,6 +162,7 @@ agent_created: true
 - 防复发速查反哺：`references/52_错误复盘防复发速查.md`（用户「犯错必复盘防复发」→ 台账 `中控/错误复盘与防复发台账.md` 的 skill 内嵌速查版：K1~K26+S1 六类错误模式 + 逐坑可勾选防复发动作 + 遇新坑6步闭环 + 最终提交前精炼版重写/跑通闸门；skill 升 v1.7.0）
 - 信号网落地反哺：`references/53_信号网落地连线实录.md`（TASK-065 真跑：按 docs/48+49 决策表逐脚绑 54 网标（U1 按 pinName 动态取坐标）、补料 R1/R2/C4 落地（19→22 器件）、D1 留空+注释、`pcb_Document.importChanges(undefined,true)` 同步、ERC CHECKFLOATPIN 5→3（117 warn/0 fatal）、DRC 69 项 No Connection 未清零如实判不可打样、三件重导非空；新坑 K30~K36：pinNumber≠GPIO 名、补料位号冲突、库属性禁覆盖、同步 API 对象错、切页后 PCB getAll 空、autoRouting 0/N、shell 生成 JS 引号被吃；skill 升 v1.8.0）
 - 信号网布线反哺：`references/54_信号网布线DRC清零实录.md`（TASK-066 真跑：框外补料 C4/R1/R2 网格搜索安全落点移入板框（22/22 入框、超长跨距 6120mil→70mil）、autoRouting 累计 3 次 0/N 转手工、**按层判断净空翻案**（顶层只查 layer1 线、TH pad 顶底可见，19/24 网可顶层直连、2054mil 长距直线安全，推翻 K35 旧结论）、逐网布线 DRC 69→25（清 44 项、106 线、无 Safe Spacing）、ERC 0fatal/117warn、针对 PCB2 重导三件（网表 61958B/comp=22、Gerber 78978B）、残留 24 项被电源地网格封锁如实判不可打样；新坑 K37~K41：beginCommandGroup 需 groupId、getAll(layer) 传参返 0、净空按层判断、export_fab 写死 PCB1 空板、补料须在框内；skill 升 v1.9.0）
+- 旧工程入框反哺：`references/55_旧工程元件入板框实录.md`（TASK-067 真跑：esp32 最小系统 18 件/555 练习板 2 件基线导出，**推翻任务书前提**——两旧工程无整板板框图元（文件级 POUR/R矩形=0、API 级 Pour/Region/Polyline/Line 全 0，layer48 小矩形=封装 courtyard；反证 555 U1 焊盘 y 跨 217.9mil>"框"内高 153.5mil），如实判「入框前提不成立」、不臆造板框/不改实证工程原始状态；新坑 K42=入框前先核板框存在性+别把 courtyard 当板框、K43=单文件 eprj3 首次 getAllPcbsInfo 返空需 getCurrentProjectInfo 预热；skill 升 v2.0.0）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
