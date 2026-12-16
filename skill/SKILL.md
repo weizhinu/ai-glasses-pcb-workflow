@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 1.2.0
+version: 1.3.0
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -68,12 +68,12 @@ agent_created: true
 
 ### ④ 生成（⚠️ 口径已修正：CLI 逐图元，非 GUI 内置 AI）
 - **⚠️ 旧口径已证伪**：早期 `docs/14` 第27行写"电路生成靠 GUI 内置 AI"——本机嘉立创 EDA 4.1.128 菜单实测**无** NL→电路生成入口，此说法作废。**不得照抄**。
-- **当前定案**：CLI 无单一"自然语言→电路"API（K1，`doc api --search` 搜 AI/生成/许愿全 `total=0`，见 `references/06` K1）。走**路线 B：CLI 逐图元生成**——`dmt_Project.createProject` + `openProject` + `createBoard` 建工程，Source 系列 `sch_SourcePrimitiveComponent.add` 放件（每批 1~2 颗规避 K2 超时），`importChanges(force)` 同步 PCB（攻克 K3），再 DRC/导出。
-- AI：逐图元放件用 Source 系列 API（`sch_SourcePrimitiveComponent.add`，每批 1~2 颗避 K2），`importChanges(force)` 同步 PCB（攻 K3）；放件完成后用 `scripts/run_workflow.sh <.eprj3路径>` 跑"doctor→open --path 开工程→导出三件→回读网表"闭环，配合 `scripts/erc_drc_check.js`/`tests` 做 DRC 与格式校验；每步核 `ok` + `value` + 磁盘产物。
+- **当前定案**：CLI 无单一"自然语言→电路"API（K1，`doc api --search` 搜 AI/生成/许愿全 `total=0`，见 `references/06` K1）。走**路线 B：CLI 逐图元生成**——`dmt_Project.createProject` + `openProject` + `createBoard` 建工程，Source 系列 `sch_SourcePrimitiveComponent.add` 放件（每批 1~2 颗规避 K2 超时），`importChanges(undefined, true)` 同步 PCB（攻克 K3，参数口径见下方 ⚠️），再 DRC/导出。
+- AI：逐图元放件用 Source 系列 API（`sch_SourcePrimitiveComponent.add`，每批 1~2 颗避 K2）；同步 PCB 前**先激活目标 PCB**（`dmt_Pcb.getAllPcbsInfo`→`openDocument`→`waitForDocumentReady`→`activateDocument`），再用 `pcb_Document.importChanges(undefined, true)` 强制导入（攻 K3，**勿写 `importChanges(true)`**——true 会落到 uuid 位、force 默认 false 导致空导入，见 references/48 K11）；放件完成后用 `scripts/run_workflow.sh <.eprj3路径>` 跑"doctor→open --path 开工程→导出三件→回读网表"闭环，配合 `scripts/erc_drc_check.js`/`tests` 做 DRC 与格式校验；每步核 `ok` + `value` + 磁盘产物。
 - 人：确认生成方向；首次真板封装/电平/天线仍需人工核对。
 - 输出：eprj3 工程（原理图 + PCB）+ 导出三件 BOM/网表/Gerber。
 - 证据：CLI 实录 `references/31`、验收结论 `references/32`；API 签名现场 `doc api` 实查。
-- ⚠️**K3 实测警示`（references/47）**：2026-12-16 全新工程真跑——放件 19 颗、`pcb_Document.importChanges(true)` 返回 true 后，**PCB 器件仍为 0、网表 `components:{}` 空、PCB2 DRC failed**，K3 稳定复现。docs/34"未重现 K3"结论**仅限特定条件**，不可当作通用保证；脚本判 FAIL 如实保留，不放宽断言、不伪造 components。
+- ✅**K3 已攻克（TASK-063，references/48）**：2026-12-16 眼镜板真跑确诊根因——旧写法 `importChanges(true)` 把 `true` 传给第一个参数 `uuid`、`force` 落默认 `false`（交互确认模式），无头返回 `true` 仅表示"已发起确认流程"、变更从未应用（新坑 **K11**）。正解三步：① `dmt_Pcb.getAllPcbsInfo()`→`openDocument(pcb.uuid)`→`waitForDocumentReady`→`activateDocument(tabId)` 激活目标 PCB（多板工程必须，新坑 **K12**）；② `pcb_Document.importChanges(undefined, true)`（uuid 省略=同 Board 关联原理图，force=true 跳过确认并等待）；③ 回读 PCB 器件 + 网表 components + 磁盘 `.epcb2`。眼镜板实测 PCB 0→19、网表 0→19、磁盘 316B→742382B、三件重导非空。ERC 须先激活目标原理图页再 `sch_Drc.check`（否则 `doctype(3) not support`，新坑 **K13**）。K3 攻下后 DRC 由"导入错误"转为真实悬空脚 No Connection（眼镜板 17 项），属下一层未连线问题、如实记不放宽。
 
 ### ⑤ 核对（ERC/DRC/封装/电平/天线）
 - 输入：生成的工程。
@@ -142,6 +142,7 @@ agent_created: true
 - 赛事实证链：`references/40.md`（可加载包说明）、`41.md`（跨板+网表差异）、`42.md`（独立复现）、`43.md`（M2 换料复验）
 - 运行/核验辅助：`tests/README.md`（三测试案例运行口径，脱离仓库亦可核验）、`references/46_覆盖度矩阵与AB对照设计.md`（H1 覆盖矩阵 + H3 A/B 对照设计，A/B 结果如实标注待实跑）
 - 真跑反哺：`references/47_AI眼镜板真跑实录与K7-K10.md`（用本 Skill 真画 AI 眼镜成品板全程实录：19 器件/11 网标/三件导出，ERC 36warn、K3 复现、新卡点 K7~K10 与库符号差异 S1；如实判未达可打样）
+- K3 攻克反哺：`references/48_K3攻克与网表坐实实录.md`（TASK-063 真跑攻下 K3：根因 `importChanges(true)` 参数错位、正解 `importChanges(undefined,true)`+激活目标 PCB，PCB 0→19/网表 0→19/磁盘 742KB；新坑 K11 参数错位、K12 多 PCB 未激活、K13 ERC 查错页；ERC 36warn/DRC 17 No Connection 如实判未达可打样）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
