@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 1.4.0
+version: 1.5.0
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -39,7 +39,8 @@ agent_created: true
 3. **先查后动**：任何 API 用 `doc api --class-name <类> --method-name <方法>` 实查签名，不凭记忆猜参数；`invoke` 顶层 `ok:true` 只代表 JS 跑完，业务结论看 `value` + 磁盘产物。**⚠️`eda.*` 返回结构不统一**（K7）：`lib_Device.search`/`dmt_Project.createProject`/`dmt_Board.createBoard` **直返业务值**（无 `ok` 字段），而 `sch_SourcePrimitiveComponent.get`/`waitForPersistReady` 返回 `{ok,value}` 包装——凭 `r.ok` 统一判断会把成功误判为失败；逐个按实测结构取值。
 4. **会话 ID 实测**（K8）：`open --path` 每次生成**新 sessionId**，传 `--session` 不生效；必须取返回的 `sessionId` 供后续 invoke。`createProject` 自带 Board1，`createBoard()` 再加 Board2；同会话多次叠加会报"原理图名称不唯一"（K9），放件前从 `getCurrentProjectInfo` 动态取 Schematic 名、并选对目标 PCB。
 5. **库名不可信**（K10）：`lib_Device.search` 结果须读属性/封装核对——实测 `5003测试点` 不存在（真名 `5009`）、`SSD1306-330MT` 实为电感（真 OLED 是 `OLED-6PIN`）。只看名字会放错件。
-6. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
+6. **依据三层法（信号脚/引脚分配必用，见 `references/50.md`）**：用户不懂提供依据时，依据不由用户给，而是 AI 自己查——①第一层芯片硬约束（原厂 datasheet/IDF 文档，唯一解：哪些 GPIO 禁用，如 strapping、flash/PSRAM 占用、R8 的 Octal PSRAM 占 GPIO33~37）；②第二层外设信号需求（模块规格书/工程符号引脚定义，唯一解：每个外设必须要哪些信号）；③第三层成熟参考设计（官方开发板/模组厂参考 pin map，多解：任选一组不冲突的合法分配）。硬约束直接排除、外设需求逐脚列、参考设计选一组、查不到的标「待确认+查法」绝不脑补。禁止照搬网上接线图（库符号脚序可能与通用模块不同，K21）。
+7. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
 
 ## 八阶段工作流（输入 / AI 做什么 / 人做什么 / 输出 / 证据）
 
@@ -128,6 +129,7 @@ agent_created: true
 | 测试结果经独立复现 | 全新会话重跑，附命令/返回/产物证据链 | `references/42.md` |
 | 增量改版实证（M2 换料 DRC 复验） | 换 NPTH 孔前后 DRC 如实判 | `references/43.md` |
 | 悬空脚连线到 DRC 清零实证 | 电源/地网标→显式走线/过孔→DRC 0；信号 GPIO 不臆造 | `references/49_ERC_DRC悬空脚连线实录.md` |
+| 信号脚依据自主查证与 GPIO 分配决策 | 三层依据法（硬约束/外设需求/参考设计）→ 可执行分配表 + 待确认清单 | `references/50_信号脚依据查证与GPIO分配决策.md` |
 
 > 本包随 GitHub 仓库分发、保持连续 commit；评委 clone 后可复现全部证据链。证据链正文已内嵌于 `references/`（脱离仓库亦可逐条核验），仓库内可按文首锚点路径与源 commit 核对 git 历史原文。
 
@@ -145,6 +147,7 @@ agent_created: true
 - 真跑反哺：`references/47_AI眼镜板真跑实录与K7-K10.md`（用本 Skill 真画 AI 眼镜成品板全程实录：19 器件/11 网标/三件导出，ERC 36warn、K3 复现、新卡点 K7~K10 与库符号差异 S1；如实判未达可打样）
 - K3 攻克反哺：`references/48_K3攻克与网表坐实实录.md`（TASK-063 真跑攻下 K3：根因 `importChanges(true)` 参数错位、正解 `importChanges(undefined,true)`+激活目标 PCB，PCB 0→19/网表 0→19/磁盘 742KB；新坑 K11 参数错位、K12 多 PCB 未激活、K13 ERC 查错页；ERC 36warn/DRC 17 No Connection 如实判未达可打样）
 - DRC 清零反哺：`references/49_ERC_DRC悬空脚连线实录.md`（TASK-064 真跑：导入后 DRC 18→36 是未布线显性化、19 个电源/地网标坐实、显式走线/过孔把 DRC 36→0、三件重导非空；新坑 K14~K19：DRC 上升判读、API 覆铜重建空、批量删线失败、过孔尺寸硬指标、安全间距绕障、原生分割 ID 失效；ERC 5 组信号浮脚未坐实，不虚勾最终可打样）
+- 信号脚依据反哺：`references/50_信号脚依据查证与GPIO分配决策.md`（用户「不懂提供依据」→ 三层依据法自主查证：①原厂册硬约束（R8 的 Octal PSRAM 占 GPIO33~37、strapping、flash 占用）②19 器件信号需求（以工程符号脚位为准）③官方开发板成熟 pin map；产出可执行的 GPIO 分配决策表 + 7 项待确认；新坑 K20~K23：R8 占 33~37、OV2640 符号脚序与通用模块不同禁照抄、Type-C CC 下拉/CH340C V3 退耦易漏料、ERC 报 5 组浮脚≠只 5 组悬空；决策≠已连线≠可打样）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
