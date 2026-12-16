@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 2.4.0
+version: 2.5.0
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -49,6 +49,8 @@ agent_created: true
 13. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
 
 14. **ERC 悬空脚坐实与 NC 落盘双链路（见 `references/59.md`）**：①任务书「CHECKFLOATPIN N」的 N 是**组数不是脚数**——实测 3 组实为 72 脚，须先导出全部位号.引脚号再分治，不按字面脚数干（K46 同类）；②逐脚按 docs/48+49 硬约束分三类——**A 明确有意悬空**（符号标 NC/未用 MODEM 脚/SBU/有意留空）才标 NC、**B 应接线**（有依据但需布线，不因 DRC 瓶颈在原理图层臆造 NC）、**C 待确认**（查不到标「待确认+原因+查法」不臆造）；**strapping（GPIO0/3/45/46）、USB（19/20）、UART0（43/44）、Octal-PSRAM（26~37）绝不乱标 NC**；③`setNoConnect` 后**落盘与画布是两条独立链路**——`waitForAllDocsConsistent` 只更新画布、`waitForPersistReady` 才写盘，`ok:true` 不等于落盘（TASK-051 标 NC 但 ERC 仍报的根因）；必须四步：`setNoConnect`+双 wait+**关会话重开复核 ERC 计数**（K50）；④ERC 悬空未清零如实判不可打样、不放宽。
+15. **可打样终验逐项核 + ERC 违规组数≠脚数（见 `references/60.md`）**：①终验按六判据逐项给 CLI/磁盘证据——DRC=0、ERC fatal/error=0 且悬空坐实、网表 components 非空且原理图↔PCB 同步、引脚级坐实、器件全在板框内、BOM/网表/Gerber 三件齐；**全绿才判可打样，缺项如实判「可人工核对·不可打样」、逐条列残留、不放宽**（K51 前置）；②**`sch_Drc.check(true,false,true)` 详细数组的 `byRule[rule]` 计数是「违规组数」，不是脚数也不是 warning 数**——`CHECKFLOATPIN:2` 实为 2 组共 43 脚（展开各违规的 `primitives[]` 得 30+13），终验/坐实类任务必须展开 primitives 数真实悬空脚数，禁拿 byRule 数字当脚数（K51，TASK-070「3=组数」坑另一面）；③器件在框内核法=文件级解析 COMPONENT 段 `x/y` + ATTR 段 `key":"Designator"` 按 parentId 配对，板框取 layerId=11 的 `path:["R",...]`；④终验自建 headless 只读、destroy 回收、不碰用户会话、不 git 写/不下单。
+
 ## 八阶段工作流（输入 / AI 做什么 / 人做什么 / 输出 / 证据）
 
 > 顺序执行，每阶段产出留证据；阶段④的生成口径**已按最新实证修正**（见下方 ⚠️），不得照抄 docs/14 第27行旧表述。
@@ -145,6 +147,8 @@ agent_created: true
 | 电源地重布与落盘实证 | 跨会话重开核真实基线（推翻上单"106线/DRC25"假象、实为 80线/DRC72）+ save 落盘实证（833295→833926B）+ 并行总线扇出交叉诊断（批量17条 DRC→176 回退、逐条仅2条安全）+ DRC 69 如实判 + K44~K46 | `references/56_电源地重布与落盘实证.md` |
 | 电源地封锁诊断与 DRC 清零不可达 | DRC 违规坐标反证 +3V3 y-1750/+5V y-1100 横线封锁（任务书方向正确）+ 密集并口 pad 改线宽 4~8mil 均+4铜厚（与线宽无关、路径撞pad）+ 2层板CLI不可达如实判 + 自动落盘坑 | `references/58_电源地封锁诊断与DRC清零不可达实录.md` |
 | ERC 悬空脚坐实（72 脚三分类 + NC 落盘双链路） | 「CHECKFLOATPIN 3」实为 3 组 72 脚（口径推翻）+ 按 docs/48+49 分 A 有意悬空/B 应接线/C 待确认三类 + A 类 28 脚 setNoConnect 坐实 ERC 72→43 + 落盘/画布双链路实证（K50）+ 重开会话复核持久 + 剩余 43 脚如实列不臆造 | `references/59_ERC悬空脚坐实实录.md` |
+| 可打样终验（六判据逐项核 + 如实判定） | DRC failed/69 + ERC fatal0/error0 但 CHECKFLOATPIN 2 组=43 脚 + 网表 comp22↔PCB22 同步 + 22/22 器件在框 + 三件齐，逐项 CLI/磁盘证据判定表 + 如实判「可人工核对·不可打样」不放宽 + K51 违规组数≠脚数（展开 primitives 数脚） | `references/60_可打样终验实录.md` |
+| 制造文件包完整性 + 物料核对 | BOM/网表/Gerber 双命名非空 + Gerber 15 层含 PTH/NPTH/过孔钻孔 + BOM↔网表↔PCB 位号料号三方一致（22/22 零差异）+ docs/10+12 物料逐项出处 + 无独立坐标文件/天线 mm/θJA/选型如实标待确认，AI 只备料不代下单 | `references/61_制造文件包与物料核对实录.md` |
 
 > 本包随 GitHub 仓库分发、保持连续 commit；评委 clone 后可复现全部证据链。证据链正文已内嵌于 `references/`（脱离仓库亦可逐条核验），仓库内可按文首锚点路径与源 commit 核对 git 历史原文。
 
