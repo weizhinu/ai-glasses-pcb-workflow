@@ -45,7 +45,7 @@ try {
     let tabId;
     try {
       tabId = await eda.dmt_EditorControl.openDocument(p.uuid);
-      const ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 60000);
+      const ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 15000);
       if (!ready) { result.notes.push('ERC: 原理图页 ' + p.name + ' 未就绪，跳过'); continue; }
       // K13 防复发：检查前必须激活目标原理图页，否则 doctype(3) not support / 查错页
       await eda.dmt_EditorControl.activateDocument(tabId);
@@ -81,7 +81,7 @@ try {
     const rec = { name: p.name, gate: null, state: null, totalCount: null, failedItems: null, ready: false };
     try {
       const tabId = await eda.dmt_EditorControl.openDocument(p.uuid);
-      rec.ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 60000);
+      rec.ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 15000);
       if (!rec.ready) { result.notes.push('DRC: PCB ' + p.name + ' 未就绪，跳过'); allPassed = false; boards.push(rec); continue; }
       // K12 防复发：DRC 前激活目标 PCB（多板工程 PCB1 空/PCB2 为目标，不激活则查空板）
       rec.activated = await eda.dmt_EditorControl.activateDocument(tabId);

@@ -43,12 +43,38 @@ try {
 try {
   const pcbs = await eda.dmt_Pcb.getAllPcbsInfo();
   if (!pcbs || !pcbs.length) { result.note = '工程内无 PCB，无法导出制造文件'; return result; }
-  const tabId = await eda.dmt_EditorControl.openDocument(pcbs[0].uuid);
+  // K29 防复发：禁止写死 pcbs[0]——多板工程 PCB1 常为空板/未就绪，写死会导致
+  // "PCB PCB1 未就绪" 假 FAIL。复用 run_workflow.js 已验证的选板法：逐板探测
+  // components，优先选非空且就绪的板（K40/K12 同类）。
+  result.pcbCandidates = [];
+  let chosen = null;
+  for (const p of pcbs) {
+    const rec = { name: p.name, uuid: p.uuid, ready: false, components: null };
+    try {
+      const tabId = await eda.dmt_EditorControl.openDocument(p.uuid);
+      rec.ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 15000);
+      if (rec.ready) {
+        const probe = await eda.pcb_ManufactureData.getNetlistFile('probe', 'JLCEDA');
+        if (probe && typeof probe.text === 'function') {
+          try {
+            const j = JSON.parse(await probe.text());
+            rec.components = Object.keys((j && j.components) || {}).length;
+          } catch (e) { rec.componentsErr = String(e); }
+        }
+      }
+    } catch (e) { rec.err = String(e); }
+    result.pcbCandidates.push(rec);
+    if (!chosen && rec.ready && rec.components > 0) chosen = p;
+  }
+  // 无非空板时退回首块就绪板（不伪造 components，让 shell 侧回读判 FAIL，见 K3）
+  if (!chosen) chosen = pcbs.find((p, i) => result.pcbCandidates[i] && result.pcbCandidates[i].ready) || pcbs[0];
+  const tabId = await eda.dmt_EditorControl.openDocument(chosen.uuid);
   const ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 60000);
-  if (!ready) { result.note = 'PCB ' + pcbs[0].name + ' 未就绪'; return result; }
-  // K12 防复发：导出前激活目标 PCB，避免多板工程取空板导出空文件
+  if (!ready) { result.note = '选中的 PCB ' + chosen.name + ' 未就绪'; return result; }
   await eda.dmt_EditorControl.activateDocument(tabId);
-  result.pcb = pcbs[0].name;
+  result.pcb = chosen.name;
+  result.pcbComponents = (result.pcbCandidates.find((c) => c.uuid === chosen.uuid) || {}).components;
+  result.note = '选板：' + result.pcbCandidates.map((c) => c.name + '=' + (c.components === null ? '?' : c.components)).join(', ') + ' → 选 ' + result.pcb;
 } catch (e) {
   result.note = '打开 PCB 失败 ' + String(e);
   return result;
