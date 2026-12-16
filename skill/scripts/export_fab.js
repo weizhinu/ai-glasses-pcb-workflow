@@ -26,12 +26,17 @@ if (!outDir || outDir.slice(-1) !== '/') {
   return result;
 }
 
-// 导出前先等工程树就绪（doc api DMT_Project.waitForReady remarks：工程树异步刷新，
-// open 后立即读 getAllPcbsInfo 会得到空列表），再确保 PCB 文档已打开且就绪
+// 导出前先等工程树就绪（K27 防复发：waitForReady 单次常 false，必须重试；
+// run_workflow.js 实测首轮 false、第2轮才 true），再确保 PCB 文档已打开且激活就绪
 try {
-  const prjReady = await eda.dmt_Project.waitForReady(undefined, 60000);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let prjReady = false;
+  for (let i = 0; i < 6 && !prjReady; i++) {
+    prjReady = await eda.dmt_Project.waitForReady(undefined, 15000);
+    if (!prjReady) await sleep(1500); // K28 防复发：重试间必须让出时间，否则6次瞬间跑完仍 false
+  }
   result.projectReady = prjReady;
-  if (!prjReady) result.note = '工程树 waitForReady=false，PCB 列表可能不完整';
+  if (!prjReady) result.note = '工程树 waitForReady 6 次仍 false，PCB 列表可能不完整';
 } catch (e) {
   result.note = 'waitForReady 异常 ' + String(e);
 }
@@ -41,6 +46,8 @@ try {
   const tabId = await eda.dmt_EditorControl.openDocument(pcbs[0].uuid);
   const ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 60000);
   if (!ready) { result.note = 'PCB ' + pcbs[0].name + ' 未就绪'; return result; }
+  // K12 防复发：导出前激活目标 PCB，避免多板工程取空板导出空文件
+  await eda.dmt_EditorControl.activateDocument(tabId);
   result.pcb = pcbs[0].name;
 } catch (e) {
   result.note = '打开 PCB 失败 ' + String(e);

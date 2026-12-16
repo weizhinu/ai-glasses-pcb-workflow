@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 1.6.0
+version: 1.7.0
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -41,7 +41,8 @@ agent_created: true
 5. **库名不可信**（K10）：`lib_Device.search` 结果须读属性/封装核对——实测 `5003测试点` 不存在（真名 `5009`）、`SSD1306-330MT` 实为电感（真 OLED 是 `OLED-6PIN`）。只看名字会放错件。
 6. **依据三层法（信号脚/引脚分配必用，见 `references/50.md`）**：用户不懂提供依据时，依据不由用户给，而是 AI 自己查——①第一层芯片硬约束（原厂 datasheet/IDF 文档，唯一解：哪些 GPIO 禁用，如 strapping、flash/PSRAM 占用、R8 的 Octal PSRAM 占 GPIO33~37）；②第二层外设信号需求（模块规格书/工程符号引脚定义，唯一解：每个外设必须要哪些信号）；③第三层成熟参考设计（官方开发板/模组厂参考 pin map，多解：任选一组不冲突的合法分配）。硬约束直接排除、外设需求逐脚列、参考设计选一组、查不到的标「待确认+查法」绝不脑补。禁止照搬网上接线图（库符号脚序可能与通用模块不同，K21）。**待确认项也由 AI 自主决断（见 `references/51.md`）**：用户已全权授权专业判断，查得到的按权威资料定、规范硬要求直接补料、查不到的按「保守+不臆造」处理（如无标注信号二极管留空+注释，K26），不把「待确认」退给用户拍板；仅「必须看实物/本人签字下单付款」的物理动作留给人。
 7. **同脚位数要核对信号线数**（K24）：6 针 SSD1306 OLED 是 4 线（SCL/SDA/RST/D/C，7 针版 CS 内部接地），不是 2 线 I2C；按「针数=信号数」想当然会漏 RST/D-C。供电模式决定退耦接法（K25）：CH340C 5V 供电 V3 接 100nF、3.3V 供电 V3 直连 VCC，且这类小电容/下拉电阻易在 BOM 漏料，须逐一核。
-8. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
+8. **防复发速查（每次开工前扫一遍，见 `references/52.md`）**：K1~K28+S1 已按六类错误模式归纳成可勾选检查项——猜 API 先 `doc api` 实查（K3/K11~K13）、看表面别下结论（K7/K23/K10）、引脚禁照搬网图（K20/K21/K24/K25/S1）、批量操作每批1~2颗+逐条复查（K2/K9/K17/K19）、小件逐一核 BOM（K22/K26）、会话卫生（K5/K8）、异步就绪 waitForReady 要重试6次且每次间 `await sleep(1500)`（K27/K28，否则空列表假 FAIL）。每遇新坑必须提炼成可勾选的防复发动作写回台账+本节，不只"知道了"。skill 稳定/用户定稿前须走一次**精炼闸门**（去重重组→重写简洁版→跑通 run_workflow.sh+test_01/02/03→通则替换旧版留归档），连线/反哺期不提前精炼。
+9. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
 
 ## 八阶段工作流（输入 / AI 做什么 / 人做什么 / 输出 / 证据）
 
@@ -132,6 +133,7 @@ agent_created: true
 | 悬空脚连线到 DRC 清零实证 | 电源/地网标→显式走线/过孔→DRC 0；信号 GPIO 不臆造 | `references/49_ERC_DRC悬空脚连线实录.md` |
 | 信号脚依据自主查证与 GPIO 分配决策 | 三层依据法（硬约束/外设需求/参考设计）→ 可执行分配表 + 待确认清单 | `references/50_信号脚依据查证与GPIO分配决策.md` |
 | 待确认项自主决断（用户全权授权专业判断） | 7 项待确认逐项决断：OLED 4线排布/CC与V3补料/SW1=BOOT/D1不臆造/ERC实跑 + K24~K26 | `references/51_待确认七项自主决断.md` |
+| 犯错复盘防复发 + 最终精炼闸门 | K1~K26+S1 六类错误模式 + 逐坑可勾选检查项 + 遇新坑闭环 + 精炼跑通闸门 | `references/52_错误复盘防复发速查.md` |
 
 > 本包随 GitHub 仓库分发、保持连续 commit；评委 clone 后可复现全部证据链。证据链正文已内嵌于 `references/`（脱离仓库亦可逐条核验），仓库内可按文首锚点路径与源 commit 核对 git 历史原文。
 
@@ -151,6 +153,7 @@ agent_created: true
 - DRC 清零反哺：`references/49_ERC_DRC悬空脚连线实录.md`（TASK-064 真跑：导入后 DRC 18→36 是未布线显性化、19 个电源/地网标坐实、显式走线/过孔把 DRC 36→0、三件重导非空；新坑 K14~K19：DRC 上升判读、API 覆铜重建空、批量删线失败、过孔尺寸硬指标、安全间距绕障、原生分割 ID 失效；ERC 5 组信号浮脚未坐实，不虚勾最终可打样）
 - 信号脚依据反哺：`references/50_信号脚依据查证与GPIO分配决策.md`（用户「不懂提供依据」→ 三层依据法自主查证：①原厂册硬约束（R8 的 Octal PSRAM 占 GPIO33~37、strapping、flash 占用）②19 器件信号需求（以工程符号脚位为准）③官方开发板成熟 pin map；产出可执行的 GPIO 分配决策表 + 7 项待确认；新坑 K20~K23：R8 占 33~37、OV2640 符号脚序与通用模块不同禁照抄、Type-C CC 下拉/CH340C V3 退耦易漏料、ERC 报 5 组浮脚≠只 5 组悬空；决策≠已连线≠可打样）
 - 待确认决断反哺：`references/51_待确认七项自主决断.md`（用户「专业判断全权授权」→ docs/48 的 7 项待确认 AI 自主决断 0 项退回：OLED 6PIN 按主流 4 线 SCL/SDA/RST/D/C（修正两线低估）、Type-C CC 补 2×5.1k、CH340C V3 补 100nF、SW1=BOOT 键、D1=1N4148WS 信号二极管不臆造留空+注释、ERC 以实跑为准；新坑 K24~K26：6针 OLED 是 4 线非 2 线、供电模式决定 V3 退耦接法且易漏料、无标注信号二极管禁臆造用途）
+- 防复发速查反哺：`references/52_错误复盘防复发速查.md`（用户「犯错必复盘防复发」→ 台账 `中控/错误复盘与防复发台账.md` 的 skill 内嵌速查版：K1~K26+S1 六类错误模式 + 逐坑可勾选防复发动作 + 遇新坑6步闭环 + 最终提交前精炼版重写/跑通闸门；skill 升 v1.7.0）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。

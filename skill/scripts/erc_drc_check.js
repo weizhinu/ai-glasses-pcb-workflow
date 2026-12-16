@@ -18,12 +18,18 @@
  */
 const result = { erc: null, drc: null, notes: [], ok: false };
 
-// 前置：等待工程树就绪（doc api DMT_Project.waitForReady remarks：工程树异步刷新，
-// open 后立即读 getAllXxxInfo 会得到空列表；须先 waitForReady 再读）
+// 前置：等待工程树就绪（K27 防复发：waitForReady 单次常 false，必须重试；
+// 2026-12-14 run_workflow.js 实测首轮 false、第2轮才 true。原单次调用致刚 open 的会话空列表→ERC/DRC 假 FAIL）
 try {
-  const prjReady = await eda.dmt_Project.waitForReady(undefined, 60000);
+  const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+  let prjReady = false;
+  for (let i = 0; i < 6 && !prjReady; i++) {
+    prjReady = await eda.dmt_Project.waitForReady(undefined, 15000);
+    if (!prjReady) await sleep(1500); // K28 防复发：重试间必须让出时间，否则6次瞬间跑完仍 false
+  }
   result.projectReady = prjReady;
-  if (!prjReady) result.notes.push('工程树 waitForReady=false，列表可能不完整');
+  result.waitAttempts = (result.waitAttempts || 0) + 1;
+  if (!prjReady) result.notes.push('工程树 waitForReady 6 次仍 false，列表可能不完整');
 } catch (e) {
   result.notes.push('waitForReady 异常 ' + String(e));
 }
@@ -41,6 +47,8 @@ try {
       tabId = await eda.dmt_EditorControl.openDocument(p.uuid);
       const ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 60000);
       if (!ready) { result.notes.push('ERC: 原理图页 ' + p.name + ' 未就绪，跳过'); continue; }
+      // K13 防复发：检查前必须激活目标原理图页，否则 doctype(3) not support / 查错页
+      await eda.dmt_EditorControl.activateDocument(tabId);
     } catch (e) {
       result.notes.push('ERC: 打开原理图页 ' + p.name + ' 失败 ' + String(e));
       continue;
@@ -75,6 +83,8 @@ try {
       const tabId = await eda.dmt_EditorControl.openDocument(p.uuid);
       rec.ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 60000);
       if (!rec.ready) { result.notes.push('DRC: PCB ' + p.name + ' 未就绪，跳过'); allPassed = false; boards.push(rec); continue; }
+      // K12 防复发：DRC 前激活目标 PCB（多板工程 PCB1 空/PCB2 为目标，不激活则查空板）
+      rec.activated = await eda.dmt_EditorControl.activateDocument(tabId);
       rec.gate = await eda.pcb_Drc.check(true, false, false);
       const r = await eda.pcb_Drc.getDrcResult();
       rec.state = r && r.state;
