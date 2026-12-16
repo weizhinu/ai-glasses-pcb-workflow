@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 1.1.0
+version: 1.2.0
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -36,8 +36,10 @@ agent_created: true
 
 1. **环境**：CLI 默认 `D:\lceda-pro\lceda-pro.exe`（可用环境变量 `LCEDA_CLI` 覆盖，CLI 未进 PATH）；先跑 `doctor`，`connected:true`+`versionMatch:true` 必真才继续；`resultChannel:null` 时降级为警告不拦截（实测该字段会波动、不影响 open/invoke 导出，见 `scripts/run_workflow.sh`）。
 2. **会话纪律**：自己开的会话用 `--headless`，结束时 `session close --session <id> --destroy` 回收；**绝不碰 `origin:user` 的用户会话**（见 `references/06` §1.1）。
-3. **先查后动**：任何 API 用 `doc api --class-name <类> --method-name <方法>` 实查签名，不凭记忆猜参数；`invoke` 顶层 `ok:true` 只代表 JS 跑完，业务结论看 `value` + 磁盘产物。
-4. **红线**：不 git 写（commit/push 须用户单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
+3. **先查后动**：任何 API 用 `doc api --class-name <类> --method-name <方法>` 实查签名，不凭记忆猜参数；`invoke` 顶层 `ok:true` 只代表 JS 跑完，业务结论看 `value` + 磁盘产物。**⚠️`eda.*` 返回结构不统一**（K7）：`lib_Device.search`/`dmt_Project.createProject`/`dmt_Board.createBoard` **直返业务值**（无 `ok` 字段），而 `sch_SourcePrimitiveComponent.get`/`waitForPersistReady` 返回 `{ok,value}` 包装——凭 `r.ok` 统一判断会把成功误判为失败；逐个按实测结构取值。
+4. **会话 ID 实测**（K8）：`open --path` 每次生成**新 sessionId**，传 `--session` 不生效；必须取返回的 `sessionId` 供后续 invoke。`createProject` 自带 Board1，`createBoard()` 再加 Board2；同会话多次叠加会报"原理图名称不唯一"（K9），放件前从 `getCurrentProjectInfo` 动态取 Schematic 名、并选对目标 PCB。
+5. **库名不可信**（K10）：`lib_Device.search` 结果须读属性/封装核对——实测 `5003测试点` 不存在（真名 `5009`）、`SSD1306-330MT` 实为电感（真 OLED 是 `OLED-6PIN`）。只看名字会放错件。
+6. **红线**：不 git 写（本项目已放权，按 AGENTS §8 复核报名规则后 commit+push；其它场景须单次授权）；不替用户本人登录、报名、下单打样、付款、录视频、提交赛事；不编造参数/引脚/"已验证"结论；测试如实判 PASS/FAIL，不硬编码通过。
 
 ## 八阶段工作流（输入 / AI 做什么 / 人做什么 / 输出 / 证据）
 
@@ -71,6 +73,7 @@ agent_created: true
 - 人：确认生成方向；首次真板封装/电平/天线仍需人工核对。
 - 输出：eprj3 工程（原理图 + PCB）+ 导出三件 BOM/网表/Gerber。
 - 证据：CLI 实录 `references/31`、验收结论 `references/32`；API 签名现场 `doc api` 实查。
+- ⚠️**K3 实测警示`（references/47）**：2026-12-16 全新工程真跑——放件 19 颗、`pcb_Document.importChanges(true)` 返回 true 后，**PCB 器件仍为 0、网表 `components:{}` 空、PCB2 DRC failed**，K3 稳定复现。docs/34"未重现 K3"结论**仅限特定条件**，不可当作通用保证；脚本判 FAIL 如实保留，不放宽断言、不伪造 components。
 
 ### ⑤ 核对（ERC/DRC/封装/电平/天线）
 - 输入：生成的工程。
@@ -138,6 +141,7 @@ agent_created: true
 - CLI 生成/验收/改版实录：`references/31.md`、`32.md`、`33.md`
 - 赛事实证链：`references/40.md`（可加载包说明）、`41.md`（跨板+网表差异）、`42.md`（独立复现）、`43.md`（M2 换料复验）
 - 运行/核验辅助：`tests/README.md`（三测试案例运行口径，脱离仓库亦可核验）、`references/46_覆盖度矩阵与AB对照设计.md`（H1 覆盖矩阵 + H3 A/B 对照设计，A/B 结果如实标注待实跑）
+- 真跑反哺：`references/47_AI眼镜板真跑实录与K7-K10.md`（用本 Skill 真画 AI 眼镜成品板全程实录：19 器件/11 网标/三件导出，ERC 36warn、K3 复现、新卡点 K7~K10 与库符号差异 S1；如实判未达可打样）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
