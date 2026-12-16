@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 1.3.0
+version: 1.4.0
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -77,7 +77,7 @@ agent_created: true
 
 ### ⑤ 核对（ERC/DRC/封装/电平/天线）
 - 输入：生成的工程。
-- AI：按可判定清单核——ERC 0 fatal/0 error、DRC `state:'passed'` 且 `totalCount:0` 且 `failedItems:0`、网表 `components` 非空、BOM 非仅表头、`format validate` error:0；判读坚持 `ok:true`≠业务成功。
+- AI：按可判定清单核——ERC 0 fatal/0 error、DRC `state:'passed'` 且 `totalCount:0` 且 `failedItems:0`、网表 `components` 非空、BOM 非仅表头、`format validate` error:0；判读坚持 `ok:true`≠业务成功。悬空脚按「有依据才连」处理：电源/地可坐实则绑定网标并显式布线；信号 GPIO 未在 docs/官方册坐实就登记待拍板，不得为消 DRC 臆造连接。DRC 从 No Connection 到 0 的真实避障、过孔尺寸、覆铜不可用兜底见 `references/49_ERC_DRC悬空脚连线实录.md`（K14~K19）。
 - 人：人工核对封装/电平/天线净空，打样前逐项签字；"AI 第一版不可直接打样"。
 - 输出：验收结论（不硬编码 PASS，真未清零就如实判 FAIL）。
 - 证据：`references/09`、`references/04`、`references/13`；脚本 `scripts/erc_drc_check.js`。
@@ -127,6 +127,7 @@ agent_created: true
 | 记录两板网表差异及失败处置 | 555 vs ESP32-S3 网表差异表 + 逐项失败处置 | `references/41.md` |
 | 测试结果经独立复现 | 全新会话重跑，附命令/返回/产物证据链 | `references/42.md` |
 | 增量改版实证（M2 换料 DRC 复验） | 换 NPTH 孔前后 DRC 如实判 | `references/43.md` |
+| 悬空脚连线到 DRC 清零实证 | 电源/地网标→显式走线/过孔→DRC 0；信号 GPIO 不臆造 | `references/49_ERC_DRC悬空脚连线实录.md` |
 
 > 本包随 GitHub 仓库分发、保持连续 commit；评委 clone 后可复现全部证据链。证据链正文已内嵌于 `references/`（脱离仓库亦可逐条核验），仓库内可按文首锚点路径与源 commit 核对 git 历史原文。
 
@@ -143,6 +144,7 @@ agent_created: true
 - 运行/核验辅助：`tests/README.md`（三测试案例运行口径，脱离仓库亦可核验）、`references/46_覆盖度矩阵与AB对照设计.md`（H1 覆盖矩阵 + H3 A/B 对照设计，A/B 结果如实标注待实跑）
 - 真跑反哺：`references/47_AI眼镜板真跑实录与K7-K10.md`（用本 Skill 真画 AI 眼镜成品板全程实录：19 器件/11 网标/三件导出，ERC 36warn、K3 复现、新卡点 K7~K10 与库符号差异 S1；如实判未达可打样）
 - K3 攻克反哺：`references/48_K3攻克与网表坐实实录.md`（TASK-063 真跑攻下 K3：根因 `importChanges(true)` 参数错位、正解 `importChanges(undefined,true)`+激活目标 PCB，PCB 0→19/网表 0→19/磁盘 742KB；新坑 K11 参数错位、K12 多 PCB 未激活、K13 ERC 查错页；ERC 36warn/DRC 17 No Connection 如实判未达可打样）
+- DRC 清零反哺：`references/49_ERC_DRC悬空脚连线实录.md`（TASK-064 真跑：导入后 DRC 18→36 是未布线显性化、19 个电源/地网标坐实、显式走线/过孔把 DRC 36→0、三件重导非空；新坑 K14~K19：DRC 上升判读、API 覆铜重建空、批量删线失败、过孔尺寸硬指标、安全间距绕障、原生分割 ID 失效；ERC 5 组信号浮脚未坐实，不虚勾最终可打样）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
