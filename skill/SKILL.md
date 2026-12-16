@@ -3,8 +3,12 @@ name: wish-hardware-workflow
 display_name: 许愿式硬件开发工作流
 display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
-version: 1.0.0
+description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
+description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
+version: 1.1.0
 author: AI画PCB 项目
+category: coding
+allowed-tools: Read, Write, Edit, Bash, Glob
 agent_created: true
 ---
 
@@ -86,7 +90,7 @@ agent_created: true
 - AI：用同一套验收命令序列复测，确认卡点已消、无新引入；三测试案例真跑判 PASS/FAIL。
 - 人：核对复验结果，决定进入打样或再迭代。
 - 输出：复验记录。
-- 证据：`scripts/test_0*.sh` 真跑（一正一反不造假）；测试说明见仓库 `tests/README.md`。
+- 证据：`scripts/test_0*.sh` 真跑（一正一反不造假）；测试说明见本包 `tests/README.md`（脱离仓库亦可核验）。
 
 ### ⑧ 制造文件导出
 - 输入：复验通过的工程 + 坐实物料。
@@ -132,6 +136,7 @@ agent_created: true
 - 需求/选型/核对/物料/参数/上电：`references/01.md`、`02.md`、`04.md`、`10.md`、`12.md`、`13.md`
 - CLI 生成/验收/改版实录：`references/31.md`、`32.md`、`33.md`
 - 赛事实证链：`references/40.md`（可加载包说明）、`41.md`（跨板+网表差异）、`42.md`（独立复现）、`43.md`（M2 换料复验）
+- 运行/核验辅助：`tests/README.md`（三测试案例运行口径，脱离仓库亦可核验）、`references/46_覆盖度矩阵与AB对照设计.md`（H1 覆盖矩阵 + H3 A/B 对照设计，A/B 结果如实标注待实跑）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
