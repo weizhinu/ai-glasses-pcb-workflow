@@ -32,7 +32,7 @@
 | 批量放件 180s 超时 | 9 颗串行 create 触发 REQUEST_TIMEOUT（K2） | 每批降到 1~2 颗（单颗实测约 2.3s）→或改用 GUI 生成（路线 C 已把生成交 GUI） | **K2** | [docs/06 K2、docs/09 §四] |
 | PCB `format validate` 4 项 `SCHEMA_REQUIRED` | 4.1.128 客户端格式差异（CLI 自生成、非手写引入），K4 | 确认非手写引入 →判 K4 →标待确认，不擅自修 | **K4** | [docs/06 K4、docs/09 §四] |
 | doctor `connected:false` | 客户端未开/版本不匹配/resultChannel 异常 | ①用户客户端是否开 →②版本匹配 →③resultChannel →④两次不通登记问题池停 | 环境 | [docs/08 §3.1、docs/09 §四] |
-| 工程落盘"双路径"找不到 | CLI 工作区与指定目录并存（K5） | 查 `C:\Users\96969\Documents\LCEDA-Pro\projects\` 与目标目录两处 →记下实际路径供 CLI 读取，不删客户端原件 | **K5** | [docs/06 K5、docs/09 §四] |
+| 工程落盘"双路径"找不到 | CLI 工作区与指定目录并存（K5） | 查 `C:\Users\<用户名>\Documents\LCEDA-Pro\projects\` 与目标目录两处 →记下实际路径供 CLI 读取，不删客户端原件 | **K5** | [docs/06 K5、docs/09 §四] |
 | "想用 CLI 一句话生成电路"失败 | CLI 无 NL→电路 API（total=0 实证，K1） | 改用路线 C：GUI 生成 + CLI 验证 | **K1** | [docs/06 K1、Q-004] |
 
 > 根因归属速记：**K1** 生成能力 / **K2** 批量超时 / **K3** 原理图→PCB 不同步（ERC/DRC=0 最大障碍）/ **K4** 格式校验 / **K5** 双路径。详见 docs/06 与 docs/09 §四。

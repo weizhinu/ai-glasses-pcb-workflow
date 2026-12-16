@@ -17,7 +17,7 @@
 #         复用 tests/export_fab.js 同款导出法；卡点 K1~K5 见 references/06；网表 components 空=K3。
 # ---------------------------------------------------------------------------
 set -u
-# CLI 路径：优先环境变量 LCEDA_CLI，默认 D:/lceda-pro/lceda-pro.exe（付费用户改这一处或其机器设环境变量即可）
+# CLI 路径：优先环境变量 LCEDA_CLI，默认 D:/lceda-pro/lceda-pro.exe（不同机器改这一处或设环境变量即可）
 CLI="${LCEDA_CLI:-D:/lceda-pro/lceda-pro.exe}"
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 REPO="$(cd "$HERE/.." && pwd)"   # 自包含包：skill/ 的上一级即包根，exports 落包内
