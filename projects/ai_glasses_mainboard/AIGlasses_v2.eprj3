@@ -75,17 +75,11 @@
         "board": "621dbf7b7a21614d",
         "parent_uuid": "",
         "source": "",
-        "version": "1797460136203",
-        "updateTime": 1797460136203
+        "version": "1797466906487",
+        "updateTime": 1797466906487
       }
     },
-    "panels": {
-      "343402874aeb0b9c": {
-        "uuid": "343402874aeb0b9c",
-        "title": "Panel1",
-        "zIndex": null
-      }
-    },
+    "panels": {},
     "blockSymbols": {},
     "owner": {
       "uuid": "0819f05c4eef4c71ace90d822a990e87"
