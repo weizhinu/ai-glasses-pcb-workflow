@@ -5,7 +5,7 @@ display_name_en: Wish-driven Hardware Development Workflow
 description: '装上即可用一句话驱动「许愿式硬件开发工作流」——把一句目标板的构想，走完构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出八个阶段，产出可核对的嘉立创 EDA 工程、BOM/网表/Gerber 与逐条带出处的实录。当用户说「用许愿式工作流做一块 XX 板」「按项目工作流改版 XX 工程」「一句话生成最小系统并验收」「跑一遍硬件开发工作流」「按工作流给这个工程加预留并导出 Gerber」，或要把 ESP32/555 等 MCU 最小系统从构想推到可核对交付时，加载本技能。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_zh: '一句话驱动可复现的硬件开发工作流：构想→拆指标→查官方册选型→CLI 逐图元生成→ERC/DRC 核对→增量改版→闭环复验→制造文件导出，产出嘉立创 EDA 工程与 BOM/网表/Gerber 及逐条带出处的实录。适用于嘉立创 EDA 专业版 + lceda-pro CLI 环境；不替用户本人登录、下单打样、付款、录视频或提交赛事。'
 description_en: "Drive a reproducible hardware development workflow from one sentence: concept, metric breakdown, datasheet-based part selection, CLI primitive-by-primitive generation, ERC/DRC checks, incremental revision, closed-loop verification, and fabrication export. Produces LCEDA EDA projects with BOM, netlist, Gerber, and source-cited records. Requires LCEDA EDA Pro and lceda-pro CLI."
-version: 2.10.3
+version: 2.10.4
 author: AI画PCB 项目
 category: coding
 allowed-tools: Read, Write, Edit, Bash, Glob
@@ -16,7 +16,7 @@ agent_created: true
 
 > 这是「AI画PCB」项目的**可加载工作流本体**（赛事 AI Agent 赛道作品）。装上本 Skill 后，用一句话即可驱动八阶段硬件开发流程。
 > 作品本体=工作流，载体=AI 眼镜主控板（ESP32-S3）；本 Skill 不绑定具体板，555/ESP32/其它 MCU 工程同 workflow。
-> **口径权威**：本文件只写"怎么做"，具体参数/出处/卡点的正文已**内嵌**在 `references/` 中（27 份：23 docs + 4 prompts 逐字复制，脱离本仓库亦可独立使用），每份开头标注权威源路径与源 commit（在仓库内可按 git 历史核验原文）；所有数值均来自仓库实证，不在本 Skill 另造数值。
+> **口径权威**：本文件只写"怎么做"，具体参数/出处/卡点的正文已**内嵌**在 `references/` 中（28 份：24 docs + 4 prompts 逐字复制，脱离本仓库亦可独立使用），每份开头标注权威源路径与源 commit（在仓库内可按 git 历史核验原文）；所有数值均来自仓库实证，不在本 Skill 另造数值。
 > **赛事实证**：本包附四条审核整改证据链（可加载入口 / 跨板实证 / 网表差异 / 独立复现），见文末「赛事实证与证据链」。
 > **目录名口径（消歧义）**：frontmatter `name: wish-hardware-workflow` 是**技能唯一标识**，也是安装后的目录名（`~/.workbuddy/skills/wish-hardware-workflow/`）；仓库内源目录叫 `skill/` 只是提交时的组织命名（README 目录树与安装说明均已写明这一映射）。两者指向同一包、非两个技能；评委 clone 后按 `安装说明.md` 复制即自动对齐。
 
@@ -41,7 +41,7 @@ agent_created: true
 5. **库名不可信**（K10）：`lib_Device.search` 结果须读属性/封装核对——实测 `5003测试点` 不存在（真名 `5009`）、`SSD1306-330MT` 实为电感（真 OLED 是 `OLED-6PIN`）。只看名字会放错件。
 6. **依据三层法（信号脚/引脚分配必用，见 `references/50.md`）**：用户不懂提供依据时，依据不由用户给，而是 AI 自己查——①第一层芯片硬约束（原厂 datasheet/IDF 文档，唯一解：哪些 GPIO 禁用，如 strapping、flash/PSRAM 占用、R8 的 Octal PSRAM 占 GPIO33~37）；②第二层外设信号需求（模块规格书/工程符号引脚定义，唯一解：每个外设必须要哪些信号）；③第三层成熟参考设计（官方开发板/模组厂参考 pin map，多解：任选一组不冲突的合法分配）。硬约束直接排除、外设需求逐脚列、参考设计选一组、查不到的标「待确认+查法」绝不脑补。禁止照搬网上接线图（库符号脚序可能与通用模块不同，K21）。**待确认项也由 AI 自主决断（见 `references/51.md`）**：用户已全权授权专业判断，查得到的按权威资料定、规范硬要求直接补料、查不到的按「保守+不臆造」处理（如无标注信号二极管留空+注释，K26），不把「待确认」退给用户拍板；仅「必须看实物/本人签字下单付款」的物理动作留给人。
 7. **同脚位数要核对信号线数**（K24）：6 针 SSD1306 OLED 是 4 线（SCL/SDA/RST/D/C，7 针版 CS 内部接地），不是 2 线 I2C；按「针数=信号数」想当然会漏 RST/D-C。供电模式决定退耦接法（K25）：CH340C 5V 供电 V3 接 100nF、3.3V 供电 V3 直连 VCC，且这类小电容/下拉电阻易在 BOM 漏料，须逐一核。
-8. **防复发速查（每次开工前扫一遍，见 `references/52.md`）**：K1~K107+S1（K58~K69 于 v2.7.0、K70~K74 于 v2.8.0、K75~K80 于 v2.9.0、K81~K82 于 v2.9.1、K83~K86 于 v2.9.2、K87~K93 于 v2.9.3、K94~K97 于 v2.9.4、K98~K104 于 v2.10.0、K105 于 v2.10.1、K106 于 v2.10.2、K107 于 v2.10.3 补录）已按六类错误模式归纳成可勾选检查项——猜 API 先 `doc api` 实查（K3/K11~K13）、看表面别下结论（K7/K23/K10）、引脚禁照搬网图（K20/K21/K24/K25/S1）、批量操作每批1~2颗+逐条复查（K2/K9/K17/K19）、小件逐一核 BOM（K22/K26）、会话卫生（K5/K8）、异步就绪 waitForReady 要重试6次且每次间 `await sleep(1500)`（K27/K28，否则空列表假 FAIL）。每遇新坑必须提炼成可勾选的防复发动作写回台账+本节，不只"知道了"。skill 稳定/用户定稿前须走一次**精炼闸门**（去重重组→重写简洁版→跑通 run_workflow.sh+test_01/02/03→通则替换旧版留归档），连线/反哺期不提前精炼。
+8. **防复发速查（每次开工前扫一遍，见 `references/52.md`）**：K1~K110+S1（K58~K69 于 v2.7.0、K70~K74 于 v2.8.0、K75~K80 于 v2.9.0、K81~K82 于 v2.9.1、K83~K86 于 v2.9.2、K87~K93 于 v2.9.3、K94~K97 于 v2.9.4、K98~K104 于 v2.10.0、K105 于 v2.10.1、K106 于 v2.10.2、K107 于 v2.10.3、K108~K110 于 v2.10.4 补录）已按六类错误模式归纳成可勾选检查项——猜 API 先 `doc api` 实查（K3/K11~K13）、看表面别下结论（K7/K23/K10）、引脚禁照搬网图（K20/K21/K24/K25/S1）、批量操作每批1~2颗+逐条复查（K2/K9/K17/K19）、小件逐一核 BOM（K22/K26）、会话卫生（K5/K8）、异步就绪 waitForReady 要重试6次且每次间 `await sleep(1500)`（K27/K28，否则空列表假 FAIL）。每遇新坑必须提炼成可勾选的防复发动作写回台账+本节，不只"知道了"。skill 稳定/用户定稿前须走一次**精炼闸门**（去重重组→重写简洁版→跑通 run_workflow.sh+test_01/02/03→通则替换旧版留归档），连线/反哺期不提前精炼。
 9. **信号网落地连线（见 `references/53.md`）**：按 docs/48+49 决策表逐脚绑网标时——①**U1 符号 pinNumber≠GPIO 名**（IO15=pin8、RXD0=pin36…），必须按 `pinName` 动态查 `pins[].x/y`，禁按 pin 号当 GPIO 号硬连（K30）；②**补料位号先读工程现状**再编（docs/49 说补 C3 但工程 C3 已被 10uF 占用→改用 C4，K31）；③`sch_SourcePrimitiveComponent.add` 的 `Device/Symbol/Footprint` 禁经 properties 覆盖（内部维护），放同料用库标准 `name`（K32）；④**PCB 同步用 `pcb_Document.importChanges(undefined,true)`**（`sch_Document` 单参返 false，K33）；⑤ERC/PCB 图元查询前先 `activateDocument` 目标页/板，切页后 PCB getAll 会返空（K34）；⑥密集长跨距信号网 `autoRouting` 常 0/N 失败、手工直线引入 Safe Spacing，须先缩器件跨距再布线，DRC 未清零就如实判不可打样（K35）；⑦**禁用 shell/python 生成含引号 JS**（双引号被吃成正则 `/…/` 致调用全失败），用 Write 工具直接写脚本（K36）。
 10. **信号网布线与 DRC 清零（见 `references/54.md`）**：①**先确认所有器件在板框内**再布线——补料器件易落在框外（TASK-065 的 C4/R1/R2 在 y≈-8200、跨距 6000mil），用 `pcb_PrimitiveComponent.modify(id,{x,y})` 网格搜索安全落点（避开所有 pad/线/过孔、距关联目标 pad ~70mil）移入框内，验证旧线/过孔未断（K41）；②**布线净空必须按层判断**——顶层走线只与同层 layer1 线冲突，layer2 的 GND 横线不构成顶层障碍，TH pad（layer12）顶/底均可见可从顶层直连；误把 layer2 当顶层障碍会把大量网误判不可布（本单由此翻案：19/24 网可顶层直连、2054mil 长距直线也安全，推翻 K35"长跨距不可布"的旧结论，K39）；③`pcb_PrimitiveLine.getAll(layer)` 传层参数返 0，不带参数才返全部（K38）；④`autoRouting` 累计 3 次 0/N 即按 §5 停止转手工 `pcb_PrimitiveLine.create(net,1,sx,sy,ex,ey,8)`；⑤`beginCommandGroup()` 须传非空 groupId 否则 commit 报 INVALID_PARAM（线仍落盘，K37）；⑥多 PCB 工程导出三件须先激活目标板 PCB2（`pcbs[0]` 常是空板 PCB1、网表 847B 空，K40）；⑦DRC 未清零就如实判不可打样、逐条列残留网络，不放宽断言。
 11. **旧工程「元件入框」前先核实整板板框是否存在（见 `references/55.md`）**：①早期 CLI 生成工程（esp32 最小系统 / 555 练习板）**可能没有整板板框图元**，layer48 上的小矩形是封装 courtyard 不是板框——**开工先查框**：文件级查 `pcb/PCB2.epcb2` 的 `POUR` type 记录与 `path:["R",...]` 整板矩形（AI 眼镜板的框是 `layerId:11 ["R",-180,-4000,4560,3950]`），API 级查 `pcb_PrimitivePour.getAll()`；②反证判据：若器件焊盘跨度 > 所谓"板框"内尺寸（555 的 U1 y 跨 217.9mil > "框"内高 153.5mil）则该矩形绝非板框（K42）；③无框则如实判「入框前提不成立」，**不臆造板框、不把 courtyard 当板框、不改早期实证工程原始状态**（证据链一致性），补板框须窗口零另决策；④单文件 eprj3 新会话首次 `dmt_Pcb.getAllPcbsInfo()` 可能返空（K29 症状），先 `dmt_Project.getCurrentProjectInfo()` 预热再取（K43）。
@@ -62,6 +62,45 @@ agent_created: true
 25. **局部 keep 重布须核对前后线数差（v13，见 `references/72.md`）**：①**`completed` ≠ 布通**（K105）——官方 `startAutoRouting` 局部 `keep` 模式 + `RoutingNets:['SPK_SD']` 作业返回 `completed`，但该网回读 **0 线 0 孔**（删前 10 线 2 孔）；判成功只能靠**回读差分**：目标网线/孔数 + 全网总线段数，不能只看 `ok:true`/`state`；②**`RoutingNets` 不保证只动指定网**——本次作业期间引擎对其它网另有 +6 段增线（VBAT +1 / +3V3 +3 / IO41 +2），须逐网统计前后线数；③**局部重布前先完整备份该网几何**（layer/x0/y0/x1/y1/w 与 x/y/hole/diameter，不只记 primitiveId），0 线时用备份原样 `pcb_PrimitiveLine.create`+`pcb_PrimitiveVia.create` 恢复 → 重建/刷新覆铜 → `save()` → **关会话新开会话复核 DRC passed/0**；④局部 keep 返回 0 线不要反复重试，原布线 DRC 干净就保持原布线；⑤v13 收口口径：48 器件 259 焊盘 / 56 网 0 单脚网 / 823 线 78 孔全 H·V·45°（other 0）/ 总长 91594mil / 2 块 GND 覆铜 / 新会话 DRC passed 0 / ERC 262 全非电气 0 error / 三件 + 网表文件2.tel（Protel2 53104B）重导。
 26. **已布板补孔/挪件改造的局部重布口径（v14，见 `references/73.md`）**：①**四角补安装孔不能硬塞**（K106）——已布线整板的角位常被器件/焊盘/走线占满，先做全板安全落点扫描（板边≥1mm/天线净空/焊盘/过孔/走线/器件实体，5mil 网格；v13 仅 H1，1541 可行点多在底边窄带、四角全占），无净空就按「腾角改造」路线并把方案交用户拍板；②**挪件**（`pcb_PrimitiveComponent.modify(id,{x,y,rotation})`）后先 `save()`+`rebuildAllCopperRegions()` 查 DRC，**只有 No Connection、Safe Spacing=0** 才进重布（本单 J4→(1935,185,90°)、H3→(2350,150) 修一次落点即 0 Safe Spacing）；③**重布前删受影响网络全部铜**（不只 DRC 冲突段）——按 DRC 违规对象反查受影响网络（本单 9 网：`+3V3/BAT_NEG/BAT_RAW/CAM_HREF/CAM_SCL/CAM_SDA/GND/OLED_DC/OLED_RST`），删其全部线+过孔（100 线 11 孔，822→722 线 78→67 孔），再 `startAutoRouting({cornerStyle:0, existingPrimitiveMode:'keep', optimization:1, layers:[1,2], RoutingNets:[...受影响网络]})` → 轮询 `getAutoJobStatus('autoroute-1')` 到 `completed`（本单约 50 秒，progress 49→100）；④**多网清单 keep 重布可布通**（对照 K105 单网 0 线）——完成后回读全网线/孔/器件/焊盘/覆铜计数 + `save()` → **关会话重开新会话**复核 DRC `passed/0`，**以新会话计数为准**（本单同会话 842 线 vs 新会话 841 线）；⑤**原理图加安装孔**——`sch_SourcePrimitiveComponent.add({...ID, libraryUuid, name:'M2铜柱', x,y,designator})` ×N → `sch_Document.save()`+`waitForPersistReady` → `pcb_Document.importChanges(undefined,true)`；ERC 必须逐页 `openDocument`+`activateDocument`+`waitForDocumentReady` 再 `sch_Drc.check(true,false,true)`（单开一页另一页报 `doctype(3) not support check sch drc`；CHECKFLOATPIN 1 组 3 脚=H2~H4 悬空属非电气警告）；⑥v14 收口口径：2 层 2500×1900mil / **51 器件 262 焊盘**（48 原件+3 孔）/ H1(370,135) H2(370,1765) H3(2350,150) H4(2360,1790) 均 `C9900004684`/`TH_BD4.0-D2.0`/单脚悬空 / LCD1(1920,1800) J4(1935,185,90°) / **841 线 78 孔** / 2 块 GND 覆铜 / 新会话 DRC passed 0 / ERC Schematic1 0·Schematic2 263 全非电气 0 error / 三件 BOM 9455B·Netlist 119951B·Gerber 177903B + 网表文件3.tel 54757B（Protel2 51 器件 56 网）。
 27. **连接器可插拔性评估与腾空间改造（v15，见 `references/74.md`）**：①**DRC=0 ≠ 能插拔**（K107）——连接器（本单两颗 PH2.0-2PWB 卧贴：J4 电池、J5 扬声器）须按封装机械尺寸（本体 8.0×7.59mm、插入方向 5.6mm、配 PHR-2 胶壳深 4.5~6.4mm）+ 开口朝向 + 300mil 插入走廊量周围器件本体/铜柱/螺丝头/焊盘/走线；v14 虽 DRC passed/0，但 J4 距 H3 铜柱焊盘约 70mil（M2 头 ≥3.5mm 挡）、J5 正上方被 R12/R13/VBAT 走线/C10/C11 占；②**方案按实测可行落点写清位号/坐标/角度**，试排与口头描述有偏差须如实记（本单 J4→(2040,210,0°)、J5→(525,840,180°)、R12→(710,1230)、R13 不动 (510,1250)）；③挪件（`pcb_PrimitiveComponent.modify(id,{x,y,rotation})`）后先 save+rebuild 查 DRC，**只有 No Connection、Safe Spacing=0** 才进重布（本单 20 条=SS8+NC12 → 删网后 28 全 NC/0 SS）；④按 DRC 对象反查受影响网**整网删铜**（本单 6 网 BAT_RAW/BAT_NEG/SPK_P/SPK_N/VBAT/BATT_ADC，110 线 15 孔 → 731 线 63 孔 2 覆铜）→ `startAutoRouting({cornerStyle:0, existingPrimitiveMode:'keep', optimization:1, layers:[1,2], RoutingNets:[...6 网]})` → 轮询 `getAutoJobStatus('autoroute-1')` 到 completed（约 75~80 秒）→ 回读逐网计数（六网恢复 120 线 13 孔；其余网 731→733 +2 引擎附带增线）→ save → **关会话重开新会话**复核 DRC passed/0（同会话 853 线 vs 新会话 852 线，以新会话为准）；⑤**挪件不改网表连接**——`网表文件4.tel` 54757B 与 `网表文件3.tel` md5 完全相同（`f6db0959…`），Netlist.net 同 119951B 但 md5 变（`cc67a5d1…`），BOM 9454B；⑥v15 收口：51 器件 262 焊盘 / 852 线 76 孔 / 2 覆铜 / H1~H4 不变 / Gerber 15 条目无 InnerLayer / PTH 2.5mm 4 孔 / 过孔钻 76 孔 / ERC 沿 v14（原理图两页逐字节一致，Schematic1 0、Schematic2 263 全非电气 0 error）；残留 3.tel 与 4.tel 并存、纸面评估未实插、下单付款签字实物核对须本人。
+28. **布局评审先行与单次定稿（v16 规矩，见 `references/75.md`）**：①**顺序铁律**——需求与指标 → 选型 → 输入冻结（模块电路表/引脚表/设计 BOM/逐脚连接表）→ **全部器件一次摆到位 → 布局评审门禁 A~H 逐项实测、问题一次改完、布局定稿 → 才允许布线**；**禁止边布线边改布局、禁止想到一点就改一整套/全板重布**（费算力且反复破坏已布铜，K108）；②**布局评审 A~H 一次全检（含用户未列项）**：A 机械（板框闭合/安装孔对称/孔距边≥1mm/M2 铜柱螺丝头 ≥3.5mm 净距）、B 接口可插拔（USB/Type-C/连接器/插座/按键/开关/测试点/排线座：开口可达 + 插拔走廊 ≥300mil 宽×插入深度（含胶壳/线缆/翻盖）内 0 器件/焊盘/走线/铜柱/螺丝头）、C 天线（伸出板边或净空区无铜无器件无走线无覆铜、远离大电流/晶振/USB、禁止区域 [5,6,7]）、D 电源/热（链路顺、大电流回路 ≥20mil、去耦紧贴、散热铺铜、电池防呆）、E 时钟/高速（晶振近主控包地、差分等长短直/ESD 入口/参考地、时钟短少换层）、F 装配/焊接 DFM（焊盘间隙 ≥0.5mm、极限 0.35mm 标注；单面优先；极性标识；丝印不压焊盘/开窗；钢网不压孔）、G 成本/工艺（层数/板厚/铜厚/线宽线距/孔径符合目标厂与免费口径）、H 定稿（评审单逐项「检项+实测+结论/落点」、0 未决才放行布线；跳项写未检+原因+查法）；③**改布局只局部返工**：更新评审单 → 列受影响网络 → 删受影响网旧铜 → `keep` 局部重布 → save → 新会话 DRC，**不重布未受影响网**（对照 K106/K107）；④**DRC=0 不等于布局/装配/DFM 合格**（K110）——无网络安装孔焊环净空（本板 H1 +5V 9.1mil、H2 6.1~13.3mil）、连接器走廊（R13 压 J5 走廊、R12 压边 11mil）、焊盘间隙（C8–U5 13.8mil）、板边（覆铜 0.36mm/走线 0.61mm）、丝印/钢网（吴工案例 49+128 处）DRC 不报，须用 API 读几何+封装尺寸做离线距离/矩形干涉计算并列入评审单。
+29. **布线质量规范与量化复核（不绕线/不拧麻花/无直角，见 `references/75.md`）**：①走线仅 H/V/45°（`cornerStyle:0`），0 直角/0 锐角/0 任意角度；②**绕线比**=实测线长÷理论下界（两焊盘=直线距，多焊盘=欧氏 MST）：≤1.3 优、1.3~1.5 注原因、**>1.5 必须重布**；禁 S 形折返/U 形大回头/同层来回叠绕（拧麻花）；本板 v15 反例：SPK_SD 3.73×、UART_TXD 2.16×、VBAT 1.95×、CAM_HREF 1.75×、BAT_RAW 1.69×、CAM_D6 1.63×（K109）；③**线宽按网络类**：电池/电源干线/功放 ≥20mil（建议 20~30mil），普通信号 8~10mil，时钟/差分按厂商/阻抗要求；禁电源默认 8.84~10mil 长线；④过孔最少化、同网并孔、不用盘中孔（用了须说明）、孔到焊盘 ≥0.3mm、换层就近地回流孔；⑤收尾 0 悬空 stub（单端点无焊盘/过孔/交汇）、0 条 <1mil 微段、0 孤岛线；⑥走线距板边 ≥0.5mm（V-cut ≥1mm）、覆铜退边 ≥0.5mm、覆铜避让天线净空与安装孔焊环（焊环外 ≥1mm 推荐）；⑦布线后跑量化统计（线长/绕线比/角度/线宽/过孔/stub/焊盘间隙/板边），超阈值只重布受影响网（keep）→ 新会话 DRC；⑧DRC passed/0 且量化门禁通过才算布线合格，如实列残留。
+
+## 布局评审先行与布线质量规范（画板/改板强制顺序，2026-12-18 用户立规）
+
+> 用户原话要点：「画图时先确定元器件摆放位置是否合理（USB 口、天线、插座等，包括未列项）→ 合理并改好位置之后再布线；布线不要绕线/拧麻花/有直角，符合行业标准；不要想到一点就改一整套画图布线（浪费算力），把所有合理性检查准确、位置定稿后再布线，注意行业先后顺序」。本节为常驻硬规矩，每次画板/改板必守（同门禁 28/29；详细证据与两官方案例对照见 `references/75.md`）。
+
+### 强制顺序（一步不跳）
+
+需求与指标 → 官方册选型 → 输入冻结（模块电路设计表 / MCU 引脚表 / 设计 BOM / 逐物理引脚连接表）→ 布局摆放（全部器件一次摆全）→ **布局评审门禁 A~H（逐项实测 → 问题一次改完 → 评审单 0 未决 → 布局定稿）** → 布线 → **布线质量评审（绕线比/角度/线宽/过孔/stub/焊盘间隙/板边）** → 新会话 DRC/ERC → 导出/同步 → §13 反哺。
+
+### 布局评审清单（A~H，一次全检）
+
+| 组 | 检项 | 通过判据 |
+|---|---|---|
+| A 机械 | 板框 / 安装孔 / 螺丝头 | 板框闭合；四角安装孔对称、距边 ≥1mm；M2 铜柱/螺丝头（≥3.5mm）周围净距 ≥1mm（推荐 2mm）；不压焊盘/走线/覆铜 |
+| B 可插拔 | USB/Type-C/连接器/插座/按键/开关/测试点/排线座 | 开口朝可达方向；插拔走廊 ≥300mil 宽×插入深度（含胶壳/插头/线缆折弯/翻盖开盖）内 0 器件/焊盘/走线/铜柱/螺丝头；按键/测试点手指探针可达；排线有弯折空间 |
+| C 天线 | 模组天线端 / 净空区 | 天线端伸出板边或净空区（无铜/无器件/无走线/无覆铜）；远离充电/功放/晶振/USB；禁止区域 [5,6,7]（不加 2） |
+| D 电源/热 | 输入→充电→电池→LDO→负载；去耦；散热 | 链路顺、回路短粗 ≥20mil；去耦紧贴电源脚；LDO/充电/功放铺铜+热过孔；电池座极性防呆 |
+| E 时钟/高速 | 晶振 / USB D± / MIPI / DVP / SPI 时钟 | 晶振近主控包地少换层；差分等长短直、ESD 入口近、参考地完整；时钟短且少换层（按板启用） |
+| F 装配/DFM | 焊盘间隙 / 贴装面 / 极性 / 丝印 / 钢网 | 焊盘间隙 ≥0.5mm（极限 0.35mm 须标注）；单面贴装优先；1 脚/极性清晰；丝印不压焊盘/开窗；钢网开口不压孔 |
+| G 成本/工艺 | 层数 / 板厚 / 铜厚 / 线宽线距 / 孔径 / 过孔 | 符合目标板厂能力与免费打样口径（本板 2 层 63.5×48.26mm） |
+| H 定稿 | 评审单 | 逐项「检项+实测/证据+结论/落点」填完、0 未决才放行布线；跳项写「未检+原因+查法」 |
+
+### 布线质量规范
+
+- 角度：仅 H/V/45°；0 直角/锐角/任意角度。
+- 绕线比：≤1.3 优；1.3~1.5 注原因；>1.5 必重布；禁 S 折返/U 大回头/同层来回叠绕（拧麻花）。
+- 线宽：电池/电源干线/功放 ≥20mil；普通信号 8~10mil；时钟/差分按厂商/阻抗；禁电源默认 8.84~10mil 长线。
+- 过孔：最少化/同网并孔/无盘中孔（有须说明）/孔到焊盘 ≥0.3mm/换层就近地回流孔。
+- 收尾：0 悬空 stub、0 条 <1mil 微段、0 孤岛线；走线距边 ≥0.5mm（V-cut ≥1mm）、覆铜退边 ≥0.5mm、覆铜避天线净空与安装孔焊环。
+- 复核：布线后量化统计超阈值清单 → 只重布受影响网（keep）→ save → 新会话 DRC → 如实列残留。
+
+### 单次定稿与返工纪律
+
+1. 开工先列全项清单一次审全，不「想到一点改一整套/全板重布」。
+2. 评审问题合并一张修改单 → 一次改完摆位 → 复跑全部检项 → 定稿 → 一次布线。
+3. 布局必须改时：更新评审单 → 受影响网清单 → 删受影响网旧铜 → `keep` 局部重布 → save → 新会话 DRC；不重布未受影响网。
+4. 输入冻结：模块电路设计表、MCU 引脚表、设计 BOM、逐物理引脚连接表先冻结，原理图网表与冻结表核对通过才进 PCB（FOC 案例口径，见 `references/75.md` §2.3）。
 
 ## 八阶段工作流（输入 / AI 做什么 / 人做什么 / 输出 / 证据）
 
@@ -94,6 +133,7 @@ agent_created: true
 - AI：逐图元放件用 Source 系列 API（`sch_SourcePrimitiveComponent.add`，每批 1~2 颗避 K2）；同步 PCB 前**先激活目标 PCB**（`dmt_Pcb.getAllPcbsInfo`→`openDocument`→`waitForDocumentReady`→`activateDocument`），再用 `pcb_Document.importChanges(undefined, true)` 强制导入（攻 K3，**勿写 `importChanges(true)`**——true 会落到 uuid 位、force 默认 false 导致空导入，见 references/48 K11）；放件完成后用 `scripts/run_workflow.sh <.eprj3路径>` 跑"doctor→open --path 开工程→导出三件→回读网表"闭环，配合 `scripts/erc_drc_check.js`/`tests` 做 DRC 与格式校验；每步核 `ok` + `value` + 磁盘产物。
 - 人：确认生成方向；首次真板封装/电平/天线仍需人工核对。
 - 输出：eprj3 工程（原理图 + PCB）+ 导出三件 BOM/网表/Gerber。
+- **⚠️ 生成顺序硬门禁（2026-12-18 用户立规，见上节）**：逐图元放件完成后**先做全部摆位与布局评审 A~H 定稿（评审单 0 未决），再布线**；禁边布线边改布局、禁想到一点改整套全板重布（K108）。
 - 证据：CLI 实录 `references/31`、验收结论 `references/32`；API 签名现场 `doc api` 实查。
 - ✅**K3 已攻克（TASK-063，references/48）**：2026-12-16 眼镜板真跑确诊根因——旧写法 `importChanges(true)` 把 `true` 传给第一个参数 `uuid`、`force` 落默认 `false`（交互确认模式），无头返回 `true` 仅表示"已发起确认流程"、变更从未应用（新坑 **K11**）。正解三步：① `dmt_Pcb.getAllPcbsInfo()`→`openDocument(pcb.uuid)`→`waitForDocumentReady`→`activateDocument(tabId)` 激活目标 PCB（多板工程必须，新坑 **K12**）；② `pcb_Document.importChanges(undefined, true)`（uuid 省略=同 Board 关联原理图，force=true 跳过确认并等待）；③ 回读 PCB 器件 + 网表 components + 磁盘 `.epcb2`。眼镜板实测 PCB 0→19、网表 0→19、磁盘 316B→742382B、三件重导非空。ERC 须先激活目标原理图页再 `sch_Drc.check`（否则 `doctype(3) not support`，新坑 **K13**）。K3 攻下后 DRC 由"导入错误"转为真实悬空脚 No Connection（眼镜板 17 项），属下一层未连线问题、如实记不放宽。
 
@@ -102,6 +142,7 @@ agent_created: true
 - AI：按可判定清单核——ERC 0 fatal/0 error、DRC `state:'passed'` 且 `totalCount:0` 且 `failedItems:0`、网表 `components` 非空、BOM 非仅表头、`format validate` error:0；判读坚持 `ok:true`≠业务成功。悬空脚按「有依据才连」处理：电源/地可坐实则绑定网标并显式布线；信号 GPIO 未在 docs/官方册坐实就登记待拍板，不得为消 DRC 臆造连接。DRC 从 No Connection 到 0 的真实避障、过孔尺寸、覆铜不可用兜底见 `references/49_ERC_DRC悬空脚连线实录.md`（K14~K19）。
 - 人：人工核对封装/电平/天线净空，打样前逐项签字；"AI 第一版不可直接打样"。
 - 输出：验收结论（不硬编码 PASS，真未清零就如实判 FAIL）。
+- **布线质量复核（K109/K110）**：DRC/ERC passed/0 后必须再跑布线量化统计（绕线比 ≤1.3 优 / >1.5 重布、角度、线宽、过孔、stub、焊盘间隙、板边）与机械/DFM 评审（安装孔焊环净距、插拔走廊、焊盘间隙、丝印/钢网），超阈值列清单局部返工；DRC=0 不替代评审。
 - 证据：`references/09`、`references/04`、`references/13`；脚本 `scripts/erc_drc_check.js`。
 
 ### ⑥ 增量改版
@@ -176,6 +217,8 @@ agent_created: true
 
 | v15 两颗 PH2.0 插座插拔空间评估 + 腾空间挪件 + 局部 6 网 keep 重布（TASK-085） | 2 层 / 2500×1900mil / **51 器件 262 焊盘**（挪件不增减件）/ 用户「两个插座周围有东西，到时候好插吗」→ DRC=0 但 J4 (1935,185,90°) 距 H3 约 70mil、J5 (620,840,0°) 正上方被 R12/R13/走线占 → 用户拍板「两个都调（推荐）」：J4→**(2040,210,0°)** 开口朝底边、J5→**(525,840,180°)** 开口朝上、R12→**(710,1230)**（R13 不动）→ 挪件 DRC **20**（SS8+NC12）→ 删受影响 6 网全部铜（BAT_RAW/BAT_NEG/SPK_P/SPK_N/VBAT/BATT_ADC，110 线 15 孔，841→**731 线 63 孔**，DRC 28 全 NC/0 SS）→ `startAutoRouting` keep + RoutingNets 6 网（autoroute-1 completed，约 75~80 秒）→ 同会话 853 线 vs **新会话 852 线 76 孔 2 覆铜 51 器件 262 焊盘 DRC passed/0** / 六网恢复 120 线 13 孔 / H1~H4 不变 / ERC 沿 v14（原理图字节一致，Schematic1 0、Schematic2 263 全非电气 0 error）/ Gerber 15 条目无 InnerLayer、PTH 2.5mm 4 孔、过孔钻 76 孔 / 三件重导 BOM 9454B·Netlist 119951B·Gerber 174854B + 网表文件4.tel 54757B（与 3.tel md5 相同，挪件不改连接）/ **K107** DRC=0≠能插拔、挪件后先查 DRC 再整网删铜重布、以新会话为准 | `references/74_两个PH2.0插座插拔空间评估与腾空间局部6网keep重布实录.md` |
 
+| v15 只读布局/布线质量审查 + 布局评审先行立规 + 两官方案例对照（TASK-086，不改板） | 只读审查 v15（51 器件/262 焊盘/852 线/76 孔/2 覆铜/DRC passed 0）：绕线比 SPK_SD 3.73×、UART_TXD 2.16×、VBAT 1.95×、CAM_HREF 1.75×、BAT_RAW 1.69×、CAM_D6 1.63×；J5 走廊内 R13(510,1250)/R12 压 11mil；H1 +5V 9.1mil、H2 CAM_SCL·GND 6.1mil/CAM_HREF 6.8~9.0mil/+3V3 12.4mil；电源 8.84~10mil；4 处悬空 stub+11 段 <1mil；C8–U5 13.8mil；铺铜退边 0.36mm/走线 0.61mm；0 非 45°/90° 线、0 盘中孔、天线区干净 → 立 skill 常驻「布局评审先行」节 + 门禁 28/29 + K108~K110；对照吴工副屏（先接口再主控、DRC 后查丝印 49+128 处/钢网 4 处、Gerber 独立连通）与 FOC 驱动板（冻结四表、网表核对后才 PCB）；本轮不改板 | `references/75_布局评审先行与布线质量复核实录.md` |
+
 > 本包随 GitHub 仓库分发、保持连续 commit；评委 clone 后可复现全部证据链。证据链正文已内嵌于 `references/`（脱离仓库亦可逐条核验），仓库内可按文首锚点路径与源 commit 核对 git 历史原文。
 
 ## 参考文件（内嵌正文副本 + 权威源锚点，供评委核验）
@@ -214,6 +257,7 @@ agent_created: true
 - v13 小改 + 局部 keep 重布 0 线反哺：`references/72_v13小改全板45度重布与局部keep重布0线实录.md`（TASK-082：用户「还没下单，按推荐方案小改 + 走线不要绕线更工整 + 重导网表文件2.tel」→ v13 原理图小改 U5→ME6217C33M5G 800mA（replace 被拒 REPLACE_REJECTED=K83 复现→remove+add+全量重绑）、VBAT 经 R12/R13 100k 分压→BATT_ADC(J3.12/U1.15)+C12 100nF、CHRG→J3.5/U1.13、STDBY→J3.6/U1.14（R10/R11 10k 上拉，占 GPIO19/20）、SW3 SS-12F44 串 BAT_RAW→VBAT、MK2 INMP441 并 MIC_SCK/SD/WS（L/R=+3V3 反声道）→ 48 器件 259 焊盘 56 网 0 单脚网；清场 648 线 → startAutoRouting remove 45° 约 22 分钟 completed（autoroute-1，23:10:29）→ 新件摆位/修补 + 重建 2 块 GND 覆铜 → state5 817 线 DRC passed/0；**K105**——对 SPK_SD 做局部 `keep`+`RoutingNets:['SPK_SD']` 重布（autoroute-2）返回 completed 但回读 0 线 0 孔（删前 10 线 2 孔），且期间引擎对其它网另增 6 段（VBAT+1/+3V3+3/IO41+2），按备份几何恢复 10 线 2 孔 + rebuild 覆铜 → 终态 823 线 78 孔（H256·V208·45°359·other 0，总长 91594mil）/ 2 块 GND 覆铜 / 新会话 DRC passed/0 / ERC 262 warn 全非电气 0 error / 三件重导 BOM 9447B·Netlist 116228B·Gerber 176078B + 网表文件2.tel 53104B（Protel2，48 器件 56 网）；判「可打样（2 层）」口径、残留如实列；skill 升 v2.10.1）
 - 四角补装安装孔 + 腾角改造反哺：`references/73_四角补装M2安装孔腾角改造与局部9网keep重布实录.md`（TASK-084：用户「图纸怎么只有一个螺丝」→ 实地核 v13 五处仅 H1 `C9900004684`/`TH_BD4.0-D2.0`/PTH 2.5mm/焊盘 4.5mm/悬空@(370,135) →「补吧，按四角各补 1 个，别只留 H1」→ 5mil 网格扫描四角全被器件/走线占满 → 用户拍板「腾角改造（推荐）」：LCD1 (2080,1800)→(1920,1800) 左移 160mil、J4 (2280,240)→(1935,185,90°) 旋 90° 移底边 + Schematic2 `sch_SourcePrimitiveComponent.add` 加 H2(370,1765)/H3(2350,150)/H4(2360,1790) → `importChanges(undefined,true)` 同步 51 器件 262 焊盘 → 首摆 DRC 56（SS41+NC15）→ 删受影响 9 网全部铜（100 线 11 孔，722 线 67 孔，DRC29）→ 修 J4/H3 落点至 0 Safe Spacing/28 NC → `startAutoRouting` keep + RoutingNets 9 网（autoroute-1，约 50 秒 completed）→ 同会话 842 线、新会话 **841 线 78 孔 2 覆铜 51 器件 262 焊盘 DRC passed/0** / ERC Schematic1 0、Schematic2 263 全非电气 0 error（CHECKFLOATPIN 1 组 3 脚=H2~H4 悬空）/ Gerber 15 条目无 InnerLayer、PTH 2.5mm 钻 4 个、GKO 63.5×48.26mm / 三件重导 BOM 9455B·Netlist 119951B·Gerber 177903B + 网表文件3.tel 54757B（Protel2 51 器件 56 网，H1~H4 悬空）/ **K106** 已布板补孔须净空扫描+腾角挪件+删受影响网全部铜+多网 keep 重布+新会话复核，同会话线数≠新会话；残留 H2~H4 非严格镜像对称、ERC 悬空警告、改造动 9 网、下单付款签字实物核对须本人；skill 升 v2.10.2）
 - 插座插拔空间评估与腾空间改造反哺：`references/74_两个PH2.0插座插拔空间评估与腾空间局部6网keep重布实录.md`（TASK-085：用户「图上有两个插座，插座周围有东西，这个到时候好插吗？不好插是否需要调整？」→ 实测两颗 PH2.0-2PWB 卧贴插座：J4 (1935,185,90°) 距 H3 铜柱焊盘约 70mil 会被 M2 螺丝头挡、J5 (620,840,0°) 正上方被 R12/R13/VBAT 走线/C10/C11 占；虽 v14 DRC passed/0 但装配插拔空间不足 → 选项「两个都调（推荐）」获用户拍板 → `pcb_PrimitiveComponent.modify` 挪件：J4→(2040,210,0°) 开口朝板底边、J5→(525,840,180°) 开口朝上、R12→(710,1230) 腾走廊（R13 不动）；试排 moveA/B/C，moveC 后 DRC 20（SS8+NC12）→ 删受影响 6 网全部铜（BAT_RAW 15线2孔/BAT_NEG 13线2孔/SPK_P 9线/SPK_N 9线/VBAT 49线8孔/BATT_ADC 15线3孔=110 线 15 孔 → 731 线 63 孔 2 覆铜，DRC 28 全 No Connection、0 SS）→ `startAutoRouting` keep + RoutingNets 6 网（autoroute-1，06:02:14 启动、06:03:34 completed 100，约 75~80 秒）→ 六网恢复 120 线 13 孔，其余网 731→733（+2 引擎附带）→ 同会话 853 线 76 孔 DRC 0 vs **新会话 852 线 76 孔 2 覆铜 DRC passed/0**、51 器件 262 焊盘、H1~H4 不变 / 原理图两页与 v14 逐字节一致（ERC 沿 v14：Schematic1 0、Schematic2 263 全非电气 0 error）/ Gerber 15 条目无 InnerLayer、PTH 2.5mm 4 孔、过孔钻 T01 2+T02 74=76 孔 / 三件重导 BOM 9454B·Netlist 119951B·Gerber 174854B + 网表文件4.tel 54757B（与 网表文件3.tel md5 相同 `f6db0959…`，挪件不改网表连接）/ **K107** DRC=0 不等于能插拔（须按封装机械尺寸+插入走廊评估）、挪件后先 DRC 再整网删铜+多网 keep 重布、新会话复核；残留 3/4.tel 并存、落地与口头描述偏差（R12/R13 未左移）、纸面评估未实插、下单付款签字实物核对须本人；skill 升 v2.10.3）
+- 布局评审先行与布线质量复核反哺：`references/75_布局评审先行与布线质量复核实录.md`（TASK-086：用户立规「先确定摆放位置是否合理（USB/天线/插座及未列项）→ 改好定稿 → 再布线、不绕线/不拧麻花/无直角、一次审全不想到一点改整套」→ v15 只读审查（DRC passed/0 但 SPK_SD 3.73×/UART_TXD 2.16×/VBAT 1.95×/CAM_HREF 1.75×/BAT_RAW 1.69×/CAM_D6 1.63× 绕线；R13 仍挡 J5 走廊、R12 压 11mil；H1/H2 焊环旁 6.1~9.1mil；电源 8.84~10mil；4 处 stub+11 段 <1mil；C8–U5 13.8mil；铺铜 0.36mm/走线 0.61mm）→ 对照吴工副屏（先接口→主控/晶振/去耦→其余→再布线；DRC 后查丝印 49+128 处/钢网 4 处；Gerber+钻孔独立算连通）与 FOC 驱动板（冻结四张设计表→网表核对→才 PCB；重开会话核铜连通；按 C 号查当日库存）→ 新增常驻节「布局评审先行与布线质量规范」+ 门禁 28/29 + K108~K110；本轮不改板，v15 仍最新工作副本）
 - 可运行脚本：`scripts/run_workflow.sh`（入口，支持传 .eprj3 文件或工程目录）、`scripts/run_workflow.js`、`scripts/erc_drc_check.js`、`scripts/export_fab.js`、三个 `test_0*.sh`
 
 > 每份 `references/*.md` 均为"权威源锚点 + 逐字正文副本"，脱离仓库可独立加载；在仓库内按 `references/00_来源与版本清单.md` 的核对命令可逐字节验明出处。来源 commit `c7c9f1a`；docs/40~43 四份源当时尚未提交，锚点已如实标注。
