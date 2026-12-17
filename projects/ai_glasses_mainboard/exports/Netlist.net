@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "projectId": "fe611687b02d8753375c374f9ec49b0004df8d4efe431752dd1a7459b52ebfe9",
+  "projectId": "07812e2e8734c638376dc87b47c83afb70005910ec26dd3013dd493ee35af79f",
   "components": {
     "gge11": {
       "props": {
@@ -576,14 +576,14 @@
         "5": {
           "name": "",
           "number": "5",
-          "net": "IO19",
+          "net": "CHRG",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "6": {
           "name": "",
           "number": "6",
-          "net": "IO20",
+          "net": "STDBY",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -625,7 +625,7 @@
         "12": {
           "name": "",
           "number": "12",
-          "net": "IO3",
+          "net": "BATT_ADC",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -1167,21 +1167,21 @@
         "13": {
           "name": "",
           "number": "13",
-          "net": "IO19",
+          "net": "CHRG",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "14": {
           "name": "",
           "number": "14",
-          "net": "IO20",
+          "net": "STDBY",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "15": {
           "name": "",
           "number": "15",
-          "net": "IO3",
+          "net": "BATT_ADC",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -1591,7 +1591,7 @@
         "5": {
           "name": "",
           "number": "5",
-          "net": "VBAT",
+          "net": "BAT_RAW",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -2091,7 +2091,7 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "VBAT",
+          "net": "BAT_RAW",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -2370,7 +2370,7 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "VBAT",
+          "net": "BAT_RAW",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -2587,7 +2587,7 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "+5V",
+          "net": "+3V3",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -2644,7 +2644,7 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "+5V",
+          "net": "+3V3",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -2766,90 +2766,6 @@
           "name": "",
           "number": "2",
           "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        }
-      },
-      "altLibs": {}
-    },
-    "gge26": {
-      "props": {
-        "Footprint": "f28c9abf1d9c1fb0",
-        "Designator": "U5",
-        "LCSC Part Name": "3.3V 500mA 6V",
-        "Supplier Part": "C82942",
-        "Manufacturer": "MICRONE(南京微盟)",
-        "Manufacturer Part": "ME6211C33M5G-N",
-        "Supplier Footprint": "SOT-23-5",
-        "JLCPCB Part Class": "Extended Part",
-        "Datasheet": "https://item.szlcsc.com/datasheet/ME6211C33M5G-N/84106.html",
-        "Supplier": "LCSC",
-        "Add into BOM": "yes",
-        "3D Model": "0a2a1b8f50944f73965918ad6e5fe167",
-        "3D Model Title": "SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95",
-        "3D Model Transform": "118.60433,114.173,0,90,0,0,0.0005,0.0005,0",
-        "Output Configuration": "正极",
-        "Voltage - Supply": "6V",
-        "Output Voltage": "3.3V",
-        "Output Current": "500mA",
-        "Power Supply Rejection Ratio (PSRR)": "70dB@(1kHz)",
-        "Voltage Dropout": "120mV@(100mA)",
-        "standby current": "60uA",
-        "Noise": "50uVrms",
-        "Features": "使能控制；短路保护；过流保护",
-        "Operating Temperature": "-40℃~+150℃",
-        "Output Type": "固定",
-        "Number of Outputs": "1",
-        "Name": "ME6211C33M5G-N",
-        "Description": "输出极性:正极;工作电压:6V;输出电压:3.3V;输出电压:3.3V;输出电流:500mA;电源纹波抑制比(PSRR):70dB@(1kHz);输出类型:固定;",
-        "Unique ID": "gge26",
-        "Reuse Block": "",
-        "Group ID": "",
-        "Channel ID": "$1I27",
-        "Value": "3.3V",
-        "DeviceName": "ME6211C33M5G-N",
-        "FootprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BL",
-        "Device": "829393bac358564d",
-        "PCB Layer": "TopLayer",
-        "Convert to PCB": "yes"
-      },
-      "footprintAttrKeys": [
-        "Footprint",
-        "Designator"
-      ],
-      "pinInfoMap": {
-        "1": {
-          "name": "",
-          "number": "1",
-          "net": "VBAT",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "2": {
-          "name": "",
-          "number": "2",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "3": {
-          "name": "",
-          "number": "3",
-          "net": "VBAT",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "4": {
-          "name": "",
-          "number": "4",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "5": {
-          "name": "",
-          "number": "5",
-          "net": "+3V3",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }
@@ -3241,6 +3157,539 @@
         }
       },
       "altLibs": {}
+    },
+    "gge52": {
+      "props": {
+        "Footprint": "80572c7b58ac5d3b",
+        "Designator": "C12",
+        "LCSC Part Name": "100nF ±10% 50V",
+        "Supplier Part": "C2918557",
+        "Manufacturer": "Walsin(华新科)",
+        "Manufacturer Part": "ST18B104K500CT",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/ST18B104K500CT/3220409.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "ac125912035d415993ca9572d50418b1",
+        "3D Model Title": "C0603_L1.6-W0.8-H0.8",
+        "3D Model Transform": "62.992,31.496,0,0,0,0,0,0,0",
+        "Value": "100nF",
+        "Tolerance": "±10%",
+        "Voltage Rating": "50V",
+        "Temperature Coefficient": "X7R",
+        "Name": "100nF",
+        "Description": "容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;",
+        "Unique ID": "gge52",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I53",
+        "DeviceName": "ST18B104K500CT",
+        "FootprintName": "C0603",
+        "Device": "0b7b331337f7f691",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BATT_ADC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge47": {
+      "props": {
+        "Name": "INMP441",
+        "Designator": "MK2",
+        "Footprint": "04f26880f6f376db",
+        "LCSC Part Name": "INMP441",
+        "Supplier Part": "C5438445",
+        "Manufacturer": "TDK InvenSense(应美盛)",
+        "Manufacturer Part": "INMP441",
+        "Supplier Footprint": "SMD-9",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/INMP441/6315022.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "Description": "",
+        "Unique ID": "gge47",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I48",
+        "DeviceName": "INMP441",
+        "FootprintName": "MIC-SMD_INMP441",
+        "Device": "83ece3a9f745cb46",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Name",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MIC_SCK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MIC_SD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "MIC_WS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge48": {
+      "props": {
+        "Footprint": "1f3f80c5a90917f5",
+        "Designator": "R10",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Part": "C25804",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF1002T5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Name": "10kΩ",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "Unique ID": "gge48",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I49",
+        "DeviceName": "0603WAF1002T5E",
+        "FootprintName": "R0603",
+        "Device": "7cdf0655913b84eb",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "CHRG",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge49": {
+      "props": {
+        "Footprint": "1f3f80c5a90917f5",
+        "Designator": "R11",
+        "LCSC Part Name": "厚膜电阻 10kΩ ±1% 100mW",
+        "Supplier Part": "C25804",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF1002T5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1002T5E/26547.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "10kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Name": "10kΩ",
+        "Description": "电阻类型:厚膜电阻;阻值:10kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "Unique ID": "gge49",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I50",
+        "DeviceName": "0603WAF1002T5E",
+        "FootprintName": "R0603",
+        "Device": "7cdf0655913b84eb",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "STDBY",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge50": {
+      "props": {
+        "Footprint": "1f3f80c5a90917f5",
+        "Designator": "R12",
+        "LCSC Part Name": "厚膜电阻 100kΩ ±1% 100mW",
+        "Supplier Part": "C25803",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF1003T5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "100kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Name": "0603WAF1003T5E",
+        "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "Unique ID": "gge50",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I51",
+        "DeviceName": "0603WAF1003T5E",
+        "FootprintName": "R0603",
+        "Device": "08b205c4558ccdbe",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VBAT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "BATT_ADC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge51": {
+      "props": {
+        "Footprint": "1f3f80c5a90917f5",
+        "Designator": "R13",
+        "LCSC Part Name": "厚膜电阻 100kΩ ±1% 100mW",
+        "Supplier Part": "C25803",
+        "Manufacturer": "UNI-ROYAL(厚声)",
+        "Manufacturer Part": "0603WAF1003T5E",
+        "Supplier Footprint": "0603",
+        "JLCPCB Part Class": "Basic Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/0603WAF1003T5E/26546.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "fc143cca1e79419f9cd78b61e9279f08",
+        "3D Model Title": "R0603",
+        "3D Model Transform": "31.8897,63.7794,0,90,0,0,0,0,0",
+        "Type": "厚膜电阻",
+        "Value": "100kΩ",
+        "Tolerance": "±1%",
+        "Power(Watts)": "100mW",
+        "Voltage-Supply(Max)": "75V",
+        "Temperature Coefficient": "±100ppm/℃",
+        "Operating Temperature": "-55℃~+155℃",
+        "Name": "0603WAF1003T5E",
+        "Description": "电阻类型:厚膜电阻;阻值:100kΩ;精度:±1%;功率:100mW;工作电压:75V;温度系数:±100ppm/℃;",
+        "Unique ID": "gge51",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I52",
+        "DeviceName": "0603WAF1003T5E",
+        "FootprintName": "R0603",
+        "Device": "08b205c4558ccdbe",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BATT_ADC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge46": {
+      "props": {
+        "Footprint": "a5f8827b987774b5",
+        "Designator": "SW3",
+        "LCSC Part Name": "SS-12F44",
+        "Supplier Part": "C9900000470",
+        "Manufacturer": "",
+        "Manufacturer Part": "SS-12F44",
+        "Supplier Footprint": "插件",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "5873684b150347cba7e79c4aa082952c",
+        "3D Model Title": "SW-TH_5P-L12.1-W5.5-P3.00",
+        "3D Model Transform": "476.377,220.472,0,0,0,0,-0.001,0.001,-118.11",
+        "Name": "SS-12F44",
+        "Description": "",
+        "Unique ID": "gge46",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I47",
+        "DeviceName": "SS-12F44",
+        "FootprintName": "SW-TH_5P-L12.1-W5.5-P3.00",
+        "Device": "d6c653ec4e50deec",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "BAT_RAW",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "VBAT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge45": {
+      "props": {
+        "Footprint": "a38a93fbdc69ff6f",
+        "Designator": "U5",
+        "LCSC Part Name": "3.3V 800mA 6.5V",
+        "Supplier Part": "C427602",
+        "Manufacturer": "MICRONE(南京微盟)",
+        "Manufacturer Part": "ME6217C33M5G",
+        "Supplier Footprint": "SOT-23-5",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/ME6217C33M5G/421842.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "0a2a1b8f50944f73965918ad6e5fe167",
+        "3D Model Title": "SOT-23-5_L2.9-W1.6-H1.1-LS2.8-P0.95",
+        "3D Model Transform": "114.173,109.636,0,180,0,0,0,0,0",
+        "Output Configuration": "正极",
+        "Voltage - Supply": "6.5V",
+        "Output Voltage": "3.3V",
+        "Output Current": "800mA",
+        "Power Supply Rejection Ratio (PSRR)": "65dB@(1kHz)",
+        "Voltage Dropout": "180mV@(300mA)",
+        "standby current": "100uA",
+        "Noise": "-",
+        "Features": "过流保护；使能控制；热关断",
+        "Operating Temperature": "-40℃~+85℃",
+        "Output Type": "固定",
+        "Number of Outputs": "1",
+        "Name": "ME6217C33M5G",
+        "Description": "输出极性:正极;工作电压:6.5V;输出电压:3.3V;输出电流:800mA;电源纹波抑制比(PSRR):65dB@(1kHz);输出类型:固定;",
+        "Unique ID": "gge45",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I46",
+        "Value": "3.3V",
+        "DeviceName": "ME6217C33M5G",
+        "FootprintName": "SOT-23-5_L3.0-W1.7-P0.95-LS2.8-BR",
+        "Device": "28e07b77b57419be",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "VBAT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "VBAT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
     }
   },
   "designRule": {
@@ -3547,12 +3996,6 @@
           "TrackPhysics": ""
         }
       },
-      "IO3": {
-        "net": "IO3",
-        "ruleMap": {
-          "TrackPhysics": ""
-        }
-      },
       "IO42": {
         "net": "IO42",
         "ruleMap": {
@@ -3583,18 +4026,6 @@
           "TrackPhysics": ""
         }
       },
-      "IO20": {
-        "net": "IO20",
-        "ruleMap": {
-          "TrackPhysics": ""
-        }
-      },
-      "IO19": {
-        "net": "IO19",
-        "ruleMap": {
-          "TrackPhysics": ""
-        }
-      },
       "SPK_N": {
         "net": "SPK_N",
         "ruleMap": {
@@ -3609,6 +4040,18 @@
       },
       "SPK_SD": {
         "net": "SPK_SD",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "BAT_RAW": {
+        "net": "BAT_RAW",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "BATT_ADC": {
+        "net": "BATT_ADC",
         "ruleMap": {
           "TrackPhysics": ""
         }
