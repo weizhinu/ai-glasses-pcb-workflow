@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "projectId": "07812e2e8734c638376dc87b47c83afb70005910ec26dd3013dd493ee35af79f",
+  "projectId": "092e5edfc72ec6c40f01391ba9e15817bdba22e74d4a4bd5f7086326a2d8fa9d",
   "components": {
     "gge11": {
       "props": {
@@ -3685,6 +3685,135 @@
           "name": "",
           "number": "5",
           "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge53": {
+      "props": {
+        "Footprint": "a97dc22ba2dcb574",
+        "Designator": "H2",
+        "LCSC Part Name": "M2铜柱",
+        "Supplier Part": "C9900004684",
+        "Manufacturer": "",
+        "Manufacturer Part": "M2铜柱",
+        "Supplier Footprint": "M2*3+6",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "5aecd50cdbc84ee1ba4c2b758f574df6",
+        "3D Model Title": "TH_BD4.0-D2.0",
+        "3D Model Transform": "180.01507,157.48,0,0,0,0,0,0,-299.213",
+        "Name": "M2铜柱",
+        "Description": "",
+        "Unique ID": "gge53",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I54",
+        "DeviceName": "M2铜柱",
+        "FootprintName": "TH_BD4.0-D2.0",
+        "Device": "bff094a9073782a2",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge54": {
+      "props": {
+        "Footprint": "a97dc22ba2dcb574",
+        "Designator": "H3",
+        "LCSC Part Name": "M2铜柱",
+        "Supplier Part": "C9900004684",
+        "Manufacturer": "",
+        "Manufacturer Part": "M2铜柱",
+        "Supplier Footprint": "M2*3+6",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "5aecd50cdbc84ee1ba4c2b758f574df6",
+        "3D Model Title": "TH_BD4.0-D2.0",
+        "3D Model Transform": "180.01507,157.48,0,0,0,0,0,0,-299.213",
+        "Name": "M2铜柱",
+        "Description": "",
+        "Unique ID": "gge54",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I55",
+        "DeviceName": "M2铜柱",
+        "FootprintName": "TH_BD4.0-D2.0",
+        "Device": "bff094a9073782a2",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge55": {
+      "props": {
+        "Footprint": "a97dc22ba2dcb574",
+        "Designator": "H4",
+        "LCSC Part Name": "M2铜柱",
+        "Supplier Part": "C9900004684",
+        "Manufacturer": "",
+        "Manufacturer Part": "M2铜柱",
+        "Supplier Footprint": "M2*3+6",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "5aecd50cdbc84ee1ba4c2b758f574df6",
+        "3D Model Title": "TH_BD4.0-D2.0",
+        "3D Model Transform": "180.01507,157.48,0,0,0,0,0,0,-299.213",
+        "Name": "M2铜柱",
+        "Description": "",
+        "Unique ID": "gge55",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I56",
+        "DeviceName": "M2铜柱",
+        "FootprintName": "TH_BD4.0-D2.0",
+        "Device": "bff094a9073782a2",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }

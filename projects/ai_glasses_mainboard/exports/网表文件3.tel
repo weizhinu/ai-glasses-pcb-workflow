@@ -3141,6 +3141,174 @@ yes
 
 *
 ]
+[
+DESIGNATOR
+H2
+FOOTPRINT
+TH_BD4.0-D2.0
+PARTTYPE
+M2铜柱
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TH_BD4.0-D2.0
+Designator
+H2
+LCSC Part Name
+M2铜柱
+Supplier Part
+C9900004684
+Manufacturer
+
+Manufacturer Part
+M2铜柱
+Supplier Footprint
+M2*3+6
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TH_BD4.0-D2.0
+Name
+M2铜柱
+Description
+
+Unique ID
+gge53
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I54
+Device
+M2铜柱
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H3
+FOOTPRINT
+TH_BD4.0-D2.0
+PARTTYPE
+M2铜柱
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TH_BD4.0-D2.0
+Designator
+H3
+LCSC Part Name
+M2铜柱
+Supplier Part
+C9900004684
+Manufacturer
+
+Manufacturer Part
+M2铜柱
+Supplier Footprint
+M2*3+6
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TH_BD4.0-D2.0
+Name
+M2铜柱
+Description
+
+Unique ID
+gge54
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I55
+Device
+M2铜柱
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+H4
+FOOTPRINT
+TH_BD4.0-D2.0
+PARTTYPE
+M2铜柱
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+TH_BD4.0-D2.0
+Designator
+H4
+LCSC Part Name
+M2铜柱
+Supplier Part
+C9900004684
+Manufacturer
+
+Manufacturer Part
+M2铜柱
+Supplier Footprint
+M2*3+6
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+TH_BD4.0-D2.0
+Name
+M2铜柱
+Description
+
+Unique ID
+gge55
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I56
+Device
+M2铜柱
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
 (
 GND 
 C1-1 100nF-1 Passive 
