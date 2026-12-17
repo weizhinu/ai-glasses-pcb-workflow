@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "projectId": "45e01a7d83c18178d52e4336de31ee79e6996b5aec53636d6b9f6ae0663bdb16",
+  "projectId": "b9880d2e795f04cbf9350ec3d9f89166e75b9abf2d7fdb6a7abc402d0e92b770",
   "components": {
     "gge11": {
       "props": {
@@ -548,112 +548,112 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "",
+          "net": "+3V3",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "2": {
           "name": "",
           "number": "2",
-          "net": "",
+          "net": "GND",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "3": {
           "name": "",
           "number": "3",
-          "net": "",
+          "net": "+5V",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "4": {
           "name": "",
           "number": "4",
-          "net": "",
+          "net": "GND",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "5": {
           "name": "",
           "number": "5",
-          "net": "",
+          "net": "IO19",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "6": {
           "name": "",
           "number": "6",
-          "net": "",
+          "net": "IO20",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "7": {
           "name": "",
           "number": "7",
-          "net": "",
+          "net": "IO38",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "8": {
           "name": "",
           "number": "8",
-          "net": "",
+          "net": "IO39",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "9": {
           "name": "",
           "number": "9",
-          "net": "",
+          "net": "IO40",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "10": {
           "name": "",
           "number": "10",
-          "net": "",
+          "net": "IO41",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "11": {
           "name": "",
           "number": "11",
-          "net": "",
+          "net": "IO42",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "12": {
           "name": "",
           "number": "12",
-          "net": "",
+          "net": "IO3",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "13": {
           "name": "",
           "number": "13",
-          "net": "",
+          "net": "IO45",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "14": {
           "name": "",
           "number": "14",
-          "net": "",
+          "net": "IO46",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "15": {
           "name": "",
           "number": "15",
-          "net": "",
+          "net": "CAM_SCL",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "16": {
           "name": "",
           "number": "16",
-          "net": "",
+          "net": "CAM_SDA",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }
@@ -1167,28 +1167,28 @@
         "13": {
           "name": "",
           "number": "13",
-          "net": "",
+          "net": "IO19",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "14": {
           "name": "",
           "number": "14",
-          "net": "",
+          "net": "IO20",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "15": {
           "name": "",
           "number": "15",
-          "net": "",
+          "net": "IO3",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "16": {
           "name": "",
           "number": "16",
-          "net": "",
+          "net": "IO46",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -1258,7 +1258,7 @@
         "26": {
           "name": "",
           "number": "26",
-          "net": "",
+          "net": "IO45",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -1293,35 +1293,35 @@
         "31": {
           "name": "",
           "number": "31",
-          "net": "",
+          "net": "IO38",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "32": {
           "name": "",
           "number": "32",
-          "net": "",
+          "net": "IO39",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "33": {
           "name": "",
           "number": "33",
-          "net": "",
+          "net": "IO40",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "34": {
           "name": "",
           "number": "34",
-          "net": "",
+          "net": "IO41",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "35": {
           "name": "",
           "number": "35",
-          "net": "",
+          "net": "IO42",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -3145,6 +3145,66 @@
       },
       "MOS_D": {
         "net": "MOS_D",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO46": {
+        "net": "IO46",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO45": {
+        "net": "IO45",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO3": {
+        "net": "IO3",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO42": {
+        "net": "IO42",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO41": {
+        "net": "IO41",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO40": {
+        "net": "IO40",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO39": {
+        "net": "IO39",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO38": {
+        "net": "IO38",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO20": {
+        "net": "IO20",
+        "ruleMap": {
+          "TrackPhysics": ""
+        }
+      },
+      "IO19": {
+        "net": "IO19",
         "ruleMap": {
           "TrackPhysics": ""
         }
