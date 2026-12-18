@@ -1,0 +1,180 @@
+{
+ "steel": {
+  "smd_pads": 198,
+  "flash": 139,
+  "region": 67,
+  "covered": 202,
+  "missing": [],
+  "small_open": [],
+  "large_open": [],
+  "mismatch": [],
+  "T_mil": 5.0,
+  "pass": true
+ },
+ "bridge": {
+  "pairs_lt8mil": [],
+  "count": 0,
+  "pass": true
+ },
+ "silk": {
+  "widths_mil": [
+   3.94,
+   5.91,
+   6.0,
+   10.0,
+   11.81
+  ],
+  "min_width": 3.94,
+  "thin_lt5mil": [
+   3.94
+  ],
+  "press_pad": [
+   {
+    "comp": "J5",
+    "pad": "4",
+    "net": "",
+    "samples": 70
+   },
+   {
+    "comp": "U4",
+    "pad": "5",
+    "net": "DW_VDD",
+    "samples": 57
+   },
+   {
+    "comp": "C3",
+    "pad": "1",
+    "net": "+3V3",
+    "samples": 49
+   },
+   {
+    "comp": "J5",
+    "pad": "3",
+    "net": "",
+    "samples": 36
+   },
+   {
+    "comp": "SW1",
+    "pad": "4",
+    "net": "",
+    "samples": 32
+   },
+   {
+    "comp": "C10",
+    "pad": "1",
+    "net": "VBAT",
+    "samples": 32
+   },
+   {
+    "comp": "U4",
+    "pad": "3",
+    "net": "OC",
+    "samples": 28
+   },
+   {
+    "comp": "U4",
+    "pad": "4",
+    "net": "",
+    "samples": 25
+   },
+   {
+    "comp": "C6",
+    "pad": "2",
+    "net": "BAT_NEG",
+    "samples": 16
+   },
+   {
+    "comp": "C5",
+    "pad": "1",
+    "net": "EN",
+    "samples": 16
+   },
+   {
+    "comp": "C12",
+    "pad": "2",
+    "net": "GND",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "23",
+    "net": "MIC_SD",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "22",
+    "net": "CAM_RESET",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "21",
+    "net": "CAM_PCLK",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "20",
+    "net": "CAM_D6",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "19",
+    "net": "CAM_D2",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "18",
+    "net": "CAM_D5",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "17",
+    "net": "CAM_D3",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "16",
+    "net": "IO46",
+    "samples": 16
+   },
+   {
+    "comp": "U1",
+    "pad": "15",
+    "net": "BATT_ADC",
+    "samples": 16
+   },
+   {
+    "comp": "R3",
+    "pad": "1",
+    "net": "EN",
+    "samples": 15
+   },
+   {
+    "comp": "R13",
+    "pad": "1",
+    "net": "BATT_ADC",
+    "samples": 15
+   },
+   {
+    "comp": "U1",
+    "pad": "24",
+    "net": "MIC_SCK",
+    "samples": 15
+   },
+   {
+    "comp": "MK1",
+    "pad": "5",
+    "net": "GND",
+    "samples": 11
+   }
+  ],
+  "press_count": 24,
+  "pass": false
+ }
+}
