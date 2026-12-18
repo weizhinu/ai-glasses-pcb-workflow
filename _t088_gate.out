@@ -1,0 +1,30 @@
+==== gate v2.10.6 ====
+PASS 版本 v2.10.6
+PASS refs77 逐字一致 body=12767 rep=13983
+PASS docs74 body_len=12767 len=12767
+PASS SKILL 参考份数 30 份/26 docs
+PASS SKILL 门禁31 重布后处置
+PASS SKILL 引用77
+PASS SKILL 速查 K1~K115
+PASS SKILL 证据行 TASK-088
+PASS SKILL 门禁28/29/30仍在
+PASS SKILL 参考列表 77
+PASS 00清单第三十一节
+PASS 脱敏零残留 leak=0
+PASS 台账/速查 K112~K115 行齐
+PASS 台账/速查 表头 K1~K115
+PASS 台账/速查 B 模式挂 K112~K115
+PASS 门禁编号无重复 tail=['28', '29', '30', '31'] dup=[]
+PASS docs74 关键事实
+PASS docs74 矛盾反馈
+PASS v16 工程eprj3 md5
+PASS v16 pcb2 md5
+PASS 仓库工程与v16一致
+PASS 导出BOM 9455 md5
+PASS 导出Netlist 119951 md5
+PASS 导出Gerber 177822 md5
+PASS 网表文件5.tel 54757 f6db0959
+PASS 主目录 网表文件5.tel 同步
+PASS v15 存档未动
+PASS 审计终态 51/262/864/86/2/3 DRC0
+RESULT: 28/28 PASS, FAIL=0
