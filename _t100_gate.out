@@ -1,0 +1,76 @@
+PASS 版本 v2.10.16
+PASS SKILL 参考份数 40=36 docs+4 prompts
+PASS refs87 逐字一致 | body=10406 rep=11217
+PASS docs84 body_len=10406 | len=10406
+PASS SKILL 门禁41 存在
+PASS 门禁41 含 K125
+PASS 门禁41 含 C9900xxxxxx
+PASS 门禁41 含 零售不可单独购买
+PASS 门禁41 含 贴片库虚拟料
+PASS 门禁41 含 props.Footprint
+PASS 门禁41 含 PCB2.epcb2
+PASS 门禁41 含 料号↔封装一致性
+PASS 门禁41 含 C20745475
+PASS 门禁41 含 换料必须实测封装，不认名字
+PASS 门禁41 含 0805＝2.0×1.25mm
+PASS 门禁41 含 CAP-SMD_L2.0-W1.3-FD
+PASS 门禁41 含 不是钽电容
+PASS 门禁41 含 CASE-C
+PASS 门禁41 含 CIN/COUT≥4.7µF
+PASS 门禁41 含 ±1%
+PASS 门禁41 含 阴极
+PASS 门禁41 含 8A→5A
+PASS 门禁41 含 手工焊口径下先判难焊件
+PASS 门禁41 含 局部贴片/热风
+PASS 门禁41 含 底面焊盘裸片
+PASS 门禁41 含 工程变更
+PASS 门禁41 含 须本人拍板
+PASS 门禁41 含 一句话总建议
+PASS 门禁41 含 门禁 35 终审 → **门禁 41**
+PASS 门禁41 含 references/87
+PASS 门禁41 含 不改导出物
+PASS 门禁41 含 不下单不付款不签字
+PASS SKILL 引用87
+PASS SKILL 速查 K1~K125
+PASS SKILL 证据行 TASK-100
+PASS SKILL 参考列表 87
+PASS SKILL 阶段8 含门禁41
+PASS SKILL 分工表含门禁41
+PASS SKILL 门禁35-40仍在
+PASS SKILL 参考列表86行未重复膨胀
+PASS 00 清单第四十一节
+PASS 00 清单 K125/body_len
+PASS 52 速查含 K125 行
+PASS 52 速查 K1~K125
+PASS 台账含 K125 行
+PASS 台账 K1~K125
+PASS AGENTS §24
+PASS 回复文件存在
+PASS 回复文件含 Q-001
+PASS 回复文件含 Q-002
+PASS 回复文件含 Q-003
+PASS 回复文件含 Q-004
+PASS 回复文件含 Q-005
+PASS 回复文件含 Q-006
+PASS 回复文件含 依据（板上实测 + 电气/工艺核算）
+PASS 回复文件含 是否须本人拍板
+PASS 回复文件含 C2286
+PASS 回复文件含 C15850
+PASS 回复文件含 C25804
+PASS 回复文件含 C23186
+PASS 回复文件含 C910544
+PASS 回复文件含 C3001297
+PASS 回复文件含 C40877
+PASS 回复文件含 一句话总建议
+PASS 回复文件含 可直接回填原确认单第四节的表
+PASS 回复文件含 C7210
+PASS 回复文件不臆造留白
+PASS 脱敏 84_打样BOM可采购性与换料封装适配审查实录.md
+PASS 脱敏 87_打样BOM可采购性与换料封装适配审查实录.md
+PASS 脱敏 SKILL.md
+PASS 导出物 md5 BOM.xlsx | 14160f25
+PASS 导出物 md5 Netlist.net | 42d0994e
+PASS 导出物 md5 网表文件5.tel | 9c7be84f
+PASS 导出物 md5 Gerber.zip | 0fb709d2
+PASS PCB epcb2 工作区未变动(开工前 11:38 状态 7874e42f) | 7874e42f
+TOTAL 75/75 PASS  leak=0
