@@ -1,0 +1,232 @@
+{
+ "steel": {
+  "smd_pads": 182,
+  "flash": 123,
+  "region": 63,
+  "covered": 186,
+  "flash_matched_lt3mil": 123,
+  "region_center_matched_lt6mil": 63,
+  "missing": [],
+  "small_open": [],
+  "large_open": [],
+  "mismatch": [],
+  "T_mil": 5.0,
+  "pass": true
+ },
+ "bridge": {
+  "pairs_lt8mil": [],
+  "count": 0,
+  "pass": true
+ },
+ "silk": {
+  "segments": 1595,
+  "width_dist": {
+   "6.0": 1319,
+   "10.0": 227,
+   "3.94": 13,
+   "5.91": 28,
+   "11.81": 8
+  },
+  "widths_mil": [
+   3.94,
+   5.91,
+   6.0,
+   10.0,
+   11.81
+  ],
+  "min_width": 3.94,
+  "thin_lt5mil": [
+   3.94
+  ],
+  "thin_seg_count": 13,
+  "press_pad": [
+   {
+    "comp": "J5",
+    "pad": "4",
+    "net": "",
+    "samples": 70,
+    "depth_mil": 34.7
+   },
+   {
+    "comp": "J5",
+    "pad": "3",
+    "net": "",
+    "samples": 36,
+    "depth_mil": 34.7
+   },
+   {
+    "comp": "C3",
+    "pad": "1",
+    "net": "+3V3",
+    "samples": 49,
+    "depth_mil": 21.0
+   },
+   {
+    "comp": "SW1",
+    "pad": "4",
+    "net": "",
+    "samples": 32,
+    "depth_mil": 18.6
+   },
+   {
+    "comp": "R3",
+    "pad": "1",
+    "net": "EN",
+    "samples": 15,
+    "depth_mil": 14.3
+   },
+   {
+    "comp": "U1",
+    "pad": "16",
+    "net": "IO46",
+    "samples": 67,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "17",
+    "net": "CAM_D3",
+    "samples": 34,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "24",
+    "net": "MIC_SCK",
+    "samples": 15,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "23",
+    "net": "MIC_SD",
+    "samples": 16,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "22",
+    "net": "CAM_RESET",
+    "samples": 16,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "21",
+    "net": "CAM_PCLK",
+    "samples": 16,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "20",
+    "net": "CAM_D6",
+    "samples": 16,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "19",
+    "net": "CAM_D2",
+    "samples": 16,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "18",
+    "net": "CAM_D5",
+    "samples": 16,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "U1",
+    "pad": "15",
+    "net": "BATT_ADC",
+    "samples": 16,
+    "depth_mil": 14.2
+   },
+   {
+    "comp": "C5",
+    "pad": "1",
+    "net": "EN",
+    "samples": 16,
+    "depth_mil": 12.1
+   },
+   {
+    "comp": "U4",
+    "pad": "3",
+    "net": "OC",
+    "samples": 28,
+    "depth_mil": 10.4
+   },
+   {
+    "comp": "U4",
+    "pad": "4",
+    "net": "",
+    "samples": 25,
+    "depth_mil": 10.2
+   },
+   {
+    "comp": "U4",
+    "pad": "5",
+    "net": "DW_VDD",
+    "samples": 57,
+    "depth_mil": 10.2
+   },
+   {
+    "comp": "C10",
+    "pad": "1",
+    "net": "VBAT",
+    "samples": 32,
+    "depth_mil": 7.7
+   },
+   {
+    "comp": "C10",
+    "pad": "2",
+    "net": "GND",
+    "samples": 15,
+    "depth_mil": 7.0
+   },
+   {
+    "comp": "C12",
+    "pad": "2",
+    "net": "GND",
+    "samples": 16,
+    "depth_mil": 6.9
+   },
+   {
+    "comp": "C6",
+    "pad": "2",
+    "net": "BAT_NEG",
+    "samples": 16,
+    "depth_mil": 6.0
+   },
+   {
+    "comp": "R13",
+    "pad": "1",
+    "net": "BATT_ADC",
+    "samples": 15,
+    "depth_mil": 4.3
+   }
+  ],
+  "press_count": 24,
+  "pass": false
+ },
+ "soldermask": {
+  "flash": 254,
+  "region": 0
+ },
+ "meta": {
+  "board": "v17 (TASK-101 麦克风位改排母后终态)",
+  "task": "TASK-102",
+  "generated": "2026-12-19 14:xx (GMT+8)",
+  "gerber": "exports/Gerber.zip",
+  "gerber_md5": "04461ca4a2a0a17d6914b44d0613a531",
+  "gerber_bytes": 157895,
+  "state_source": "v17_final_state.json (51器件/254焊盘/885线/87孔/2覆铜/3禁止区域)",
+  "stencil_thickness_assumption_mil": 5.0,
+  "supersedes": "DFM实测数据.json (v16, 勿用)",
+  "method_note": "pad rotation 取自 v16 audit 同 pid：v17 顶层 182 焊盘 pid/几何/网络与 v16 逐一相同（已核 0 差异）",
+  "disclaimer": "离线几何实测，不替代工厂 DFM 回执"
+ }
+}
