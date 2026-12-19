@@ -469,62 +469,6 @@ yes
 ]
 [
 DESIGNATOR
-MK1
-FOOTPRINT
-MIC-SMD_INMP441
-PARTTYPE
-INMP441
-DESCRIPTION
-
-Component Kind
-Standard
-Name
-INMP441
-Designator
-MK1
-Footprint
-MIC-SMD_INMP441
-LCSC Part Name
-INMP441
-Supplier Part
-C5438445
-Manufacturer
-TDK InvenSense(应美盛)
-Manufacturer Part
-INMP441
-Supplier Footprint
-SMD-9
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/INMP441/6315022.html
-Supplier
-LCSC
-Add into BOM
-yes
-Description
-
-Unique ID
-gge9
-3D Model Title
-undefined
-Reuse Block
-
-Group ID
-
-Channel ID
-$1I10
-Device
-INMP441
-PCB Layer
-TopLayer
-Convert to PCB
-yes
-
-*
-]
-[
-DESIGNATOR
 SW1
 FOOTPRINT
 SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL-2
@@ -2669,62 +2613,6 @@ yes
 ]
 [
 DESIGNATOR
-MK2
-FOOTPRINT
-MIC-SMD_INMP441
-PARTTYPE
-INMP441
-DESCRIPTION
-
-Component Kind
-Standard
-Name
-INMP441
-Designator
-MK2
-Footprint
-MIC-SMD_INMP441
-LCSC Part Name
-INMP441
-Supplier Part
-C5438445
-Manufacturer
-TDK InvenSense(应美盛)
-Manufacturer Part
-INMP441
-Supplier Footprint
-SMD-9
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/INMP441/6315022.html
-Supplier
-LCSC
-Add into BOM
-yes
-Description
-
-Unique ID
-gge47
-3D Model Title
-undefined
-Reuse Block
-
-Group ID
-
-Channel ID
-$1I48
-Device
-INMP441
-PCB Layer
-TopLayer
-Convert to PCB
-yes
-
-*
-]
-[
-DESIGNATOR
 R10
 FOOTPRINT
 R0603
@@ -3309,6 +3197,94 @@ yes
 
 *
 ]
+[
+DESIGNATOR
+MK1
+FOOTPRINT
+HDR-TH_6P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x6P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_6P-P2.54-V-F
+Designator
+MK1
+Add into BOM
+yes
+Supplier Part
+C40877
+Supplier Footprint
+插件
+3D Model Title
+HDR-TH_6P-P2.54-V-F
+Description
+
+Name
+
+Unique ID
+gge56
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I57
+Device
+HDR-F_2.54_1x6P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+MK2
+FOOTPRINT
+HDR-TH_6P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x6P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_6P-P2.54-V-F
+Designator
+MK2
+Add into BOM
+yes
+Supplier Part
+C40877
+Supplier Footprint
+插件
+3D Model Title
+HDR-TH_6P-P2.54-V-F
+Description
+
+Name
+
+Unique ID
+gge57
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I58
+Device
+HDR-F_2.54_1x6P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
 (
 GND 
 C1-1 100nF-1 Passive 
@@ -3321,10 +3297,6 @@ J2-18 OV2640 Camera Board-18 Passive
 J3-2 2X8PIN2.54-2 Passive 
 J3-4 2X8PIN2.54-4 Passive 
 LCD1-1 OLED-6PIN-1 Passive 
-MK1-4 INMP441-4 Passive 
-MK1-5 INMP441-5 Passive 
-MK1-6 INMP441-6 Passive 
-MK1-9 INMP441-9 Passive 
 SW1-2 button-2 Passive 
 TP2-1 5009-1 Passive 
 U1-1 ESP32-S3-WROOM-1-N8R8-1 Passive 
@@ -3351,11 +3323,11 @@ U6-11 MAX98357AETE+T_C20745475-11 Passive
 U6-15 MAX98357AETE+T_C20745475-15 Passive 
 U6-17 MAX98357AETE+T_C20745475-17 Passive 
 C12-2 ST18B104K500CT-2 Passive 
-MK2-5 INMP441-5 Passive 
-MK2-6 INMP441-6 Passive 
-MK2-9 INMP441-9 Passive 
 R13-2 0603WAF1003T5E-2 Passive 
 U5-2 ME6217C33M5G-2 Passive 
+MK1-5 HDR-F_2.54_1x6P-5 Passive 
+MK1-6 HDR-F_2.54_1x6P-6 Passive 
+MK2-5 HDR-F_2.54_1x6P-5 Passive 
 )
 (
 +5V 
@@ -3375,20 +3347,18 @@ C3-1 10uf-1 Passive
 J2-1 OV2640 Camera Board-1 Passive 
 J3-1 2X8PIN2.54-1 Passive 
 LCD1-2 OLED-6PIN-2 Passive 
-MK1-7 INMP441-7 Passive 
-MK1-8 INMP441-8 Passive 
 TP1-1 5009-1 Passive 
 U1-2 ESP32-S3-WROOM-1-N8R8-2 Passive 
 R3-2 RMC060310KFN-2 Passive 
 C9-1 C0603X5R105K250NT-1 Passive 
 R5-1 0603WAF1001T5E-1 Passive 
 R6-1 0603WAF1001T5E-1 Passive 
-MK2-4 INMP441-4 Passive 
-MK2-7 INMP441-7 Passive 
-MK2-8 INMP441-8 Passive 
 R10-1 0603WAF1002T5E-1 Passive 
 R11-1 0603WAF1002T5E-1 Passive 
 U5-5 ME6217C33M5G-5 Passive 
+MK1-4 HDR-F_2.54_1x6P-4 Passive 
+MK2-4 HDR-F_2.54_1x6P-4 Passive 
+MK2-6 HDR-F_2.54_1x6P-6 Passive 
 )
 (
 CC2 
@@ -3564,24 +3534,6 @@ LCD1-6 OLED-6PIN-6 Passive
 U1-38 ESP32-S3-WROOM-1-N8R8-38 Passive 
 )
 (
-MIC_SCK 
-MK1-1 INMP441-1 Passive 
-U1-24 ESP32-S3-WROOM-1-N8R8-24 Passive 
-MK2-1 INMP441-1 Passive 
-)
-(
-MIC_SD 
-MK1-2 INMP441-2 Passive 
-U1-23 ESP32-S3-WROOM-1-N8R8-23 Passive 
-MK2-2 INMP441-2 Passive 
-)
-(
-MIC_WS 
-MK1-3 INMP441-3 Passive 
-U1-25 ESP32-S3-WROOM-1-N8R8-25 Passive 
-MK2-3 INMP441-3 Passive 
-)
-(
 BOOT 
 SW1-1 button-1 Passive 
 U1-27 ESP32-S3-WROOM-1-N8R8-27 Passive 
@@ -3591,6 +3543,24 @@ EN
 U1-3 ESP32-S3-WROOM-1-N8R8-3 Passive 
 C5-1 C0603X5R105K250NT-1 Passive 
 R3-1 RMC060310KFN-1 Passive 
+)
+(
+MIC_SD 
+U1-23 ESP32-S3-WROOM-1-N8R8-23 Passive 
+MK1-3 HDR-F_2.54_1x6P-3 Passive 
+MK2-3 HDR-F_2.54_1x6P-3 Passive 
+)
+(
+MIC_SCK 
+U1-24 ESP32-S3-WROOM-1-N8R8-24 Passive 
+MK1-1 HDR-F_2.54_1x6P-1 Passive 
+MK2-1 HDR-F_2.54_1x6P-1 Passive 
+)
+(
+MIC_WS 
+U1-25 ESP32-S3-WROOM-1-N8R8-25 Passive 
+MK1-2 HDR-F_2.54_1x6P-2 Passive 
+MK2-2 HDR-F_2.54_1x6P-2 Passive 
 )
 (
 UART_TXD 

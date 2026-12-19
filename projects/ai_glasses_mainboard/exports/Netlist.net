@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "projectId": "325e7fd4f153d447a34b26e447941330c80aa9a0324c485d844554f9eccdc050",
+  "projectId": "03776e07725507f56435f8a50bc4b8f9b04196a25c5d26789af99d14b7bb9dfb",
   "components": {
     "gge11": {
       "props": {
@@ -732,102 +732,6 @@
           "name": "",
           "number": "6",
           "net": "OLED_DC",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        }
-      },
-      "altLibs": {}
-    },
-    "gge9": {
-      "props": {
-        "Name": "INMP441",
-        "Designator": "MK1",
-        "Footprint": "04f26880f6f376db",
-        "LCSC Part Name": "INMP441",
-        "Supplier Part": "C5438445",
-        "Manufacturer": "TDK InvenSense(应美盛)",
-        "Manufacturer Part": "INMP441",
-        "Supplier Footprint": "SMD-9",
-        "JLCPCB Part Class": "Extended Part",
-        "Datasheet": "https://item.szlcsc.com/datasheet/INMP441/6315022.html",
-        "Supplier": "LCSC",
-        "Add into BOM": "yes",
-        "Description": "",
-        "Unique ID": "gge9",
-        "Reuse Block": "",
-        "Group ID": "",
-        "Channel ID": "$1I10",
-        "DeviceName": "INMP441",
-        "FootprintName": "MIC-SMD_INMP441",
-        "Device": "83ece3a9f745cb46",
-        "PCB Layer": "TopLayer",
-        "Convert to PCB": "yes"
-      },
-      "footprintAttrKeys": [
-        "Name",
-        "Designator"
-      ],
-      "pinInfoMap": {
-        "1": {
-          "name": "",
-          "number": "1",
-          "net": "MIC_SCK",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "2": {
-          "name": "",
-          "number": "2",
-          "net": "MIC_SD",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "3": {
-          "name": "",
-          "number": "3",
-          "net": "MIC_WS",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "4": {
-          "name": "",
-          "number": "4",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "5": {
-          "name": "",
-          "number": "5",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "6": {
-          "name": "",
-          "number": "6",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "7": {
-          "name": "",
-          "number": "7",
-          "net": "+3V3",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "8": {
-          "name": "",
-          "number": "8",
-          "net": "+3V3",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "9": {
-          "name": "",
-          "number": "9",
-          "net": "GND",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }
@@ -3212,102 +3116,6 @@
       },
       "altLibs": {}
     },
-    "gge47": {
-      "props": {
-        "Name": "INMP441",
-        "Designator": "MK2",
-        "Footprint": "04f26880f6f376db",
-        "LCSC Part Name": "INMP441",
-        "Supplier Part": "C5438445",
-        "Manufacturer": "TDK InvenSense(应美盛)",
-        "Manufacturer Part": "INMP441",
-        "Supplier Footprint": "SMD-9",
-        "JLCPCB Part Class": "Extended Part",
-        "Datasheet": "https://item.szlcsc.com/datasheet/INMP441/6315022.html",
-        "Supplier": "LCSC",
-        "Add into BOM": "yes",
-        "Description": "",
-        "Unique ID": "gge47",
-        "Reuse Block": "",
-        "Group ID": "",
-        "Channel ID": "$1I48",
-        "DeviceName": "INMP441",
-        "FootprintName": "MIC-SMD_INMP441",
-        "Device": "83ece3a9f745cb46",
-        "PCB Layer": "TopLayer",
-        "Convert to PCB": "yes"
-      },
-      "footprintAttrKeys": [
-        "Name",
-        "Designator"
-      ],
-      "pinInfoMap": {
-        "1": {
-          "name": "",
-          "number": "1",
-          "net": "MIC_SCK",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "2": {
-          "name": "",
-          "number": "2",
-          "net": "MIC_SD",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "3": {
-          "name": "",
-          "number": "3",
-          "net": "MIC_WS",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "4": {
-          "name": "",
-          "number": "4",
-          "net": "+3V3",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "5": {
-          "name": "",
-          "number": "5",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "6": {
-          "name": "",
-          "number": "6",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "7": {
-          "name": "",
-          "number": "7",
-          "net": "+3V3",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "8": {
-          "name": "",
-          "number": "8",
-          "net": "+3V3",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "9": {
-          "name": "",
-          "number": "9",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        }
-      },
-      "altLibs": {}
-    },
     "gge48": {
       "props": {
         "Footprint": "1f3f80c5a90917f5",
@@ -3814,6 +3622,150 @@
           "name": "",
           "number": "1",
           "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge56": {
+      "props": {
+        "Footprint": "7707a28eef1689af",
+        "Designator": "MK1",
+        "Add into BOM": "yes",
+        "Supplier Part": "C40877",
+        "Supplier Footprint": "插件",
+        "3D Model": "0f5bcf94dcda47d085f24cdca1696fe9",
+        "3D Model Title": "HDR-TH_6P-P2.54-V-F",
+        "3D Model Transform": "619.684,94.488,0,0,0,0,0,0,-125.984",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge56",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I57",
+        "DeviceName": "HDR-F_2.54_1x6P",
+        "FootprintName": "HDR-TH_6P-P2.54-V-F",
+        "Device": "745ff4348aba659a",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MIC_SCK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MIC_WS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "MIC_SD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge57": {
+      "props": {
+        "Footprint": "7707a28eef1689af",
+        "Designator": "MK2",
+        "Add into BOM": "yes",
+        "Supplier Part": "C40877",
+        "Supplier Footprint": "插件",
+        "3D Model": "0f5bcf94dcda47d085f24cdca1696fe9",
+        "3D Model Title": "HDR-TH_6P-P2.54-V-F",
+        "3D Model Transform": "619.684,94.488,0,0,0,0,0,0,-125.984",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge57",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I58",
+        "DeviceName": "HDR-F_2.54_1x6P",
+        "FootprintName": "HDR-TH_6P-P2.54-V-F",
+        "Device": "745ff4348aba659a",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "MIC_SCK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "MIC_WS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "MIC_SD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "+3V3",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }
