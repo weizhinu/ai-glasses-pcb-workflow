@@ -1,6 +1,6 @@
 {
   "version": "2.0.0",
-  "projectId": "ab6d769bf757b0639850ae37f84b05a23b9d6c3311dfff048feebb8a569bac64",
+  "projectId": "a95120d3cbc0d2ff4ddfdd42c4a36fe5639604db62a26f59ec11bee5895a3658",
   "components": {
     "gge11": {
       "props": {
@@ -934,340 +934,6 @@
           "name": "",
           "number": "1",
           "net": "+5V",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        }
-      },
-      "altLibs": {}
-    },
-    "gge1": {
-      "props": {
-        "Footprint": "227cb8d421e87389",
-        "Designator": "U1",
-        "LCSC Part Name": "不带固件 不带固件 2.4GHz Wi-Fi (802.11b/g/n) + 蓝牙 5 (LE) 模组",
-        "Supplier Part": "C2913201",
-        "Manufacturer": "ESPRESSIF(乐鑫)",
-        "Manufacturer Part": "ESP32-S3-WROOM-1-N8R8",
-        "Supplier Footprint": "SMD,25.5x18mm",
-        "JLCPCB Part Class": "Extended Part",
-        "Datasheet": "https://item.szlcsc.com/datasheet/ESP32-S3-WROOM-1-N8R8/3198299.html",
-        "Supplier": "LCSC",
-        "Add into BOM": "yes",
-        "3D Model": "481f5bdfc076422c9bb3c23c3ada9c17",
-        "3D Model Title": "WIRELM-SMD_ESP32-S3-WROOM-1",
-        "3D Model Transform": "708.73866,1003.97437,0,0,0,0,0,143.7,0",
-        "Utilized IC / Part": "ESP32-S3R8",
-        "Wireless Standard": "Bluetooth5.0",
-        "Interface Type": "I2C；GPIO；UART；SPI；USB；I2S",
-        "Value": "2.4GHz",
-        "Antenna Type": "板载PCB天线",
-        "Output Power": "20.5dBm",
-        "Voltage - Supply": "3V~3.6V",
-        "Receive  Current": "97mA",
-        "Send  Current": "330mA",
-        "Sensitivity": "-104.5dBm",
-        "Operating Temperature": "-40℃~+65℃",
-        "Name": "2.4GHz",
-        "Description": "核心芯片:ESP32-S3R8;频率:2.4GHz;天线形式:板载PCB天线;发射功率:20.5dBm;接收灵敏度:-104.5dBm;",
-        "Unique ID": "gge1",
-        "Reuse Block": "",
-        "Group ID": "",
-        "Channel ID": "$1I2",
-        "DeviceName": "ESP32-S3-WROOM-1-N8R8",
-        "FootprintName": "WIRELM-SMD_ESP32-S3-WROOM-1",
-        "Device": "6f5602220d1b46f8",
-        "PCB Layer": "TopLayer",
-        "Convert to PCB": "yes"
-      },
-      "footprintAttrKeys": [
-        "Footprint",
-        "Designator"
-      ],
-      "pinInfoMap": {
-        "1": {
-          "name": "",
-          "number": "1",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "2": {
-          "name": "",
-          "number": "2",
-          "net": "+3V3",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "3": {
-          "name": "",
-          "number": "3",
-          "net": "EN",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "4": {
-          "name": "",
-          "number": "4",
-          "net": "CAM_SDA",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "5": {
-          "name": "",
-          "number": "5",
-          "net": "CAM_SCL",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "6": {
-          "name": "",
-          "number": "6",
-          "net": "CAM_VSYNC",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "7": {
-          "name": "",
-          "number": "7",
-          "net": "CAM_HREF",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "8": {
-          "name": "",
-          "number": "8",
-          "net": "CAM_XCLK",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "9": {
-          "name": "",
-          "number": "9",
-          "net": "CAM_D9",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "10": {
-          "name": "",
-          "number": "10",
-          "net": "CAM_D7",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "11": {
-          "name": "",
-          "number": "11",
-          "net": "CAM_D8",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "12": {
-          "name": "",
-          "number": "12",
-          "net": "CAM_D4",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "13": {
-          "name": "",
-          "number": "13",
-          "net": "CHRG",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "14": {
-          "name": "",
-          "number": "14",
-          "net": "STDBY",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "15": {
-          "name": "",
-          "number": "15",
-          "net": "BATT_ADC",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "16": {
-          "name": "",
-          "number": "16",
-          "net": "IO46",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "17": {
-          "name": "",
-          "number": "17",
-          "net": "CAM_D3",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "18": {
-          "name": "",
-          "number": "18",
-          "net": "CAM_D5",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "19": {
-          "name": "",
-          "number": "19",
-          "net": "CAM_D2",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "20": {
-          "name": "",
-          "number": "20",
-          "net": "CAM_D6",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "21": {
-          "name": "",
-          "number": "21",
-          "net": "CAM_PCLK",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "22": {
-          "name": "",
-          "number": "22",
-          "net": "CAM_RESET",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "23": {
-          "name": "",
-          "number": "23",
-          "net": "MIC_SD",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "24": {
-          "name": "",
-          "number": "24",
-          "net": "MIC_SCK",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "25": {
-          "name": "",
-          "number": "25",
-          "net": "MIC_WS",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "26": {
-          "name": "",
-          "number": "26",
-          "net": "IO45",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "27": {
-          "name": "",
-          "number": "27",
-          "net": "BOOT",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "28": {
-          "name": "",
-          "number": "28",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "29": {
-          "name": "",
-          "number": "29",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "30": {
-          "name": "",
-          "number": "30",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "31": {
-          "name": "",
-          "number": "31",
-          "net": "IO38",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "32": {
-          "name": "",
-          "number": "32",
-          "net": "IO39",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "33": {
-          "name": "",
-          "number": "33",
-          "net": "IO40",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "34": {
-          "name": "",
-          "number": "34",
-          "net": "IO41",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "35": {
-          "name": "",
-          "number": "35",
-          "net": "IO42",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "36": {
-          "name": "",
-          "number": "36",
-          "net": "UART_TXD",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "37": {
-          "name": "",
-          "number": "37",
-          "net": "UART_RXD",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "38": {
-          "name": "",
-          "number": "38",
-          "net": "OLED_DC",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "39": {
-          "name": "",
-          "number": "39",
-          "net": "OLED_RST",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "40": {
-          "name": "",
-          "number": "40",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "41": {
-          "name": "",
-          "number": "41",
-          "net": "GND",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }
@@ -2821,14 +2487,14 @@
         "1": {
           "name": "",
           "number": "1",
-          "net": "SPK_P",
+          "net": "",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
         "2": {
           "name": "",
           "number": "2",
-          "net": "SPK_N",
+          "net": "",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         },
@@ -2900,162 +2566,6 @@
           "name": "",
           "number": "2",
           "net": "VBAT",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        }
-      },
-      "altLibs": {}
-    },
-    "gge40": {
-      "props": {
-        "Footprint": "167fd4d52c10f145",
-        "Designator": "U6",
-        "LCSC Part Name": "MAX98357AETE+T",
-        "Supplier Part": "C20745475",
-        "Manufacturer": "",
-        "Manufacturer Part": "MAX98357AETE+T",
-        "Supplier Footprint": "TQFN-16",
-        "JLCPCB Part Class": "Extended Part",
-        "Datasheet": "",
-        "Supplier": "LCSC",
-        "Add into BOM": "yes",
-        "3D Model": "d03e2740da5b4301843821a0a2c070ec",
-        "3D Model Title": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
-        "3D Model Transform": "118.11,118.11,0,0,0,0,0,0,0",
-        "Name": "MAX98357AETE+T",
-        "Description": "",
-        "Unique ID": "gge40",
-        "Reuse Block": "",
-        "Group ID": "",
-        "Channel ID": "$1I41",
-        "Value": "MAX98357A",
-        "DeviceName": "MAX98357AETE+T_C20745475",
-        "FootprintName": "TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1",
-        "Device": "90538e1d169ee736",
-        "PCB Layer": "TopLayer",
-        "Convert to PCB": "yes"
-      },
-      "footprintAttrKeys": [
-        "Footprint",
-        "Designator"
-      ],
-      "pinInfoMap": {
-        "1": {
-          "name": "",
-          "number": "1",
-          "net": "IO41",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "2": {
-          "name": "",
-          "number": "2",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "3": {
-          "name": "",
-          "number": "3",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "4": {
-          "name": "",
-          "number": "4",
-          "net": "SPK_SD",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "5": {
-          "name": "",
-          "number": "5",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "6": {
-          "name": "",
-          "number": "6",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "7": {
-          "name": "",
-          "number": "7",
-          "net": "VBAT",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "8": {
-          "name": "",
-          "number": "8",
-          "net": "VBAT",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "9": {
-          "name": "",
-          "number": "9",
-          "net": "SPK_P",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "10": {
-          "name": "",
-          "number": "10",
-          "net": "SPK_N",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "11": {
-          "name": "",
-          "number": "11",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "12": {
-          "name": "",
-          "number": "12",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "13": {
-          "name": "",
-          "number": "13",
-          "net": "",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "14": {
-          "name": "",
-          "number": "14",
-          "net": "IO46",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "15": {
-          "name": "",
-          "number": "15",
-          "net": "GND",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "16": {
-          "name": "",
-          "number": "16",
-          "net": "IO45",
-          "pinClass": "",
-          "pinDifferentialPairClass": ""
-        },
-        "17": {
-          "name": "",
-          "number": "17",
-          "net": "GND",
           "pinClass": "",
           "pinDifferentialPairClass": ""
         }
@@ -3771,6 +3281,491 @@
         }
       },
       "altLibs": {}
+    },
+    "gge58": {
+      "props": {
+        "Footprint": "926c47075f49e3f3",
+        "Designator": "U1",
+        "LCSC Part Name": "1x22P 间距:2.54mm 直插",
+        "Supplier Part": "C56435446",
+        "Manufacturer": "YXY(义信盈)",
+        "Manufacturer Part": "YXY-PM2.54-1X22PIN-DIP-H8.5Y",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YXY-PM2.54-1X22PIN-DIP-H8.5Y/60859840.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "0181345c91514c0db21026e917058281",
+        "3D Model Title": "HDR-TH_22P-P2.54-V-F",
+        "3D Model Transform": "2199.99552,98.425,0,0,0,0,0,0,-125.984",
+        "Holes Structure": "1x22P",
+        "Pitch": "2.54mm",
+        "Circular Hole / Square Hole": "方孔",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Positions": "22P",
+        "Current Rating": "3A",
+        "Holes Direction": "顶部",
+        "Insulation Height": "8.5mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "PIN Length": "3.2mm",
+        "Name": "YXY-PM2.54-1X22PIN-DIP-H8.5Y",
+        "Description": "插孔结构:1x22P;间距:2.54mm;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;工作温度:-40℃~+105℃;",
+        "Unique ID": "gge58",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I59",
+        "DeviceName": "YXY-PM2.54-1X22PIN-DIP-H8.5Y",
+        "FootprintName": "HDR-TH_22P-P2.54-V-F",
+        "Device": "623d43f54a5fbd2c",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "+3V3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "EN",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "CAM_SDA",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "CAM_SCL",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "CAM_VSYNC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "CAM_HREF",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "CAM_XCLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "CAM_D9",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "CAM_D7",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "11": {
+          "name": "",
+          "number": "11",
+          "net": "CAM_D8",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "12": {
+          "name": "",
+          "number": "12",
+          "net": "CAM_D4",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "13": {
+          "name": "",
+          "number": "13",
+          "net": "BATT_ADC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "14": {
+          "name": "",
+          "number": "14",
+          "net": "IO46",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "15": {
+          "name": "",
+          "number": "15",
+          "net": "CAM_D3",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "16": {
+          "name": "",
+          "number": "16",
+          "net": "CAM_D5",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "17": {
+          "name": "",
+          "number": "17",
+          "net": "CAM_D2",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "18": {
+          "name": "",
+          "number": "18",
+          "net": "CAM_D6",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "19": {
+          "name": "",
+          "number": "19",
+          "net": "CAM_PCLK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "20": {
+          "name": "",
+          "number": "20",
+          "net": "CAM_RESET",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "21": {
+          "name": "",
+          "number": "21",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "22": {
+          "name": "",
+          "number": "22",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge60": {
+      "props": {
+        "Footprint": "e53a645c01954c5c",
+        "Designator": "U6",
+        "Add into BOM": "yes",
+        "Supplier Part": "C124418",
+        "Supplier Footprint": "插件",
+        "3D Model": "4c31987253bc43b9b52c17be2a6d3f91",
+        "3D Model Title": "HDR-TH_7P-P2.54-F-LI-1X7P",
+        "3D Model Transform": "715.7466,94.488,0,0,0,0,0,0,-118.11",
+        "Description": "",
+        "Name": "",
+        "Unique ID": "gge60",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I61",
+        "DeviceName": "HDR-F_2.54_1x7P",
+        "FootprintName": "HDR-TH_7P-P2.54-V-F",
+        "Device": "d7cdb8fdc4d9d0b0",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "IO46",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "IO45",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "IO41",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "SPK_SD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "VBAT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
+    },
+    "gge59": {
+      "props": {
+        "Footprint": "926c47075f49e3f3",
+        "Designator": "U7",
+        "LCSC Part Name": "1x22P 间距:2.54mm 直插",
+        "Supplier Part": "C56435446",
+        "Manufacturer": "YXY(义信盈)",
+        "Manufacturer Part": "YXY-PM2.54-1X22PIN-DIP-H8.5Y",
+        "Supplier Footprint": "插件,P=2.54mm",
+        "JLCPCB Part Class": "Extended Part",
+        "Datasheet": "https://item.szlcsc.com/datasheet/YXY-PM2.54-1X22PIN-DIP-H8.5Y/60859840.html",
+        "Supplier": "LCSC",
+        "Add into BOM": "yes",
+        "3D Model": "0181345c91514c0db21026e917058281",
+        "3D Model Title": "HDR-TH_22P-P2.54-V-F",
+        "3D Model Transform": "2199.99552,98.425,0,0,0,0,0,0,-125.984",
+        "Holes Structure": "1x22P",
+        "Pitch": "2.54mm",
+        "Circular Hole / Square Hole": "方孔",
+        "Mounting Type": "直插",
+        "Number of Rows": "单排",
+        "Number of Positions": "22P",
+        "Current Rating": "3A",
+        "Holes Direction": "顶部",
+        "Insulation Height": "8.5mm",
+        "Contact Material": "黄铜",
+        "Contact Plating": "金",
+        "Operating Temperature": "-40℃~+105℃",
+        "PIN Length": "3.2mm",
+        "Name": "YXY-PM2.54-1X22PIN-DIP-H8.5Y",
+        "Description": "插孔结构:1x22P;间距:2.54mm;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;工作温度:-40℃~+105℃;",
+        "Unique ID": "gge59",
+        "Reuse Block": "",
+        "Group ID": "",
+        "Channel ID": "$1I60",
+        "DeviceName": "YXY-PM2.54-1X22PIN-DIP-H8.5Y",
+        "FootprintName": "HDR-TH_22P-P2.54-V-F",
+        "Device": "623d43f54a5fbd2c",
+        "PCB Layer": "TopLayer",
+        "Convert to PCB": "yes"
+      },
+      "footprintAttrKeys": [
+        "Footprint",
+        "Designator"
+      ],
+      "pinInfoMap": {
+        "1": {
+          "name": "",
+          "number": "1",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "2": {
+          "name": "",
+          "number": "2",
+          "net": "UART_RXD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "3": {
+          "name": "",
+          "number": "3",
+          "net": "UART_TXD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "4": {
+          "name": "",
+          "number": "4",
+          "net": "OLED_RST",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "5": {
+          "name": "",
+          "number": "5",
+          "net": "OLED_DC",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "6": {
+          "name": "",
+          "number": "6",
+          "net": "IO42",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "7": {
+          "name": "",
+          "number": "7",
+          "net": "IO41",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "8": {
+          "name": "",
+          "number": "8",
+          "net": "IO40",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "9": {
+          "name": "",
+          "number": "9",
+          "net": "IO39",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "10": {
+          "name": "",
+          "number": "10",
+          "net": "IO38",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "11": {
+          "name": "",
+          "number": "11",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "12": {
+          "name": "",
+          "number": "12",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "13": {
+          "name": "",
+          "number": "13",
+          "net": "",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "14": {
+          "name": "",
+          "number": "14",
+          "net": "BOOT",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "15": {
+          "name": "",
+          "number": "15",
+          "net": "IO45",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "16": {
+          "name": "",
+          "number": "16",
+          "net": "MIC_WS",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "17": {
+          "name": "",
+          "number": "17",
+          "net": "MIC_SCK",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "18": {
+          "name": "",
+          "number": "18",
+          "net": "MIC_SD",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "19": {
+          "name": "",
+          "number": "19",
+          "net": "STDBY",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "20": {
+          "name": "",
+          "number": "20",
+          "net": "CHRG",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "21": {
+          "name": "",
+          "number": "21",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        },
+        "22": {
+          "name": "",
+          "number": "22",
+          "net": "GND",
+          "pinClass": "",
+          "pinDifferentialPairClass": ""
+        }
+      },
+      "altLibs": {}
     }
   },
   "designRule": {
@@ -4103,18 +4098,6 @@
       },
       "IO38": {
         "net": "IO38",
-        "ruleMap": {
-          "TrackPhysics": ""
-        }
-      },
-      "SPK_N": {
-        "net": "SPK_N",
-        "ruleMap": {
-          "TrackPhysics": ""
-        }
-      },
-      "SPK_P": {
-        "net": "SPK_P",
         "ruleMap": {
           "TrackPhysics": ""
         }

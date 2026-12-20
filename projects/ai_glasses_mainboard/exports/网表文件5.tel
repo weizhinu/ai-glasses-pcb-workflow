@@ -711,84 +711,6 @@ yes
 ]
 [
 DESIGNATOR
-U1
-FOOTPRINT
-WIRELM-SMD_ESP32-S3-WROOM-1
-PARTTYPE
-ESP32-S3-WROOM-1-N8R8
-DESCRIPTION
-核心芯片:ESP32-S3R8;频率:2.4GHz;天线形式:板载PCB天线;发射功率:20.5dBm;接收灵敏度:-104.5dBm;
-Component Kind
-Standard
-Footprint
-WIRELM-SMD_ESP32-S3-WROOM-1
-Designator
-U1
-LCSC Part Name
-不带固件 不带固件 2.4GHz Wi-Fi (802.11b/g/n) + 蓝牙 5 (LE) 模组
-Supplier Part
-C2913201
-Manufacturer
-ESPRESSIF(乐鑫)
-Manufacturer Part
-ESP32-S3-WROOM-1-N8R8
-Supplier Footprint
-SMD,25.5x18mm
-JLCPCB Part Class
-Extended Part
-Datasheet
-https://item.szlcsc.com/datasheet/ESP32-S3-WROOM-1-N8R8/3198299.html
-Supplier
-LCSC
-Add into BOM
-yes
-3D Model Title
-WIRELM-SMD_ESP32-S3-WROOM-1
-Utilized IC / Part
-ESP32-S3R8
-Wireless Standard
-Bluetooth5.0
-Interface Type
-I2C；GPIO；UART；SPI；USB；I2S
-Value
-2.4GHz
-Antenna Type
-板载PCB天线
-Output Power
-20.5dBm
-Voltage - Supply
-3V~3.6V
-Receive  Current
-97mA
-Send  Current
-330mA
-Sensitivity
--104.5dBm
-Operating Temperature
--40℃~+65℃
-Name
-2.4GHz
-Description
-核心芯片:ESP32-S3R8;频率:2.4GHz;天线形式:板载PCB天线;发射功率:20.5dBm;接收灵敏度:-104.5dBm;
-Unique ID
-gge1
-Reuse Block
-
-Group ID
-
-Channel ID
-$1I2
-Device
-ESP32-S3-WROOM-1-N8R8
-PCB Layer
-TopLayer
-Convert to PCB
-yes
-
-*
-]
-[
-DESIGNATOR
 U2
 FOOTPRINT
 SOP-16_L10.0-W3.9-P1.27-LS6.0-BL
@@ -2491,64 +2413,6 @@ yes
 ]
 [
 DESIGNATOR
-U6
-FOOTPRINT
-TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1
-PARTTYPE
-MAX98357AETE+T_C20745475
-DESCRIPTION
-
-Component Kind
-Standard
-Footprint
-TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1
-Designator
-U6
-LCSC Part Name
-MAX98357AETE+T
-Supplier Part
-C20745475
-Manufacturer
-
-Manufacturer Part
-MAX98357AETE+T
-Supplier Footprint
-TQFN-16
-JLCPCB Part Class
-Extended Part
-Datasheet
-
-Supplier
-LCSC
-Add into BOM
-yes
-3D Model Title
-TQFN-16_L3.0-W3.0-P0.50-BL-EP1.1
-Name
-MAX98357AETE+T
-Description
-
-Unique ID
-gge40
-Reuse Block
-
-Group ID
-
-Channel ID
-$1I41
-Value
-MAX98357A
-Device
-MAX98357AETE+T_C20745475
-PCB Layer
-TopLayer
-Convert to PCB
-yes
-
-*
-]
-[
-DESIGNATOR
 C12
 FOOTPRINT
 C0603
@@ -3285,6 +3149,214 @@ yes
 
 *
 ]
+[
+DESIGNATOR
+U1
+FOOTPRINT
+HDR-TH_22P-P2.54-V-F
+PARTTYPE
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+DESCRIPTION
+插孔结构:1x22P;间距:2.54mm;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;工作温度:-40℃~+105℃;
+Component Kind
+Standard
+Footprint
+HDR-TH_22P-P2.54-V-F
+Designator
+U1
+LCSC Part Name
+1x22P 间距:2.54mm 直插
+Supplier Part
+C56435446
+Manufacturer
+YXY(义信盈)
+Manufacturer Part
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+Supplier Footprint
+插件,P=2.54mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/YXY-PM2.54-1X22PIN-DIP-H8.5Y/60859840.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-TH_22P-P2.54-V-F
+Holes Structure
+1x22P
+Pitch
+2.54mm
+Circular Hole / Square Hole
+方孔
+Mounting Type
+直插
+Number of Rows
+单排
+Number of Positions
+22P
+Current Rating
+3A
+Holes Direction
+顶部
+Insulation Height
+8.5mm
+Contact Material
+黄铜
+Contact Plating
+金
+Operating Temperature
+-40℃~+105℃
+PIN Length
+3.2mm
+Name
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+Description
+插孔结构:1x22P;间距:2.54mm;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;工作温度:-40℃~+105℃;
+Unique ID
+gge58
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I59
+Device
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U6
+FOOTPRINT
+HDR-TH_7P-P2.54-V-F
+PARTTYPE
+HDR-F_2.54_1x7P
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+HDR-TH_7P-P2.54-V-F
+Designator
+U6
+Add into BOM
+yes
+Supplier Part
+C124418
+Supplier Footprint
+插件
+3D Model Title
+HDR-TH_7P-P2.54-F-LI-1X7P
+Description
+
+Name
+
+Unique ID
+gge60
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I61
+Device
+HDR-F_2.54_1x7P
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+U7
+FOOTPRINT
+HDR-TH_22P-P2.54-V-F
+PARTTYPE
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+DESCRIPTION
+插孔结构:1x22P;间距:2.54mm;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;工作温度:-40℃~+105℃;
+Component Kind
+Standard
+Footprint
+HDR-TH_22P-P2.54-V-F
+Designator
+U7
+LCSC Part Name
+1x22P 间距:2.54mm 直插
+Supplier Part
+C56435446
+Manufacturer
+YXY(义信盈)
+Manufacturer Part
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+Supplier Footprint
+插件,P=2.54mm
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/YXY-PM2.54-1X22PIN-DIP-H8.5Y/60859840.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+HDR-TH_22P-P2.54-V-F
+Holes Structure
+1x22P
+Pitch
+2.54mm
+Circular Hole / Square Hole
+方孔
+Mounting Type
+直插
+Number of Rows
+单排
+Number of Positions
+22P
+Current Rating
+3A
+Holes Direction
+顶部
+Insulation Height
+8.5mm
+Contact Material
+黄铜
+Contact Plating
+金
+Operating Temperature
+-40℃~+105℃
+PIN Length
+3.2mm
+Name
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+Description
+插孔结构:1x22P;间距:2.54mm;圆孔/方孔:方孔;安装方式:直插;排数:单排;总孔位数:22P;额定电流:3A;插孔方向:顶部;塑高:8.5mm;触头材质:黄铜;触头镀层:金;工作温度:-40℃~+105℃;工作温度:-40℃~+105℃;
+Unique ID
+gge59
+Reuse Block
+
+Group ID
+
+Channel ID
+$1I60
+Device
+YXY-PM2.54-1X22PIN-DIP-H8.5Y
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
 (
 GND 
 C1-1 100nF-1 Passive 
@@ -3299,9 +3371,6 @@ J3-4 2X8PIN2.54-4 Passive
 LCD1-1 OLED-6PIN-1 Passive 
 SW1-2 button-2 Passive 
 TP2-1 5009-1 Passive 
-U1-1 ESP32-S3-WROOM-1-N8R8-1 Passive 
-U1-40 ESP32-S3-WROOM-1-N8R8-40 Passive 
-U1-41 ESP32-S3-WROOM-1-N8R8-41 Passive 
 U2-1 CH340C-1 Passive 
 U3-1 TP4056-1 Passive 
 U3-3 TP4056-3 Passive 
@@ -3318,16 +3387,17 @@ R4-2 0603WAF2401T5E-2 Passive
 R8-2 0603WAF2001T5E-2 Passive 
 C10-2 CL21A106KAYNNNE_C15850-2 Passive 
 C11-2 ST18B104K500CT-2 Passive 
-U6-3 MAX98357AETE+T_C20745475-3 Passive 
-U6-11 MAX98357AETE+T_C20745475-11 Passive 
-U6-15 MAX98357AETE+T_C20745475-15 Passive 
-U6-17 MAX98357AETE+T_C20745475-17 Passive 
 C12-2 ST18B104K500CT-2 Passive 
 R13-2 0603WAF1003T5E-2 Passive 
 U5-2 ME6217C33M5G-2 Passive 
 MK1-5 HDR-F_2.54_1x6P-5 Passive 
 MK1-6 HDR-F_2.54_1x6P-6 Passive 
 MK2-5 HDR-F_2.54_1x6P-5 Passive 
+U1-22 YXY-PM2.54-1X22PIN-DIP-H8.5Y-22 Passive 
+U6-6 HDR-F_2.54_1x7P-6 Passive 
+U7-1 YXY-PM2.54-1X22PIN-DIP-H8.5Y-1 Passive 
+U7-21 YXY-PM2.54-1X22PIN-DIP-H8.5Y-21 Passive 
+U7-22 YXY-PM2.54-1X22PIN-DIP-H8.5Y-22 Passive 
 )
 (
 +5V 
@@ -3348,7 +3418,6 @@ J2-1 OV2640 Camera Board-1 Passive
 J3-1 2X8PIN2.54-1 Passive 
 LCD1-2 OLED-6PIN-2 Passive 
 TP1-1 5009-1 Passive 
-U1-2 ESP32-S3-WROOM-1-N8R8-2 Passive 
 R3-2 RMC060310KFN-2 Passive 
 C9-1 C0603X5R105K250NT-1 Passive 
 R5-1 0603WAF1001T5E-1 Passive 
@@ -3359,6 +3428,8 @@ U5-5 ME6217C33M5G-5 Passive
 MK1-4 HDR-F_2.54_1x6P-4 Passive 
 MK2-4 HDR-F_2.54_1x6P-4 Passive 
 MK2-6 HDR-F_2.54_1x6P-6 Passive 
+U1-1 YXY-PM2.54-1X22PIN-DIP-H8.5Y-1 Passive 
+U1-2 YXY-PM2.54-1X22PIN-DIP-H8.5Y-2 Passive 
 )
 (
 CC2 
@@ -3387,190 +3458,166 @@ CAM_SCL
 J2-2 OV2640 Camera Board-2 Passive 
 J3-15 2X8PIN2.54-15 Passive 
 LCD1-3 OLED-6PIN-3 Passive 
-U1-5 ESP32-S3-WROOM-1-N8R8-5 Passive 
+U1-5 YXY-PM2.54-1X22PIN-DIP-H8.5Y-5 Passive 
 )
 (
 CAM_VSYNC 
 J2-3 OV2640 Camera Board-3 Passive 
-U1-6 ESP32-S3-WROOM-1-N8R8-6 Passive 
+U1-6 YXY-PM2.54-1X22PIN-DIP-H8.5Y-6 Passive 
 )
 (
 CAM_PCLK 
 J2-4 OV2640 Camera Board-4 Passive 
-U1-21 ESP32-S3-WROOM-1-N8R8-21 Passive 
+U1-19 YXY-PM2.54-1X22PIN-DIP-H8.5Y-19 Passive 
 )
 (
 CAM_D9 
 J2-5 OV2640 Camera Board-5 Passive 
-U1-9 ESP32-S3-WROOM-1-N8R8-9 Passive 
+U1-9 YXY-PM2.54-1X22PIN-DIP-H8.5Y-9 Passive 
 )
 (
 CAM_D7 
 J2-6 OV2640 Camera Board-6 Passive 
-U1-10 ESP32-S3-WROOM-1-N8R8-10 Passive 
+U1-10 YXY-PM2.54-1X22PIN-DIP-H8.5Y-10 Passive 
 )
 (
 CAM_D5 
 J2-7 OV2640 Camera Board-7 Passive 
-U1-18 ESP32-S3-WROOM-1-N8R8-18 Passive 
+U1-16 YXY-PM2.54-1X22PIN-DIP-H8.5Y-16 Passive 
 )
 (
 CAM_D3 
 J2-8 OV2640 Camera Board-8 Passive 
-U1-17 ESP32-S3-WROOM-1-N8R8-17 Passive 
+U1-15 YXY-PM2.54-1X22PIN-DIP-H8.5Y-15 Passive 
 )
 (
 CAM_RESET 
 J2-9 OV2640 Camera Board-9 Passive 
-U1-22 ESP32-S3-WROOM-1-N8R8-22 Passive 
+U1-20 YXY-PM2.54-1X22PIN-DIP-H8.5Y-20 Passive 
 )
 (
 CAM_D2 
 J2-11 OV2640 Camera Board-11 Passive 
-U1-19 ESP32-S3-WROOM-1-N8R8-19 Passive 
+U1-17 YXY-PM2.54-1X22PIN-DIP-H8.5Y-17 Passive 
 )
 (
 CAM_D4 
 J2-12 OV2640 Camera Board-12 Passive 
-U1-12 ESP32-S3-WROOM-1-N8R8-12 Passive 
+U1-12 YXY-PM2.54-1X22PIN-DIP-H8.5Y-12 Passive 
 )
 (
 CAM_D6 
 J2-13 OV2640 Camera Board-13 Passive 
-U1-20 ESP32-S3-WROOM-1-N8R8-20 Passive 
+U1-18 YXY-PM2.54-1X22PIN-DIP-H8.5Y-18 Passive 
 )
 (
 CAM_D8 
 J2-14 OV2640 Camera Board-14 Passive 
-U1-11 ESP32-S3-WROOM-1-N8R8-11 Passive 
+U1-11 YXY-PM2.54-1X22PIN-DIP-H8.5Y-11 Passive 
 )
 (
 CAM_XCLK 
 J2-15 OV2640 Camera Board-15 Passive 
-U1-8 ESP32-S3-WROOM-1-N8R8-8 Passive 
+U1-8 YXY-PM2.54-1X22PIN-DIP-H8.5Y-8 Passive 
 )
 (
 CAM_HREF 
 J2-16 OV2640 Camera Board-16 Passive 
-U1-7 ESP32-S3-WROOM-1-N8R8-7 Passive 
+U1-7 YXY-PM2.54-1X22PIN-DIP-H8.5Y-7 Passive 
 )
 (
 CAM_SDA 
 J2-17 OV2640 Camera Board-17 Passive 
 J3-16 2X8PIN2.54-16 Passive 
 LCD1-4 OLED-6PIN-4 Passive 
-U1-4 ESP32-S3-WROOM-1-N8R8-4 Passive 
+U1-4 YXY-PM2.54-1X22PIN-DIP-H8.5Y-4 Passive 
 )
 (
 CHRG 
 J3-5 2X8PIN2.54-5 Passive 
-U1-13 ESP32-S3-WROOM-1-N8R8-13 Passive 
 U3-7 TP4056-7 Passive 
 D1-1 0603_C9900014602-1 Passive 
 R10-2 0603WAF1002T5E-2 Passive 
+U7-20 YXY-PM2.54-1X22PIN-DIP-H8.5Y-20 Passive 
 )
 (
 STDBY 
 J3-6 2X8PIN2.54-6 Passive 
-U1-14 ESP32-S3-WROOM-1-N8R8-14 Passive 
 U3-6 TP4056-6 Passive 
 D2-1 NCD0603G1-1 Passive 
 R11-2 0603WAF1002T5E-2 Passive 
+U7-19 YXY-PM2.54-1X22PIN-DIP-H8.5Y-19 Passive 
 )
 (
 IO38 
 J3-7 2X8PIN2.54-7 Passive 
-U1-31 ESP32-S3-WROOM-1-N8R8-31 Passive 
+U7-10 YXY-PM2.54-1X22PIN-DIP-H8.5Y-10 Passive 
 )
 (
 IO39 
 J3-8 2X8PIN2.54-8 Passive 
-U1-32 ESP32-S3-WROOM-1-N8R8-32 Passive 
+U7-9 YXY-PM2.54-1X22PIN-DIP-H8.5Y-9 Passive 
 )
 (
 IO40 
 J3-9 2X8PIN2.54-9 Passive 
-U1-33 ESP32-S3-WROOM-1-N8R8-33 Passive 
+U7-8 YXY-PM2.54-1X22PIN-DIP-H8.5Y-8 Passive 
 )
 (
 IO41 
 J3-10 2X8PIN2.54-10 Passive 
-U1-34 ESP32-S3-WROOM-1-N8R8-34 Passive 
-U6-1 MAX98357AETE+T_C20745475-1 Passive 
+U6-3 HDR-F_2.54_1x7P-3 Passive 
+U7-7 YXY-PM2.54-1X22PIN-DIP-H8.5Y-7 Passive 
 )
 (
 IO42 
 J3-11 2X8PIN2.54-11 Passive 
-U1-35 ESP32-S3-WROOM-1-N8R8-35 Passive 
+U7-6 YXY-PM2.54-1X22PIN-DIP-H8.5Y-6 Passive 
 )
 (
 BATT_ADC 
 J3-12 2X8PIN2.54-12 Passive 
-U1-15 ESP32-S3-WROOM-1-N8R8-15 Passive 
 C12-1 ST18B104K500CT-1 Passive 
 R12-2 0603WAF1003T5E-2 Passive 
 R13-1 0603WAF1003T5E-1 Passive 
+U1-13 YXY-PM2.54-1X22PIN-DIP-H8.5Y-13 Passive 
 )
 (
 IO45 
 J3-13 2X8PIN2.54-13 Passive 
-U1-26 ESP32-S3-WROOM-1-N8R8-26 Passive 
-U6-16 MAX98357AETE+T_C20745475-16 Passive 
+U6-2 HDR-F_2.54_1x7P-2 Passive 
+U7-15 YXY-PM2.54-1X22PIN-DIP-H8.5Y-15 Passive 
 )
 (
 IO46 
 J3-14 2X8PIN2.54-14 Passive 
-U1-16 ESP32-S3-WROOM-1-N8R8-16 Passive 
-U6-14 MAX98357AETE+T_C20745475-14 Passive 
+U1-14 YXY-PM2.54-1X22PIN-DIP-H8.5Y-14 Passive 
+U6-1 HDR-F_2.54_1x7P-1 Passive 
 )
 (
 OLED_RST 
 LCD1-5 OLED-6PIN-5 Passive 
-U1-39 ESP32-S3-WROOM-1-N8R8-39 Passive 
+U7-4 YXY-PM2.54-1X22PIN-DIP-H8.5Y-4 Passive 
 )
 (
 OLED_DC 
 LCD1-6 OLED-6PIN-6 Passive 
-U1-38 ESP32-S3-WROOM-1-N8R8-38 Passive 
+U7-5 YXY-PM2.54-1X22PIN-DIP-H8.5Y-5 Passive 
 )
 (
 BOOT 
 SW1-1 button-1 Passive 
-U1-27 ESP32-S3-WROOM-1-N8R8-27 Passive 
-)
-(
-EN 
-U1-3 ESP32-S3-WROOM-1-N8R8-3 Passive 
-C5-1 C0603X5R105K250NT-1 Passive 
-R3-1 RMC060310KFN-1 Passive 
-)
-(
-MIC_SD 
-U1-23 ESP32-S3-WROOM-1-N8R8-23 Passive 
-MK1-3 HDR-F_2.54_1x6P-3 Passive 
-MK2-3 HDR-F_2.54_1x6P-3 Passive 
-)
-(
-MIC_SCK 
-U1-24 ESP32-S3-WROOM-1-N8R8-24 Passive 
-MK1-1 HDR-F_2.54_1x6P-1 Passive 
-MK2-1 HDR-F_2.54_1x6P-1 Passive 
-)
-(
-MIC_WS 
-U1-25 ESP32-S3-WROOM-1-N8R8-25 Passive 
-MK1-2 HDR-F_2.54_1x6P-2 Passive 
-MK2-2 HDR-F_2.54_1x6P-2 Passive 
+U7-14 YXY-PM2.54-1X22PIN-DIP-H8.5Y-14 Passive 
 )
 (
 UART_TXD 
-U1-36 ESP32-S3-WROOM-1-N8R8-36 Passive 
 U2-2 CH340C-2 Passive 
+U7-3 YXY-PM2.54-1X22PIN-DIP-H8.5Y-3 Passive 
 )
 (
 UART_RXD 
-U1-37 ESP32-S3-WROOM-1-N8R8-37 Passive 
 U2-3 CH340C-3 Passive 
+U7-2 YXY-PM2.54-1X22PIN-DIP-H8.5Y-2 Passive 
 )
 (
 U2_V3 
@@ -3618,18 +3665,23 @@ J4-2 PH2.0-2P-SMD-2 Passive
 Q1-1 8205A_C351449-1 Passive 
 )
 (
+EN 
+C5-1 C0603X5R105K250NT-1 Passive 
+R3-1 RMC060310KFN-1 Passive 
+U1-3 YXY-PM2.54-1X22PIN-DIP-H8.5Y-3 Passive 
+)
+(
 VBAT 
 C8-1 C0603X5R105K250NT-1 Passive 
 R7-1 0603WAF4700T5E-1 Passive 
 C10-1 CL21A106KAYNNNE_C15850-1 Passive 
 C11-1 ST18B104K500CT-1 Passive 
 R9-2 0603WAF6803T5E-2 Passive 
-U6-7 MAX98357AETE+T_C20745475-7 Passive 
-U6-8 MAX98357AETE+T_C20745475-8 Passive 
 R12-1 0603WAF1003T5E-1 Passive 
 SW3-2 SS-12F44-2 Passive 
 U5-1 ME6217C33M5G-1 Passive 
 U5-3 ME6217C33M5G-3 Passive 
+U6-7 HDR-F_2.54_1x7P-7 Passive 
 )
 (
 LED_CHRG 
@@ -3647,17 +3699,25 @@ Q1-2 8205A_C351449-2 Passive
 Q1-5 8205A_C351449-5 Passive 
 )
 (
-SPK_P 
-J5-1 PH2.0-2P-SMD-1 Passive 
-U6-9 MAX98357AETE+T_C20745475-9 Passive 
-)
-(
-SPK_N 
-J5-2 PH2.0-2P-SMD-2 Passive 
-U6-10 MAX98357AETE+T_C20745475-10 Passive 
-)
-(
 SPK_SD 
 R9-1 0603WAF6803T5E-1 Passive 
-U6-4 MAX98357AETE+T_C20745475-4 Passive 
+U6-5 HDR-F_2.54_1x7P-5 Passive 
+)
+(
+MIC_SCK 
+MK1-1 HDR-F_2.54_1x6P-1 Passive 
+MK2-1 HDR-F_2.54_1x6P-1 Passive 
+U7-17 YXY-PM2.54-1X22PIN-DIP-H8.5Y-17 Passive 
+)
+(
+MIC_WS 
+MK1-2 HDR-F_2.54_1x6P-2 Passive 
+MK2-2 HDR-F_2.54_1x6P-2 Passive 
+U7-16 YXY-PM2.54-1X22PIN-DIP-H8.5Y-16 Passive 
+)
+(
+MIC_SD 
+MK1-3 HDR-F_2.54_1x6P-3 Passive 
+MK2-3 HDR-F_2.54_1x6P-3 Passive 
+U7-18 YXY-PM2.54-1X22PIN-DIP-H8.5Y-18 Passive 
 )
