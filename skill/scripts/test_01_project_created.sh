@@ -11,7 +11,12 @@
 # ============================================================================
 
 set -u
-PROJECT="projects/esp32s3_min_system/esp32s3_min_system.eprj3"
+# 2026-12-20 TASK-111 修复：原硬编码路径指向目录 esp32s3_min_system.eprj3（非 .eprj3 文件），
+# [ -s ] 判不过导致 [待核实] exit 0。改为按脚本位置推导仓库根 + 指向真工程文件（绝对路径）。
+HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+ROOT="$(git -C "$HERE" rev-parse --show-toplevel 2>/dev/null || echo "")"
+if [ -z "$ROOT" ]; then echo "[FAIL] 无法定位仓库根目录（git rev-parse 失败）。"; exit 1; fi
+PROJECT="$ROOT/projects/esp32s3_min_system/esp32s3_min_system.eprj3/ESP32最小系统demo_.eprj3"
 
 if ! command -v lceda-pro >/dev/null 2>&1; then
   echo "[待核实] lceda-pro 不在 PATH，请先安装嘉立创EDA专业版 V4.1.70+ 并配置 CLI。"
@@ -31,8 +36,8 @@ if ! echo "$DOCTOR" | grep -q '"connected"[[:space:]]*:[[:space:]]*true'; then
 fi
 
 if [ ! -s "$PROJECT" ]; then
-  echo "[待核实] 工程 $PROJECT 不存在或为 0 字节占位（须由 12/28 GUI 许愿生成真工程后再测）。"
-  exit 0
+  echo "[待核实] 真工程文件不存在或为 0 字节：$PROJECT"
+  exit 2
 fi
 
 echo "--- lceda-pro open --path --headless true ---"
@@ -54,4 +59,21 @@ if [ -n "$SID" ]; then
   echo "--- 回收本会话 $SID ---"
   lceda-pro session close --session "$SID" --destroy 2>&1 | grep -v 'libpng warning\|NODE_OPTION'
 fi
-echo "[PASS需人工确认] 核对 open 返回 ok:true + sessionId，且 session list 曾含该工程。"
+# 自动判定（TASK-111）：open 顶层 ok:true + 拿到 sessionId + session list 含该工程 → PASS
+OPEN_OK="$(echo "$OPEN" | python -c 'import sys,json
+ok=False
+for l in sys.stdin:
+    s=l.strip()
+    if s.startswith("{"):
+        try:
+            d=json.loads(s)
+            ok=bool(d.get("ok") and d.get("value",{}).get("sessionId")); break
+        except Exception: pass
+print("1" if ok else "0")' 2>/dev/null)"
+SEEN="$(lceda-pro session list 2>/dev/null | grep -c "$PROJECT" || true)"
+if [ "$OPEN_OK" = "1" ] && [ -n "$SID" ] && [ "$SEEN" -ge 1 ]; then
+  echo "[PASS] doctor connected=true；open ok:true + sessionId=$SID；session list 含该工程。"
+else
+  echo "[FAIL] open/session 校验未通过：OPEN_OK=$OPEN_OK SID=${SID:-<empty>} SEEN=$SEEN。"
+  exit 1
+fi
