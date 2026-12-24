@@ -80,7 +80,8 @@ allowed = sorted([
     "skill/references/00_来源与版本清单.md",
     "skill/references/52_错误复盘防复发速查.md",
 ])
-chk("工作区仅 TASK-111 四处 + K131 反哺三处文书、工程零改动", changed == allowed, f"changed={changed}")
+chk("工作区仅 TASK-111 四处 + K131 反哺三处文书、工程零改动（或已提交干净）",
+    changed in ([], allowed), f"changed={changed}")
 
 bad = [n for n, c, d in res if not c]
 print(f"TOTAL={len(res)} PASS={len(res)-len(bad)} FAIL={len(bad)}")
